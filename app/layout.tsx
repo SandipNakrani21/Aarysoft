@@ -9,6 +9,7 @@ import { AmbientPause } from "@/components/layout/AmbientPause";
 import { DesktopEffects } from "@/components/layout/DesktopEffects";
 import { MotionFeatures } from "@/components/layout/MotionFeatures";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { AgentTools } from "@/components/layout/AgentTools";
 import { organizationSchema, websiteSchema } from "@/lib/seo";
 import { site } from "@/lib/site-config";
 import { brandGradient } from "@/lib/brand-gradient";
@@ -56,19 +57,6 @@ export const metadata: Metadata = {
     title: `${site.name} — ${site.tagline}`,
     description: site.description,
   },
-  robots: {
-    index: site.indexable,
-    follow: site.indexable,
-    googleBot: {
-      index: site.indexable,
-      follow: site.indexable,
-      ...(site.indexable && {
-        "max-video-preview": -1,
-        "max-image-preview": "large",
-        "max-snippet": -1,
-      }),
-    },
-  },
   formatDetection: { telephone: false },
 };
 
@@ -95,6 +83,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
     >
       <body>
+        <AgentTools />
         <JsonLd data={organizationSchema()} />
         <JsonLd data={websiteSchema()} />
 

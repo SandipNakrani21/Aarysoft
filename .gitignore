@@ -1,6 +1,7 @@
 node_modules
 .next
 .next-audit
+.next-agent
 test-results
 playwright-report
 out

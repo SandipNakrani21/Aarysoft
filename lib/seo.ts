@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { site } from "@/data/site";
 import { brandLogo } from "@/lib/brand-logo";
+import { canonicalUrl, isIndexablePath } from "@/lib/indexing";
 
 const organizationId = `${site.url}/#organization`;
 const websiteId = `${site.url}/#website`;
@@ -35,7 +36,8 @@ export function buildMetadata({
   keywords,
   absoluteTitle = false,
 }: SeoInput): Metadata {
-  const url = `${site.url}${path === "/" ? "" : path}`;
+  const url = canonicalUrl(path);
+  const indexable = isIndexablePath(path);
   const ogImage = shareImage(title);
   const ogTitle = absoluteTitle ? title : `${title} | ${site.name}`;
 
@@ -44,6 +46,15 @@ export function buildMetadata({
     description,
     keywords,
     alternates: { canonical: url },
+    robots: {
+      index: indexable,
+      follow: site.indexable,
+      ...(indexable && {
+        "max-video-preview": -1,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      }),
+    },
     openGraph: {
       title: ogTitle,
       description,
@@ -68,7 +79,11 @@ export function buildMetadata({
 /* ------------------------------------------------------------------ */
 
 export function organizationSchema() {
-  const profiles = site.social.filter(({ icon }) => icon !== "whatsapp").map(({ href }) => href);
+  const directoryProfiles = (process.env.NEXT_PUBLIC_DIRECTORY_PROFILE_URLS || "").split(",").flatMap(value => {
+    try { const url = new URL(value.trim()); return url.protocol === "https:" && !url.username && !url.password && url.pathname !== "/" ? [url.href] : []; }
+    catch { return []; }
+  });
+  const profiles = [...new Set([...site.social.filter(({ icon }) => icon !== "whatsapp").map(({ href }) => href), ...directoryProfiles])];
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -82,6 +97,7 @@ export function organizationSchema() {
     logo: `${site.url}${brandLogo.mark}`,
     email: site.contact.email,
     telephone: site.contact.phoneHref,
+    contactPoint: { "@type": "ContactPoint", contactType: "sales", telephone: site.contact.phoneHref, email: site.contact.email, url: site.contact.whatsappUrl },
     address: {
       "@type": "PostalAddress",
       streetAddress: "2001–2002, IT Park",

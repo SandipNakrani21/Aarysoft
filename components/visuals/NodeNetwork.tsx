@@ -1,3 +1,5 @@
+"use client";
+
 import { cn } from "@/lib/utils";
 
 type Node = { x: number; y: number; r: number; accent?: boolean; delay: number };
