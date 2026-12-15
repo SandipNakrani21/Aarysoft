@@ -43,9 +43,7 @@ export function SplitHeading({
       )}
     >
       <div>
-        <Reveal>
-          <Eyebrow dark={dark}>{eyebrow}</Eyebrow>
-        </Reveal>
+        <Eyebrow dark={dark}>{eyebrow}</Eyebrow>
 
         <TextRevealOnScroll
           lines={lines}
@@ -56,7 +54,6 @@ export function SplitHeading({
           )}
         />
 
-        <Reveal delay={0.1}>
           <p
             className={cn(
               "mt-4 max-w-[62ch] text-xl leading-relaxed",
@@ -66,7 +63,6 @@ export function SplitHeading({
           >
             {description}
           </p>
-        </Reveal>
       </div>
 
       {children && (

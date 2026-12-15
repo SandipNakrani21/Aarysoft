@@ -36,7 +36,17 @@ server first, or build, then restart dev.
 
 Every push to the default branch redeploys production; other branches get preview URLs.
 
-Set `NEXT_PUBLIC_SITE_URL` to the approved HTTPS domain. Vercel production can use its supplied production URL; previews remain noindex. Outside Vercel, set `SITE_INDEXABLE=true` only with a public HTTPS URL. HSTS is opt-in using `ENABLE_HSTS=true` after host verification.
+Set `NEXT_PUBLIC_SITE_URL=https://aarysoft.com` for the canonical public deployment. Vercel previews and builds on other origins stay noindex. Outside Vercel, use the production build command below to enable indexing on the apex domain. HSTS is opt-in using `ENABLE_HSTS=true` after host verification.
+
+### Hostinger production deployment
+
+Use `npm run build:production` as the build command for the approved Hostinger deployment at `https://aarysoft.com`. It sets the canonical origin and enables indexing before Next.js builds the pages, robots rules, sitemap and response headers. The normal start command is `npm run start`. Use `npm run build` with `SITE_INDEXABLE=false` for staging. Vercel previews stay excluded with the normal build command.
+
+`lib/indexing.ts` lists the pages approved for search. Page robots metadata and the XML sitemap use that same policy. Work demonstrations, insights, careers and legal notices remain publicly readable with `noindex, follow` pending publication review. The preview build blocks crawling and publishes an empty sitemap.
+
+### Agent discovery
+
+The robots file permits public crawling and declares `Content-Signal: search=yes, ai-train=no`; non-indexable builds remain blocked. Agents can retrieve `/llms.txt`, `/index.md`, or request the homepage with `Accept: text/markdown`. The homepage advertises these formats in its `Link` header. `/mcp` is a public, stateless, read-only Streamable HTTP endpoint; its discovery card is at `/.well-known/mcp/server-card.json`. WebMCP tools register on supported browsers. No tool submits forms, accesses private data, or changes state. For organization identity, set verified social profile URLs or comma-separated `NEXT_PUBLIC_DIRECTORY_PROFILE_URLS`; do not use placeholder profiles.
 
 ## Where the content lives
 
@@ -176,7 +186,7 @@ URLs, Open Graph and Twitter cards stay consistent. It also produces the
 structured data: Organization, WebSite, BreadcrumbList, Service, FAQPage and
 BlogPosting.
 
-- `app/sitemap.ts` and `app/robots.ts` generate `/sitemap.xml` and `/robots.txt` from the data files, so new services, projects and articles appear automatically.
+- `app/sitemap.ts` and `app/robots.txt/route.ts` generate `/sitemap.xml` and `/robots.txt` using the configured indexing policy.
 - `app/api/og/route.tsx` renders a branded Open Graph image per page at request time.
 - The site URL behind canonical links and the sitemap is resolved in `next.config.mjs`. On Vercel it follows the project's production domain automatically; set `NEXT_PUBLIC_SITE_URL` only to override it.
 

@@ -6,7 +6,7 @@ function profile(label: string, href: string | undefined, icon: string) {
   } catch { return []; }
 }
 
-const contactPhone = process.env.NEXT_PUBLIC_CONTACT_PHONE ?? "+91 78787 82189";
+const contactPhone = process.env.NEXT_PUBLIC_CONTACT_PHONE ?? "+91 94294 28200";
 const phoneHref = contactPhone.replace(/[^+0-9]/g, "");
 const whatsappUrl = process.env.NEXT_PUBLIC_WHATSAPP_URL ?? `https://wa.me/${phoneHref.replace(/\D/g, "")}`;
 
@@ -39,8 +39,8 @@ export const site = {
   internationalTeams: ["Canada", "United Kingdom", "Germany"],
 
   contact: {
-    email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "sandipnakrani21@gmail.com",
-    careersEmail: process.env.NEXT_PUBLIC_CAREERS_EMAIL ?? "sandipnakrani21@gmail.com",
+    email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "biz@aarysoft.com",
+    careersEmail: process.env.NEXT_PUBLIC_CAREERS_EMAIL ?? "career@aarysoft.com",
     phone: contactPhone,
     /* Digits only, for the tel: link. */
     phoneHref,

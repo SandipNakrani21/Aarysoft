@@ -15,6 +15,9 @@ import { ScrollScene } from "@/components/ui/ScrollScene";
 import { ScrollSceneObserver } from "@/components/ui/ScrollSceneObserver";
 import { buildMetadata } from "@/lib/seo";
 import { site } from "@/lib/site-config";
+import { services } from "@/data/services";
+import { serviceSchema } from "@/lib/seo";
+import { JsonLd } from "@/components/ui/JsonLd";
 
 export const metadata = buildMetadata({
   title: `${site.name} | Custom Software Development`,
@@ -26,6 +29,7 @@ export const metadata = buildMetadata({
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "CollectionPage", name: `${site.name} - Services`, url: site.url, mainEntity: { "@type": "ItemList", itemListElement: services.slice(0, 8).map((service, index) => ({ "@type": "ListItem", position: index + 1, item: serviceSchema(service.title, service.excerpt, `/services/${service.slug}`) })) } }} />
       <Hero />
       <TrustStrip />
       <ScrollScene variant="left">
