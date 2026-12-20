@@ -27,10 +27,11 @@ const csp = [
   "form-action 'self'", "frame-src 'none'"
 ].join('; ');
 const nextConfig = {
+  output: 'standalone',
   distDir: process.env.NEXT_DIST_DIR || '.next',
   env: { NEXT_PUBLIC_SITE_URL: resolvedUrl.origin, NEXT_PUBLIC_SITE_INDEXABLE: String(indexable), NEXT_PUBLIC_GA_MEASUREMENT_ID: measurementId },
   devIndicators: false, poweredByHeader: false, compress: true, reactStrictMode: true,
-  images: { formats: ['image/avif','image/webp'] },
+  images: { formats: ['image/webp'] },
   async redirects() {
     return [{
       source: '/:path*',

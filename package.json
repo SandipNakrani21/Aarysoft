@@ -14,6 +14,8 @@
     "predev": "node scripts/generate-content.mjs",
     "prebuild": "npm run security:check && node scripts/generate-content.mjs",
     "prebuild:production": "npm run security:check && node scripts/generate-content.mjs",
+    "postbuild": "node scripts/package-standalone.mjs",
+    "postbuild:production": "node scripts/package-standalone.mjs",
     "prestart": "node scripts/security-check.mjs --offline",
     "security:check": "node scripts/security-check.mjs",
     "security:install-hooks": "node scripts/install-git-hooks.mjs",
