@@ -1,5 +1,17 @@
 # Pending Tasks
 
+## Agent-readiness follow-up — 17 December 2026
+
+- **Official profiles / Organization `sameAs`: deferred at the user's request.** Supply verified Aarysoft LinkedIn, social or directory-profile URLs before adding them. The existing environment-variable integration is ready; do not use namesakes, invented URLs, WhatsApp messaging URLs or the site's own domain simply to satisfy a scanner.
+- **Hostinger AI Readiness target: above 95.** Publish the tested code, clear old CDN output and rerun the actual hPanel scan after sign-in. Record its measured score and remaining findings. A local test score is not the Hostinger score; the deferred sameAs finding may remain.
+- After approved deployment, verify the live robots directives, sitemap and crawler access at the production domain. Use hosting or provider logs when checking real AI crawler visits.
+
+## Owner inputs for SEO and credibility
+
+- The public business name, Surat address, enquiry phone and email are already on the website. Enquiry hours are confirmed as 24/7. Supply the verified Google Business Profile URL if one exists.
+- Provide approved names, roles, and bios for article authors or reviewers. The site can continue using its disclosed organizational byline while these are pending.
+- Provide publishable client references, consented testimonials, and the records behind any company or project figures you want featured. First-party website release evidence and labelled demonstrations can remain available meanwhile.
+
 Updated: 9 October 2026
 
 The tasks below are recorded for future implementation. Listing them does not activate any integration. The current requirement is to use no APIs or database; CRM and dashboard work remain deferred unless that requirement changes.
@@ -9,12 +21,12 @@ The tasks below are recorded for future implementation. Listing them does not ac
    - Current form prepares an email draft; it has no submission backend. A client-only CAPTCHA must not be presented as verified backend protection.
 
 2. **Google Analytics**
-   - Supply the Google Analytics measurement ID and confirm the tracking requirements.
-   - Add the approved tracking configuration and any required privacy/consent controls before activation.
+   - GA4 measurement ID and opt-in analytics are configured in the production build. After approved deployment, verify a consented visit in GA4 Realtime.
+   - Confirm which enquiry actions to measure before adding custom lead events. The current form prepares an email draft and cannot verify delivery.
 
 3. **Social Media Links**
    - Supply approved company profile URLs for LinkedIn, Instagram, Facebook and X, as applicable.
-   - WhatsApp already uses the confirmed phone number: +91 78787 82189.
+   - WhatsApp uses the same number as the enquiry phone: +91 94294 28200.
    - Keep unspecified profiles hidden until their URLs are supplied.
 
 4. **CRM**
@@ -38,6 +50,6 @@ The tasks below are recorded for future implementation. Listing them does not ac
 - Visitors must send the prepared message through their email app. The website does not automatically deliver or save the enquiry.
 - Automatic acknowledgements remain on hold.
 
-## Existing API to Review
+## Social preview
 
-The existing `/api/og` route generates social sharing preview images. It still exists; to meet the zero-API requirement, replace it with a static preview image in a subsequent change. No database is configured.
+The social preview uses a static image. Existing `/api/og` links redirect to it. Verify the redirect and refreshed share previews after deployment.

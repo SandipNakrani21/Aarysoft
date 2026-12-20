@@ -2,6 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Check } from "lucide-react";
 import { caseStudies, getCaseStudy } from "@/data/work";
+import { contentLinks } from "@/data/content-links";
+import { getService } from "@/data/services";
 import { buildMetadata, breadcrumbSchema } from "@/lib/seo";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHero } from "@/components/sections/PageHero";
@@ -38,6 +40,8 @@ export default async function CaseStudyPage({ params }: Params) {
 
   const index = caseStudies.findIndex((p) => p.slug === slug);
   const next = caseStudies[(index + 1) % caseStudies.length];
+  const link = contentLinks.find((item) => item.demo === slug);
+  const service = link && getService(link.service);
 
   return (
     <>
@@ -74,6 +78,14 @@ export default async function CaseStudyPage({ params }: Params) {
             <p className="mt-6 text-[1.125rem] text-ink-500">
               Demonstration project, not a client engagement. The outcomes describe platform capabilities, not measured client results.
             </p>
+            {service && (
+              <p className="mt-3 text-[1.125rem] text-ink-700">
+                Related service{" "}
+                <Link className="font-medium text-ink-900 underline underline-offset-4" href={`/services/${service.slug}`}>
+                  {service.title}
+                </Link>
+              </p>
+            )}
           </Reveal>
 
           {/* Meta bar */}

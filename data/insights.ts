@@ -1,9 +1,11 @@
+import { articleNotes, type ArticleNotes } from './insight-notes';
+
 /**
  * Sample editorial content. Replace `posts` with real articles — the page
  * derives categories, the featured item and reading time from this array.
  */
 
-export type Post = {
+export type Post = ArticleNotes & {
   slug: string;
   title: string;
   excerpt: string;
@@ -11,6 +13,7 @@ export type Post = {
   author: string;
   authorRole: string;
   date: string;
+  updated?: string;
   readingTime: number;
   featured?: boolean;
   /** Body paragraphs. Headings start with "## ". */
@@ -36,7 +39,7 @@ export const categories: Category[] = [
   "Engineering",
 ];
 
-export const posts: Post[] = [
+const drafts: Omit<Post, keyof ArticleNotes>[] = [
   {
     slug: "choosing-build-versus-buy",
     title: "Build or Buy: The Question Behind the Question",
@@ -56,7 +59,7 @@ export const posts: Post[] = [
       "Other parts are the reason customers choose you. If your scheduling logic, your pricing model or your quality process is genuinely different from your competitors, forcing it into a vendor's template flattens the thing that made it valuable.",
       "## Count the cost of the workaround",
       "The honest comparison is not licence cost against build cost. It is licence cost plus configuration plus the permanent tax of every workaround, against build cost plus maintenance.",
-      "Workarounds are easy to underestimate because they are paid in small amounts by many people. A five-minute manual step, done forty times a day, is a full-time role.",
+      "Workarounds are easy to underestimate because their cost is spread across people. A five-minute manual step, done forty times a day, consumes three hours and twenty minutes each day before any checking or rework.",
       "## A practical test",
       "Ask which parts of the process you would explain with pride to a customer. Those are worth owning. The rest should be bought, configured once, and forgotten about.",
     ],
@@ -197,6 +200,13 @@ export const posts: Post[] = [
     ],
   },
 ];
+
+export const posts: Post[] = drafts.map(post => {
+  const notes = articleNotes[post.slug];
+  if (!notes) throw new Error(`Missing editorial notes for ${post.slug}`);
+  const text = [notes.summary, ...notes.takeaways, ...post.body, notes.example.context, ...notes.example.steps, notes.example.check].join(' ');
+  return { ...post, ...notes, updated: '2026-12-16', readingTime: Math.max(1, Math.ceil(text.trim().split(/\s+/).length / 200)) };
+});
 
 export const getPost = (slug: string) => posts.find((p) => p.slug === slug);
 export const featuredPost = posts.find((p) => p.featured) ?? posts[0];

@@ -59,8 +59,8 @@ export function SolutionsSection({ limit, directory = false }: { limit?: number;
                         src={`/solutions/photography/${slug}.webp`}
                         alt=""
                         fill
-                        unoptimized
-                        loading={directory ? "eager" : "lazy"}
+                        sizes="(min-width: 1280px) 640px, (min-width: 768px) 50vw, 100vw"
+                        loading="lazy"
                         fetchPriority="low"
                       />
                     </div>

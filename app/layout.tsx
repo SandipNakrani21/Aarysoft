@@ -9,7 +9,6 @@ import { AmbientPause } from "@/components/layout/AmbientPause";
 import { DesktopEffects } from "@/components/layout/DesktopEffects";
 import { MotionFeatures } from "@/components/layout/MotionFeatures";
 import { JsonLd } from "@/components/ui/JsonLd";
-import { AgentTools } from "@/components/layout/AgentTools";
 import { organizationSchema, websiteSchema } from "@/lib/seo";
 import { site } from "@/lib/site-config";
 import { brandGradient } from "@/lib/brand-gradient";
@@ -82,8 +81,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       } as React.CSSProperties}
       suppressHydrationWarning
     >
+      <head><script src="/agent-tools.js" defer /></head>
       <body>
-        <AgentTools />
         <JsonLd data={organizationSchema()} />
         <JsonLd data={websiteSchema()} />
 

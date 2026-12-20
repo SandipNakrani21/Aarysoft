@@ -1,5 +1,11 @@
 name: Website quality
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '30 3 * * *'
+permissions:
+  contents: read
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -10,10 +16,21 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: npm run security:check
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run test:unit
-      - run: npm audit --audit-level=moderate
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm test
+      - name: Verify production HTTP, indexing and agent behavior
+        shell: bash
+        run: |
+          npm run start -- --port 3004 > /tmp/aarysoft-production.log 2>&1 &
+          task_server_pid=$!
+          trap 'kill "$task_server_pid"' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent --output /dev/null http://localhost:3004/robots.txt; then break; fi
+            sleep 1
+          done
+          TEST_BASE_URL=http://localhost:3004 TEST_INDEXABLE=true npm run test:http

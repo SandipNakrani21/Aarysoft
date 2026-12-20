@@ -13,8 +13,9 @@ import { CtaSection } from "@/components/sections/CtaSection";
 
 export const metadata = buildMetadata({
   title: "Careers",
-  description:
-    `Join ${site.name}. Sample openings across .NET, Angular, full stack, UI/UX, QA, AI and DevOps, with flexible working and real ownership.`,
+  description: openRoles.length
+    ? `Explore current openings and engineering careers at ${site.name}.`
+    : `Learn how the ${site.name} engineering team works and how to send a speculative application.`,
   path: "/careers",
   keywords: [
     "software developer jobs",
@@ -39,7 +40,7 @@ export default function CareersPage() {
       >
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <ButtonLink href="#open-positions" variant="onDark" size="lg">
-            See Open Positions
+            {openRoles.length ? "See Open Positions" : "How to Apply"}
             <ArrowIcon />
           </ButtonLink>
           <ButtonLink

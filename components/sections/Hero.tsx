@@ -142,7 +142,7 @@ export function Hero() {
           <TextReveal
             as="h1"
             delay={SEQUENCE.headline}
-            lines={["Engineering Digital Products", "Built for What’s Next."]}
+            lines={["Custom Software Development", "for Growing Businesses"]}
             gradientLines={[1]}
             fill
             soft
@@ -162,8 +162,18 @@ export function Hero() {
           <div className="mt-8 flex w-full flex-col gap-3.5 sm:w-auto sm:flex-row sm:items-center sm:justify-center">
             <motion.div {...fadeUp(SEQUENCE.ctas)} className="w-full sm:w-auto">
               <Magnetic className="flex w-full sm:inline-flex sm:w-auto">
-                <ButtonLink href="/contact" prefetch={false} variant="onDark" size="lg" className="w-full sm:w-auto">
-                  Start a Project
+                <ButtonLink
+                  href="/contact"
+                  prefetch={false}
+                  variant="onDark"
+                  size="lg"
+                  className="w-full text-[0.875rem] sm:w-auto sm:text-[1.125rem] lg:text-[1.25rem]"
+                  aria-label="Contact us — response in 24 hours, free estimation"
+                >
+                  <span className="hero-cta-label" aria-hidden="true">
+                    <span>RESPONSE IN 24 HOURS</span>
+                    <span>FREE ESTIMATION</span>
+                  </span>
                   <ArrowIcon />
                 </ButtonLink>
               </Magnetic>

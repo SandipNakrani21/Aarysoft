@@ -1,0 +1,47 @@
+import { expect, test } from "@playwright/test";
+
+test("GA4 loads after opt-in and stops when consent is withdrawn", async ({ page }) => {
+  const tagRequests: string[] = [];
+  await page.route("https://**/*", async (route) => {
+    const url = new URL(route.request().url());
+    if (url.origin !== "https://www.googletagmanager.com" || url.pathname !== "/gtag/js") {
+      await route.abort();
+      return;
+    }
+    tagRequests.push(url.searchParams.get("id") ?? "");
+    await route.fulfill({ contentType: "text/javascript", body: "window.__analyticsTestLoaded = true;" });
+  });
+
+  await page.goto("/contact");
+  const settings = page.getByRole("button", { name: "Cookie settings" });
+  test.skip(await settings.count() === 0, "This build has no analytics configuration");
+  const notice = page.getByRole("region", { name: "Analytics cookies" });
+  await expect(notice).toBeVisible();
+  expect(tagRequests).toEqual([]);
+
+  await notice.getByRole("button", { name: "Decline" }).click();
+  await page.reload();
+  await settings.click();
+  expect(tagRequests).toEqual([]);
+  await expect(page.locator("#aarysoft-ga4")).toHaveCount(0);
+
+  await notice.getByRole("button", { name: "Allow analytics" }).click();
+  await expect.poll(() => tagRequests.length).toBe(1);
+  const [measurementId] = tagRequests;
+  expect(measurementId).toMatch(/^G-[A-Z0-9]+$/);
+  const queue = await page.evaluate(() => window.dataLayer?.map(entry => Array.from(entry as ArrayLike<unknown>)));
+  expect(queue?.[0]).toEqual(["consent", "default", {
+    analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
+  }]);
+  expect(queue?.[1]).toEqual(["consent", "update", { analytics_storage: "granted" }]);
+  expect(queue?.[3]).toEqual(["config", measurementId, {
+    allow_google_signals: false, allow_ad_personalization_signals: false,
+  }]);
+
+  await settings.click();
+  await notice.getByRole("button", { name: "Decline" }).click();
+  expect(await page.evaluate(id => window[`ga-disable-${id}`], measurementId)).toBe(true);
+  await page.reload();
+  await expect(page.locator("#aarysoft-ga4")).toHaveCount(0);
+  expect(tagRequests).toEqual([measurementId]);
+});

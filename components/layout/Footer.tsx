@@ -7,6 +7,7 @@ import { Logo } from "@/components/ui/Logo";
 import { ArrowIcon } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { RevealGroup, RevealItem } from "@/components/ui/RevealGroup";
+import { CookieConsent } from "@/components/layout/CookieConsent";
 
 /**
  * Social platforms are stored as keys in the data file, resolved here.
@@ -83,16 +84,19 @@ export function Footer() {
                 {group.title}
               </h2>
               <ul className="mt-4 space-y-2.5">
-                {group.links.map((link) => (
-                  <li key={`${group.title}-${link.label}`}>
-                    <Link
-                      href={link.href}
-                      className="link-rise link-rise-flat text-[1rem] text-ink-300 lg:text-[0.9375rem] xl:whitespace-nowrap xl:text-[0.9375rem] transition-colors duration-200 hover:text-white"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
+                {group.links.map((link) => {
+                  const FooterLink = link.href.includes("#") ? "a" : Link;
+                  return (
+                    <li key={`${group.title}-${link.label}`}>
+                      <FooterLink
+                        href={link.href}
+                        className="link-rise link-rise-flat text-[1rem] text-ink-300 lg:text-[0.9375rem] xl:whitespace-nowrap xl:text-[0.9375rem] transition-colors duration-200 hover:text-white"
+                      >
+                        {link.label}
+                      </FooterLink>
+                    </li>
+                  );
+                })}
               </ul>
             </nav>
             </RevealItem>
@@ -121,7 +125,7 @@ export function Footer() {
                 </a>
               </li>
               <li className="max-w-[28ch]">{site.contact.location}</li>
-              <li>{site.contact.workingHours}</li>
+              <li>Enquiries {site.contact.enquiryHours}</li>
             </ul>
 
             {/* Social icons sit with the rest of the ways to reach us: three across, five in two rows. */}
@@ -243,6 +247,9 @@ export function Footer() {
                 </Link>
               </li>
             ))}
+            {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID && (
+              <li><CookieConsent measurementId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID} /></li>
+            )}
           </ul>
         </div>
       </div>

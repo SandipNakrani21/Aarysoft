@@ -11,7 +11,7 @@ import { CtaSection } from "@/components/sections/CtaSection";
 import { formatDate } from "@/lib/utils";
 
 export const metadata = buildMetadata({
-  title: "Insights",
+  title: "Software Engineering Insights",
   description:
     "Practical writing on software engineering, AI adoption, cloud cost, design systems and the business decisions behind building technology.",
   path: "/insights",
@@ -25,7 +25,7 @@ export default function InsightsPage() {
 
       <PageHero
         eyebrow="Insights"
-        lines={["Notes From", "the Build."]}
+        lines={["Software Engineering", "Insights"]}
         description="Practical writing about the decisions behind software: what to build, what to buy, and what quietly costs you later."
         breadcrumb={[{ name: "Insights", href: "/insights" }]}
       />

@@ -3,6 +3,9 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowRight, Check } from "lucide-react";
 import { getService, services } from "@/data/services";
+import { contentLinks } from "@/data/content-links";
+import { posts } from "@/data/insights";
+import { caseStudies } from "@/data/work";
 import {
   buildMetadata,
   breadcrumbSchema,
@@ -50,6 +53,9 @@ export default async function ServicePage({ params }: Params) {
   const index = services.findIndex((s) => s.slug === slug);
   const next = services[(index + 1) % services.length];
   const Icon = service.icon;
+  const links = contentLinks.find((item) => item.service === slug);
+  const guides = posts.filter((post) => links?.articles?.includes(post.slug));
+  const demo = caseStudies.find((project) => project.slug === links?.demo);
 
   return (
     <>
@@ -65,9 +71,9 @@ export default async function ServicePage({ params }: Params) {
       />
 
       <PageHero
-        eyebrow={service.hero.eyebrow}
-        lines={splitIntoTwoLines(service.hero.headline)}
-        description={service.hero.intro}
+        eyebrow="Services"
+        lines={splitIntoTwoLines(service.title)}
+        description={`${service.hero.headline} ${service.hero.intro}`}
         breadcrumb={[
           { name: "Services", href: "/services" },
           { name: service.title, href: `/services/${service.slug}` },
@@ -277,6 +283,22 @@ export default async function ServicePage({ params }: Params) {
           </div>
         </div>
       </Section>
+
+      {(guides.length > 0 || demo) && (
+        <Section compact>
+          <div className="container-x">
+            <h2 className="fluid-h3 text-ink-900">Guides and demonstrations</h2>
+            <ul className="mt-5 list-disc space-y-3 pl-5 text-lg text-ink-700">
+              {guides.map((guide) => (
+                <li key={guide.slug}><Link className="underline underline-offset-4" href={`/insights/${guide.slug}`}>{guide.title}</Link></li>
+              ))}
+              {demo && (
+                <li><Link className="underline underline-offset-4" href={`/work/${demo.slug}`}>{demo.title} demonstration</Link></li>
+              )}
+            </ul>
+          </div>
+        </Section>
+      )}
 
       {/* Next service */}
       <Section compact>

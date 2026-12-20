@@ -17,7 +17,7 @@ import { StatsSection } from "@/components/sections/StatsSection";
 import { CtaSection } from "@/components/sections/CtaSection";
 
 export const metadata = buildMetadata({
-  title: "About",
+  title: "About Our Software Engineering Team",
   description:
     `${site.name} is a technology company building scalable software, AI solutions and cloud platforms. Our story, mission, values and engineering philosophy.`,
   path: "/about",
@@ -62,7 +62,7 @@ export default function AboutPage() {
 
       <PageHero
         eyebrow={`About ${site.shortName}`}
-        lines={["Revolutionizing", "Business Software."]}
+        lines={["About Aarysoft", "Technologies"]}
         description={`Founded in 2014 and based in ${site.headquarters}, ${site.shortName} partners with startups, businesses and agencies across 9 countries to build the software behind their operations.`}
         breadcrumb={[{ name: "About", href: "/about" }]}
       >
@@ -93,8 +93,8 @@ export default function AboutPage() {
                 />
                 <Reveal delay={0.12}>
                   <p className="mt-4 max-w-[38ch] text-[1.25rem] leading-relaxed text-ink-700">
-                    Eleven years of building software for businesses that depend on
-                    it, and the working habits that came out of it.
+                    Building software since {site.founded} for businesses that depend on
+                    it, with working habits shaped by long-term delivery.
                   </p>
                 </Reveal>
               </div>
@@ -302,6 +302,25 @@ export default function AboutPage() {
             ))}
           </RevealGroup>
 
+        </div>
+      </Section>
+
+      <Section id="editorial-approach" tone="surface" compact>
+        <div className="container-x max-w-4xl">
+          <h2 className="fluid-h3 text-ink-900">Our editorial approach</h2>
+          <p className="mt-5 text-lg leading-relaxed text-ink-700">Aarysoft Editorial is the organizational author of this site’s articles. Technical references are linked alongside the relevant reading. Worked examples explain a decision or workflow; they are not measured client outcomes or endorsements.</p>
+          <p className="mt-4 text-lg leading-relaxed text-ink-700">Project demonstrations are labelled. For a correction, a source question or a discussion about an example, contact <a href={`mailto:${site.contact.email}`} className="underline underline-offset-4">{site.contact.email}</a>.</p>
+        </div>
+      </Section>
+      <Section id="release-verification" compact>
+        <div className="container-x max-w-4xl">
+          <h2 className="fluid-h3 text-ink-900">Release checks for this website</h2>
+          <p className="mt-5 text-lg leading-relaxed text-ink-700">Aarysoft maintains this site as its own engineering project. A release check starts with a production build and reads the actual HTTP responses for each content page.</p>
+          <ol className="mt-5 list-decimal space-y-3 pl-6 text-lg text-ink-700">
+            <li>Compare sitemap entries, canonical URLs and robots directives against the same list of eligible routes.</li>
+            <li>Check that page content is in the initial HTML and that invalid routes return HTTP 404.</li>
+            <li>Run viewport regression checks for navigation, forms and touch-sized screens, and check that preview environments remain excluded.</li>
+          </ol>
         </div>
       </Section>
 

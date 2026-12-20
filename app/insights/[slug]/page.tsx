@@ -2,6 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { getPost, posts } from "@/data/insights";
+import { contentLinks } from "@/data/content-links";
+import { getService } from "@/data/services";
 import { articleSchema, breadcrumbSchema, buildMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHero } from "@/components/sections/PageHero";
@@ -9,6 +11,7 @@ import { Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { CtaSection } from "@/components/sections/CtaSection";
 import { formatDate, splitIntoTwoLines } from "@/lib/utils";
+import { ExampleWorkflow } from "@/components/sections/ExampleWorkflow";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -22,11 +25,13 @@ export async function generateMetadata({ params }: Params) {
   if (!post) notFound();
 
   return buildMetadata({
-    title: post.title,
+    title: `${post.seoTitle} | Aarysoft`,
+    absoluteTitle: true,
     description: post.excerpt,
     path: `/insights/${post.slug}`,
     type: "article",
     publishedTime: post.date,
+    modifiedTime: post.updated,
     keywords: [post.category.toLowerCase()],
   });
 }
@@ -37,6 +42,8 @@ export default async function ArticlePage({ params }: Params) {
   if (!post) notFound();
 
   const related = posts.filter((p) => p.slug !== post.slug).slice(0, 3);
+  const link = contentLinks.find((item) => item.articles?.includes(post.slug));
+  const service = link && getService(link.service);
 
   return (
     <>
@@ -64,6 +71,7 @@ export default async function ArticlePage({ params }: Params) {
             ·
           </span>
           <time dateTime={post.date}>{formatDate(post.date)}</time>
+          {post.updated && <span>Updated <time dateTime={post.updated}>{formatDate(post.updated)}</time></span>}
           <span aria-hidden="true" className="text-ink-500">
             ·
           </span>
@@ -75,6 +83,13 @@ export default async function ArticlePage({ params }: Params) {
       <Section compact className="pt-0">
         <div className="container-x">
           <article className="mx-auto max-w-[68ch]">
+            <div className="mb-10 rounded-2xl border border-ink-200 bg-gray p-6 md:p-8">
+              <h2 className="text-xl font-semibold text-ink-900">In brief</h2>
+              <p className="mt-4 text-lg leading-relaxed text-ink-700">{post.summary}</p>
+              <ul className="mt-4 list-disc space-y-2 pl-5 text-ink-700">
+                {post.takeaways.map(item => <li key={item}>{item}</li>)}
+              </ul>
+            </div>
             {post.body.map((block, i) =>
               block.startsWith("## ") ? (
                 <Reveal key={i}>
@@ -89,6 +104,33 @@ export default async function ArticlePage({ params }: Params) {
                   </p>
                 </Reveal>
               ),
+            )}
+
+            <section aria-labelledby="worked-example" className="mt-12 border-t border-ink-200 pt-8">
+              <h2 id="worked-example" className="fluid-h3 text-ink-900">{post.example.title}</h2>
+              <p className="mt-5 text-lg leading-relaxed text-ink-700">{post.example.context}</p>
+              <ExampleWorkflow slug={post.slug} steps={post.example.workflow} />
+              <ol className="list-decimal space-y-4 pl-6 text-lg leading-relaxed text-ink-700">
+                {post.example.steps.map(step => <li key={step}>{step}</li>)}
+              </ol>
+              <h3 className="mt-7 text-xl font-semibold text-ink-900">How to check the result</h3>
+              <p className="mt-3 text-lg leading-relaxed text-ink-700">{post.example.check}</p>
+            </section>
+            <section aria-labelledby="article-references" className="mt-12 border-t border-ink-200 pt-8">
+              <h2 id="article-references" className="fluid-h3 text-ink-900">References and further reading</h2>
+              <ul className="mt-5 list-disc space-y-3 pl-5">
+                {post.references.map(reference => <li key={reference.href}><a href={reference.href} className="text-ink-900 underline underline-offset-4 hover:text-ink-700">{reference.label}</a></li>)}
+              </ul>
+              <p className="mt-5 text-sm leading-relaxed text-ink-500">Examples are illustrative editorial explanations, not client results. <Link href="/about#editorial-approach" className="underline underline-offset-4">Read our editorial approach</Link>.</p>
+            </section>
+
+            {service && (
+                <p className="mt-9 text-lg text-ink-700">
+                  Related service{" "}
+                  <Link className="font-medium text-ink-900 underline underline-offset-4" href={`/services/${service.slug}`}>
+                    {service.title}
+                  </Link>
+                </p>
             )}
 
             <Reveal>

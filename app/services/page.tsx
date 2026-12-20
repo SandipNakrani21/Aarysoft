@@ -13,7 +13,7 @@ import { TechStack } from "@/components/sections/TechStack";
 import { CtaSection } from "@/components/sections/CtaSection";
 
 export const metadata = buildMetadata({
-  title: "Services",
+  title: "Software Development & Engineering Services",
   description:
     "Custom software, web and mobile development, AI and automation, UI/UX design, cloud and DevOps, ERP and CRM, and system integration from Aarysoft Technologies.",
   path: "/services",
@@ -34,8 +34,8 @@ export default function ServicesPage() {
 
       <PageHero
         eyebrow="Services"
-        lines={["Technology That Solves", "Real Business Problems."]}
-        description="Eight practice areas, one delivery standard. Each engagement starts with the outcome you need and works backwards to the build."
+        lines={["Software Development", "and Engineering Services"]}
+        description="Aarysoft builds custom software, web and mobile apps, AI workflows and cloud infrastructure. Choose a service for the outcome you need, from a focused integration to a complete platform."
         breadcrumb={[{ name: "Services", href: "/services" }]}
       >
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -164,6 +164,30 @@ export default function ServicesPage() {
               model we would recommend, including when that is the smallest one.
             </p>
           </Reveal>
+        </div>
+      </Section>
+
+      <Section compact id="choosing-a-service">
+        <div className="container-x max-w-4xl">
+          <h2 className="fluid-h3 text-ink-900">How do I choose a software development service?</h2>
+          <p className="mt-4 text-lg leading-relaxed text-ink-700">
+            Start with one business workflow, the people who use it, and a result you can measure.
+            The starting service depends on what prevents that result today.
+          </p>
+          <dl className="mt-6 space-y-5 text-lg text-ink-700">
+            <div>
+              <dt className="font-semibold text-ink-900">Existing systems need to share data</dt>
+              <dd className="mt-1">Start with <Link className="underline underline-offset-4" href="/services/api-and-system-integration">API and system integration</Link>. Identify which system owns each record, then define how failed transfers will be retried or reconciled.</dd>
+            </div>
+            <div>
+              <dt className="font-semibold text-ink-900">Your workflow needs a dedicated application</dt>
+              <dd className="mt-1">Start with <Link className="underline underline-offset-4" href="/services/custom-software-development">custom software development</Link>. Agree on the smallest workflow you can release and the criteria for accepting it.</dd>
+            </div>
+            <div>
+              <dt className="font-semibold text-ink-900">A repetitive process is slowing the team down</dt>
+              <dd className="mt-1">Start with <Link className="underline underline-offset-4" href="/services/ai-and-automation">AI and automation</Link>. Measure the current manual effort and define where a person needs to review exceptions.</dd>
+            </div>
+          </dl>
         </div>
       </Section>
 

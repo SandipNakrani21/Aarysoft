@@ -4,6 +4,7 @@ import { productionOrigin } from '../config/production-origin.mjs';
 const base = process.env.TEST_BASE_URL || 'http://localhost:3004';
 
 const expectedIndexing = process.env.TEST_INDEXABLE;
+const hasVaryToken = (response, token) => (response.headers.get('vary') || '').split(',').some(value => value.trim().toLowerCase() === token.toLowerCase());
 const searchPages = [
   '/', '/about', '/contact', '/industries', '/services', '/solutions',
   '/services/custom-software-development', '/services/web-development',
@@ -27,17 +28,22 @@ test('robots policy and sitemap agree on the eligible production URLs', async ()
   assert.equal(robots.status, 200);
   assert.match(robots.headers.get('content-type') || '', /^text\/plain\b/);
   const rules = await robots.text();
-  assert.equal((rules.match(/^User-agent:.*$/gmi) ?? []).length, 1);
   assert.match(rules, /^User-agent: \*\r?$/mi);
   const indexable = /^Allow: \/\r?$/mi.test(rules);
   if (expectedIndexing !== undefined) {
     assert.equal(String(indexable), expectedIndexing, 'expected deployment indexing mode');
   }
   if (indexable) {
-    assert.deepEqual(rules.match(/^Disallow:.*$/gmi), ['Disallow: /api/']);
+    assert.equal((rules.match(/^User-agent:.*$/gmi) ?? []).length, 9);
+    assert.deepEqual(rules.match(/^Disallow:.*$/gmi), ['Disallow: /api/', 'Disallow: /api/']);
+    for (const agent of ['OAI-SearchBot', 'GPTBot', 'Claude-SearchBot', 'ClaudeBot', 'Claude-User', 'ChatGPT-User', 'Google-Extended', 'PerplexityBot']) {
+      assert.ok(rules.split(/\r?\n/).includes(`User-agent: ${agent}`), agent);
+    }
+    assert.doesNotMatch(rules, /^Disallow: \/\r?$/mi);
     assert.ok(rules.split(/\r?\n/).includes('Sitemap: ' + productionOrigin + '/sitemap.xml'));
     assert.ok(!robots.headers.has('x-robots-tag'));
   } else {
+    assert.equal((rules.match(/^User-agent:.*$/gmi) ?? []).length, 1);
     assert.match(rules, /^Disallow: \/\r?$/mi);
     assert.doesNotMatch(rules, /^Sitemap:/mi);
     assert.equal(robots.headers.get('x-robots-tag'), 'noindex, nofollow');
@@ -50,20 +56,40 @@ test('robots policy and sitemap agree on the eligible production URLs', async ()
   assert.match(xml, /^<\?xml[^>]*\?>\s*<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">[\s\S]*<\/urlset>\s*$/);
   const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
   assert.deepEqual(urls.sort(), indexable ? searchPages.map(path => new URL(path, productionOrigin).href).sort() : []);
+  const dates = [...xml.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(match => match[1]);
+  assert.equal(dates.length, urls.length, 'Every sitemap URL needs an actual content-revision date');
+  for (const date of dates) {
+    assert.match(date, /^\d{4}-\d{2}-\d{2}(?:T[^<]+)?$/);
+    // Date-only revisions are calendar dates maintained by this India-based
+    // business. Midnight UTC would incorrectly mark today's IST edit as future.
+    const timestamp = Date.parse(date.length === 10 ? `${date}T00:00:00+05:30` : date);
+    assert.ok(Number.isFinite(timestamp) && timestamp <= Date.now(), date);
+  }
 });
 
 test('all 32 content URLs return HTTP 200 with one canonical and one applicable robots tag', async () => {
   const rules = await fetch(base + '/robots.txt').then(r => r.text());
   const production = /^Allow: \/\r?$/mi.test(rules);
+  const titles = new Set();
+  const descriptions = new Set();
   for (const path of [...searchPages, ...reviewPages]) {
     const response = await fetch(base + path, { redirect: 'manual' });
     assert.equal(response.status, 200, path);
     const html = await response.text();
     assert.equal((html.match(/<h1(?:\s|>)/g) || []).length, 1, path);
+    const title = html.match(/<title>([^<]+)<\/title>/)?.[1].trim();
+    const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1].trim();
+    assert.ok(title && !titles.has(title), `${path} unique title`);
+    assert.ok(description && !descriptions.has(description), `${path} unique description`);
+    titles.add(title);
+    descriptions.add(description);
     const canonicals = [...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)];
     assert.equal(canonicals.length, 1, path);
     if (production) assert.equal(new URL(canonicals[0][1]).href, new URL(path, productionOrigin).href);
     else assert.equal(new URL(canonicals[0][1]).pathname, path);
+    const shareImage = new URL('/aarysoft-social-preview.png', canonicals[0][1]).href;
+    assert.deepEqual([...html.matchAll(/<meta property="og:image" content="([^"]+)"/g)].map(match => match[1]), [shareImage], path);
+    assert.deepEqual([...html.matchAll(/<meta name="twitter:image" content="([^"]+)"/g)].map(match => match[1]), [shareImage], path);
 
     const tags = [...html.matchAll(/<meta name="robots" content="([^"]*)"/g)];
     assert.equal(tags.length, 1, path);
@@ -72,6 +98,23 @@ test('all 32 content URLs return HTTP 200 with one canonical and one applicable 
     assert.equal(index, production && searchPages.includes(path) ? 'index' : 'noindex', path);
     assert.equal(follow, production ? 'follow' : 'nofollow', path);
     assert.equal(response.headers.get('x-robots-tag'), production ? null : 'noindex, nofollow', path);
+  }
+});
+
+test('editorial guides, services and demonstrations link to relevant pages', async () => {
+  const guides = reviewPages.filter(path => path.startsWith('/insights/'));
+  for (const path of guides) {
+    const html = await fetch(base + path).then(r => r.text());
+    const article = html.match(/<article\b[\s\S]*?<\/article>/)?.[0] ?? '';
+    const related = article.match(/Related service[\s\S]*?href="(\/services\/[^"]+)"/)?.[1];
+    assert.ok(related && searchPages.includes(related), path);
+    const service = await fetch(base + related).then(r => r.text());
+    assert.ok(service.includes(`href="${path}"`), `${related} links back to ${path}`);
+  }
+  for (const path of reviewPages.filter(page => page.startsWith('/work/'))) {
+    const html = await fetch(base + path).then(r => r.text());
+    const related = html.match(/Related service[\s\S]*?href="(\/services\/[^"]+)"/)?.[1];
+    assert.ok(related && searchPages.includes(related), path);
   }
 });
 
@@ -91,7 +134,7 @@ test('Googlebot and Bingbot receive the public HTML in production', async () => 
 
 test('technical representations are excluded from indexing and private-looking routes do not resolve', async () => {
   for (const [path, status] of [
-    ['/api/og?title=Technical', 200], ['/llms.txt', 200], ['/index.md', 200],
+    ['/llms.txt', 200], ['/index.md', 200],
     ['/.well-known/mcp/server-card.json', 200], ['/mcp', 405],
   ]) {
     const response = await fetch(base + path);
@@ -107,10 +150,30 @@ test('headers, JSON-LD, share image and invalid route', async () => {
   assert.match(response.headers.get('content-security-policy') || '', /object-src 'none'/);
   assert.match(response.headers.get('permissions-policy') || '', /camera=\(\)/);
   const html = await response.text();
-  for (const script of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(script[1]);
-  const image = await fetch(base + '/api/og?title=Audit%20share%20preview');
+  const schemas = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
+  const [organization, ...duplicates] = schemas.filter(schema => schema['@type'] === 'Organization');
+  assert.ok(organization);
+  assert.equal(duplicates.length, 0);
+  const contact = await fetch(base + '/contact').then(r => r.text());
+  assert.match(contact, /Enquiry hours<\/[^>]+>[\s\S]{0,500}>24\/7</);
+  assert.ok(contact.includes(`href="tel:${organization.contactPoint.telephone}"`));
+  assert.ok(contact.includes(`href="mailto:${organization.contactPoint.email}"`));
+  assert.deepEqual(organization.contactPoint.hoursAvailable, {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+    opens: '00:00',
+    closes: '23:59',
+  });
+  const legacy = await fetch(base + '/api/og?title=Audit%20share%20preview', { redirect: 'manual' });
+  assert.equal(legacy.status, 308);
+  assert.equal(new URL(legacy.headers.get('location'), base).pathname, '/aarysoft-social-preview.png');
+  const image = await fetch(base + '/aarysoft-social-preview.png');
   assert.equal(image.status, 200);
   assert.match(image.headers.get('content-type') || '', /image\/png/);
+  const png = Buffer.from(await image.arrayBuffer());
+  assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
+  assert.equal(png.readUInt32BE(16), 1200);
+  assert.equal(png.readUInt32BE(20), 630);
   const missing = await fetch(base + '/services/audit-nonexistent');
   assert.equal(missing.status, 404);
   const robots = [...(await missing.text()).matchAll(/<meta name="robots" content="([^"]*)"/g)];
@@ -122,14 +185,21 @@ test('agent discovery, negotiated Markdown and structured data', async () => {
   const homepage = await fetch(base, { headers: { Accept: 'text/html' } });
   assert.equal(homepage.status, 200);
   assert.match(homepage.headers.get('link') || '', /\/llms\.txt/);
-  assert.match(homepage.headers.get('vary') || '', /\baccept\b/i);
+  assert.ok(hasVaryToken(homepage, 'Accept'), 'HTML must vary on the exact Accept token, not only Accept-Encoding');
+  assert.match(homepage.headers.get('cache-control') || '', /\bno-store\b/);
   const html = await homepage.text();
+  assert.ok(Buffer.byteLength(html) < 260000, 'Homepage raw HTML must stay below the239KB optimization baseline plus a small regression margin');
+  assert.match(html, /src="\/agent-tools\.js"/);
+  const toolScript = await fetch(base + '/agent-tools.js');
+  assert.equal(toolScript.status, 200);
+  assert.match(await toolScript.text(), /registerTool/);
   assert.match(html, /"@type":"Service"/);
   const markdown = await fetch(base, { headers: { Accept: 'text/markdown' } });
   assert.equal(markdown.status, 200);
   assert.match(markdown.headers.get('content-type') || '', /text\/markdown/);
   assert.match(markdown.headers.get('x-robots-tag') || '', /\bnoindex\b/);
-  assert.match(markdown.headers.get('vary') || '', /\baccept\b/i);
+  assert.ok(hasVaryToken(markdown, 'Accept'));
+  assert.match(markdown.headers.get('cache-control') || '', /\bno-store\b/);
   const body = await markdown.text();
   assert.match(body, /^# Aarysoft Technologies/);
   assert.ok(body.length < html.length / 4, 'Markdown must be substantially smaller than HTML');
@@ -138,10 +208,76 @@ test('agent discovery, negotiated Markdown and structured data', async () => {
   if (robots.includes('search=yes')) assert.doesNotMatch(robots, /^Disallow: \/$/m);
   const llms = await fetch(base + '/llms.txt');
   assert.equal(llms.status, 200);
-  assert.match(await llms.text(), /\/services/);
+  const directory = await llms.text();
+  assert.match(directory, /\/services/);
+  assert.match(directory, /Business enquiries available 24\/7/);
   const card = await fetch(base + '/.well-known/mcp/server-card.json');
   assert.equal(card.status, 200);
   assert.match((await card.json()).transport.endpoint, /\/mcp$/);
+});
+
+test('www permanently redirects to the approved apex and preserves path and query', async () => {
+  const local = ['localhost', '127.0.0.1'].includes(new URL(base).hostname);
+  const path = '/services/web-development?ref=qa%20check&source=seo';
+  // Fetch can normalize Host to the URL authority. A raw local HTTP request
+  // exercises the app's host redirect without needing public DNS changes.
+  const response = local ? await new Promise(async (resolve, reject) => {
+    const { get } = await import(new URL(base).protocol === 'https:' ? 'node:https' : 'node:http');
+    const request = get(new URL(path, base), { headers: { Host: 'www.aarysoft.com' } }, response => {
+      response.resume();
+      resolve({ status: response.statusCode, location: response.headers.location });
+    });
+    request.on('error', reject);
+  }) : await fetch('https://www.aarysoft.com' + path, { redirect: 'manual' }).then(response => ({ status: response.status, location: response.headers.get('location') }));
+  assert.equal(response.status, 308);
+  const destination = new URL(response.location);
+  assert.equal(destination.origin, productionOrigin);
+  assert.equal(destination.pathname, '/services/web-development');
+  assert.equal(destination.searchParams.get('ref'), 'qa check');
+  assert.equal(destination.searchParams.get('source'), 'seo');
+});
+
+test('homepage representation stays correct in both request orders and honors Accept quality', async () => {
+  for (const accepts of [
+    ['text/html', 'text/markdown', 'text/html'],
+    ['text/markdown', 'text/html', 'text/markdown'],
+    ['text/markdown;q=0', 'text/html, text/markdown;q=0.2', 'text/html;q=0.2, text/markdown'],
+  ]) {
+    for (const accept of accepts) {
+      const response = await fetch(base + '/', { headers: { Accept: accept } });
+      const markdown = accept === 'text/markdown' || accept === 'text/html;q=0.2, text/markdown';
+      assert.equal(response.status, 200);
+      assert.ok(hasVaryToken(response, 'Accept'), accept);
+      assert.match(response.headers.get('cache-control') || '', /\bprivate\b/);
+      assert.match(response.headers.get('cache-control') || '', /\bno-store\b/);
+      assert.equal(response.headers.get('cdn-cache-control'), 'no-store');
+      assert.match(response.headers.get('content-type') || '', markdown ? /text\/markdown/ : /text\/html/);
+      assert.match(await response.text(), markdown ? /^# Aarysoft Technologies/ : /<h1[\s>]/);
+    }
+  }
+});
+
+test('editorial improvements are visible and match article structured data', async () => {
+  for (const slug of ['choosing-build-versus-buy', 'where-to-start-with-ai', 'core-web-vitals-are-an-engineering-problem', 'design-systems-that-survive', 'modernising-legacy-without-a-rewrite', 'cloud-cost-is-an-architecture-decision', 'integration-failures-should-be-loud']) {
+    const response = await fetch(base + '/insights/' + slug);
+    const html = await response.text();
+    assert.match(html, /In brief/, slug);
+    assert.match(html, /References and further reading/, slug);
+    assert.match(html, /Illustrative workflow/, slug);
+    assert.match(html, /How to check the result/, slug);
+    assert.match(html, /about#editorial-approach/, slug);
+    const schemas = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
+    const article = schemas.find(schema => schema['@type'] === 'BlogPosting');
+    assert.deepEqual(article.image, [new URL('/aarysoft-social-preview.png', article.mainEntityOfPage).href], slug);
+    assert.ok(article.citation.length > 0, slug);
+    assert.equal(article.dateModified, '2026-12-16');
+    for (const source of article.citation) assert.ok(html.includes(`href="${source}"`), source);
+    const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+    assert.ok(title && title.length <= 60, slug);
+  }
+  const about = await fetch(base + '/about').then(response => response.text());
+  assert.doesNotMatch(about, /Eleven years|12\+/);
+  assert.match(about, /id="editorial-approach"/);
 });
 
 test('public MCP supports initialization and read-only tool execution', async () => {
@@ -156,4 +292,8 @@ test('public MCP supports initialization and read-only tool execution', async ()
   assert.equal(list.result.tools.length, 3);
   const result = await rpc('tools/call', { name: 'list_services', arguments: {} });
   assert.ok(JSON.parse(result.result.content[0].text).length >= 8);
+  const company = await rpc('tools/call', { name: 'get_company_info', arguments: {} });
+  const { contact } = JSON.parse(company.result.content[0].text);
+  assert.equal(contact.enquiryHours, '24/7');
+  assert.equal(contact.whatsapp, `https://wa.me/${contact.phone.replace(/\D/g, '')}`);
 });

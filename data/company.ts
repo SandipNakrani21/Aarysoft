@@ -247,7 +247,7 @@ export const stats: Stat[] = [
   { value: "278+", countTo: 278, suffix: "+", label: "Happy Clients" },
   { value: "860+", countTo: 860, suffix: "+", label: "Projects Delivered" },
   { value: "50+", countTo: 50, suffix: "+", label: "Members" },
-  { value: "12+", countTo: 12, suffix: "+", label: "Years of Experience" },
+  { value: "2014", label: "Building Software Since" },
 ];
 
 /* ------------------------------------------------------------------ */
