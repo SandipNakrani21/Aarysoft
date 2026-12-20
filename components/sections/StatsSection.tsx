@@ -33,6 +33,7 @@ export function StatsSection() {
             </RevealItem>
           ))}
         </RevealGroup>
+        <p className="pb-5 text-sm text-ink-500">Company-reported figures. Client names and delivery records are not published here.</p>
       </div>
     </section>
   );

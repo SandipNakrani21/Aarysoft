@@ -8,7 +8,7 @@ import { CtaSection } from "@/components/sections/CtaSection";
 import { ArrowIcon, ButtonLink } from "@/components/ui/Button";
 
 export const metadata = buildMetadata({
-  title: "Work",
+  title: "Software Platform Demonstrations",
   description:
     "Demonstration platforms by Aarysoft across travel, manufacturing, healthcare, e-commerce, logistics and care services.",
   path: "/work",
@@ -22,7 +22,7 @@ export default function WorkPage() {
 
       <PageHero
         eyebrow="Work"
-        lines={["Digital Products Built", "for Real-World Business."]}
+        lines={["Software Platform", "Demonstrations"]}
         description="A selection of the demonstration platforms, spanning a range of industries and business needs. Each one walks through the challenge and the decisions behind it."
         breadcrumb={[{ name: "Work", href: "/work" }]}
       >

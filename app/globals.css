@@ -507,6 +507,33 @@
     overflow: hidden;
     background: transparent;
   }
+  /* Both labels share one grid cell so the button and arrow stay in place. */
+  .hero-cta-label {
+    display: inline-grid;
+    white-space: nowrap;
+  }
+  .hero-cta-label > span {
+    grid-area: 1 / 1;
+    justify-self: start;
+  }
+  .hero-cta-label > span + span {
+    visibility: hidden;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-cta-label > span {
+      animation: hero-cta-type 5.6s infinite steps(20, end);
+    }
+    .hero-cta-label > span + span {
+      visibility: visible;
+      animation-delay: -2.8s;
+      animation-timing-function: steps(15, end);
+    }
+  }
+  @keyframes hero-cta-type {
+    0%, 48%, 100% { clip-path: inset(0 100% 0 0); }
+    16%, 36% { clip-path: inset(0); }
+  }
+
   /* Outline, with the two gaps knocked out of it. */
   .btn-cut::after {
     content: "";

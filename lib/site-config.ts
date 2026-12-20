@@ -8,9 +8,14 @@ function profile(label: string, href: string | undefined, icon: string) {
 
 const contactPhone = process.env.NEXT_PUBLIC_CONTACT_PHONE ?? "+91 94294 28200";
 const phoneHref = contactPhone.replace(/[^+0-9]/g, "");
-const whatsappUrl = process.env.NEXT_PUBLIC_WHATSAPP_URL ?? `https://wa.me/${phoneHref.replace(/\D/g, "")}`;
+const whatsappUrl = `https://wa.me/${phoneHref.replace(/\D/g, "")}`;
 
 const brandName = "Aarysoft";
+const address = {
+  streetAddress: "2001-2002, IT Park",
+  addressLocality: "Surat",
+  addressCountry: "IN",
+} as const;
 
 export const site = {
   name: `${brandName} Technologies`,
@@ -45,8 +50,14 @@ export const site = {
     /* Digits only, for the tel: link. */
     phoneHref,
     whatsappUrl,
-    location: "2001–2002, IT Park, Surat",
-    workingHours: "09:00 AM – 05:00 PM IST",
+    address,
+    location: `${address.streetAddress}, ${address.addressLocality}`,
+    enquiryHours: "24/7",
+    enquirySchedule: {
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      opens: "00:00",
+      closes: "23:59",
+    },
   },
 
   social: [

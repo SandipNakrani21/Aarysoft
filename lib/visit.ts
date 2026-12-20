@@ -10,7 +10,7 @@
  */
 
 export const VISITED_KEY = "aarsoft-visited";
-export const CONSENT_KEY = "aarsoft-cookie-consent";
+export const CONSENT_KEY = "aarysoft-analytics-consent-v1";
 
 /** Set on <html> before first paint by the inline script in the root layout. */
 export const VISITED_ATTR = "data-visited";

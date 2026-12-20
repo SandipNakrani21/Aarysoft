@@ -4,13 +4,15 @@ import { services } from "@/data/services";
 export const agentPages = [
   ["Home", "/", "Company overview"],
   ["Services", "/services", "Software engineering practice areas"],
+  ["Choosing a software service", "/services#choosing-a-service", "A decision guide for custom builds, integrations and automation"],
   ["Solutions", "/solutions", "Business technology solutions"],
   ["Industries", "/industries", "Industries served"],
   ["About", "/about", "Company and approach"],
-  ["Work", "/work", "Project case studies"],
+  ["Release checks for this website", "/about#release-verification", "First-party example of how Aarysoft verifies a release"],
+  ["Work", "/work", "Illustrative software platform demonstrations"],
   ["Insights", "/insights", "Technology articles"],
   ["Careers", "/careers", "Careers and recruitment"],
-  ["Contact", "/contact", "Business enquiries"],
+  ["Contact", "/contact", `Business enquiries available ${site.contact.enquiryHours}`],
   ["Privacy", "/privacy", "Privacy policy"],
   ["Terms", "/terms", "Terms of use"],
 ] as const;
@@ -20,7 +22,20 @@ export function agentServices() {
 }
 
 export function companyInfo() {
-  return { name: site.name, description: site.description, website: site.url, location: site.headquarters, contact: { email: site.contact.email, careersEmail: site.contact.careersEmail, phone: site.contact.phoneHref, whatsapp: site.contact.whatsappUrl, page: `${site.url}/contact` } };
+  return {
+    name: site.name,
+    description: site.description,
+    website: site.url,
+    location: site.headquarters,
+    contact: {
+      email: site.contact.email,
+      careersEmail: site.contact.careersEmail,
+      phone: site.contact.phoneHref,
+      whatsapp: site.contact.whatsappUrl,
+      enquiryHours: site.contact.enquiryHours,
+      page: `${site.url}/contact`,
+    },
+  };
 }
 
 export function homepageMarkdown() {

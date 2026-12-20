@@ -76,3 +76,14 @@ test('server content survives blocked JavaScript and IDs are unique', async ({ b
   expect(new Set(ids).size).toBe(ids.length);
   await context.close();
 });
+
+test('solution photography is responsive and breadcrumb links have room to tap', async ({ page }) => {
+  await page.goto('/solutions');
+  const image = page.locator('img[srcset*="photography"]').first();
+  await expect(image).toHaveAttribute('loading', 'lazy');
+  await expect(image).toHaveAttribute('sizes', /50vw/);
+  await image.scrollIntoViewIfNeeded();
+  await expect.poll(() => image.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  const home = page.getByRole('navigation', { name: 'Breadcrumb' }).getByRole('link', { name: 'Home' });
+  expect((await home.boundingBox())?.height).toBeGreaterThanOrEqual(24);
+});

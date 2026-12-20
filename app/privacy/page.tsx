@@ -1,5 +1,6 @@
 import { site } from "@/lib/site-config";
-import { buildMetadata } from "@/lib/seo";
+import { breadcrumbSchema, buildMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHero } from "@/components/sections/PageHero";
 import { Section } from "@/components/ui/Section";
 import { LegalDocument } from "@/components/sections/LegalDocument";
@@ -11,6 +12,7 @@ export const metadata = buildMetadata({
   path: "/privacy",
 });
 
+const analyticsEnabled = Boolean(process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID);
 const sections = [
   {
     heading: "What this policy covers",
@@ -22,7 +24,8 @@ const sections = [
     heading: "Information we collect",
     body: [
       "The contact form prepares a draft in your own email app. If you choose to send it, the message includes: your name, work email, company, phone number, the service you are interested in, an optional budget range, and your project description.",
-      "The hosting provider may process technical request data to operate and secure the site. No optional analytics or advertising tracker is currently installed.",
+      "The hosting provider may process technical request data to operate and secure the site.",
+      ...(analyticsEnabled ? ["If you allow analytics, Google Analytics measures information such as pages visited, referral sources, and browser or device details to help us understand how the site is used. The website's contact form does not send enquiry details to Google Analytics."] : []),
     ],
   },
   {
@@ -47,7 +50,10 @@ const sections = [
   {
     heading: "Cookies",
     body: [
-      "This site currently uses no optional analytics or advertising cookies. Necessary browser state may support interface behavior. Optional tracking will require an updated policy and preference controls before activation.",
+      "The site uses browser storage to remember interface settings.",
+      analyticsEnabled
+        ? "Google Analytics cookies are optional. Analytics starts only after you choose Allow analytics. You can withdraw your choice at any time under Cookie settings in the footer. The site does not enable advertising features for this tag."
+        : "This build uses no optional analytics or advertising cookies.",
     ],
   },
   {
@@ -61,6 +67,7 @@ const sections = [
 export default function PrivacyPage() {
   return (
     <>
+      <JsonLd data={breadcrumbSchema([{ name: "Privacy Policy", path: "/privacy" }])} />
       <PageHero
         eyebrow="Legal"
         lines={["Privacy", "Policy."]}

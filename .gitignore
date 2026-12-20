@@ -2,6 +2,9 @@ node_modules
 .next
 .next-audit
 .next-agent
+.next-remediation
+.next-ready
+.security
 test-results
 playwright-report
 out

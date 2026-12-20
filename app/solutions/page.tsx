@@ -8,7 +8,7 @@ import { CtaSection } from "@/components/sections/CtaSection";
 import { ArrowIcon, ButtonLink } from "@/components/ui/Button";
 
 export const metadata = buildMetadata({
-  title: "Solutions",
+  title: "Business Software Solutions",
   description:
     "SaaS platforms, enterprise software, CRM and ERP systems, e-commerce, business automation, AI applications, customer portals and analytics built around business outcomes.",
   path: "/solutions",
@@ -28,8 +28,8 @@ export default function SolutionsPage() {
 
       <PageHero
         eyebrow="Solutions"
-        lines={["Platforms Built Around", "a Business Outcome."]}
-        description="Every solution here starts from a problem that costs time or revenue. The technology is how we get there, not the point of it."
+        lines={["Business Software", "Solutions"]}
+        description="Explore SaaS platforms, ERP and CRM systems, customer portals, e-commerce and automation. Each option explains the workflow it supports and the capabilities it can bring together."
         breadcrumb={[{ name: "Solutions", href: "/solutions" }]}
       >
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">

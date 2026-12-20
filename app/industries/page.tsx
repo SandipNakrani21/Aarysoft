@@ -9,9 +9,9 @@ import { CtaSection } from "@/components/sections/CtaSection";
 import { ArrowIcon, ButtonLink } from "@/components/ui/Button";
 
 export const metadata = buildMetadata({
-  title: "Industries",
+  title: "Software Solutions by Industry",
   description:
-    "Software for healthcare, finance, retail, e-commerce, logistics, education, real estate, manufacturing, professional services and startups.",
+    "Software solutions for manufacturing, healthcare, logistics, e-commerce, travel and hospitality, and care services.",
   path: "/industries",
   keywords: [
     "healthcare software development",
@@ -44,9 +44,9 @@ export default function IndustriesPage() {
 
       <PageHero
         eyebrow="Industries"
-        lines={["Context Matters", "as Much as Code."]}
+        lines={["Software Solutions", "by Industry"]}
         gradientLines={[1]}
-        description="We work across sectors, and we treat the differences between them as part of the engineering problem rather than a detail to pick up later."
+        description="Aarysoft designs software for manufacturing, healthcare, logistics, e-commerce, travel and care services. Workflow, safety and reporting requirements shape the design in each sector."
         breadcrumb={[{ name: "Industries", href: "/industries" }]}
       >
         <div className="mt-8">

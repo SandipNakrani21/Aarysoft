@@ -6,9 +6,8 @@ import { canonicalUrl, isIndexablePath } from "@/lib/indexing";
 const organizationId = `${site.url}/#organization`;
 const websiteId = `${site.url}/#website`;
 
-function shareImage(title: string) {
-  return `${site.url}/api/og?title=${encodeURIComponent(title)}`;
-}
+const shareImage = `${site.url}/aarysoft-social-preview.png`;
+const shareImageAlt = `${site.name} — Digital Engineering & Product Development`;
 
 type SeoInput = {
   title: string;
@@ -17,6 +16,7 @@ type SeoInput = {
   path: string;
   type?: "website" | "article";
   publishedTime?: string;
+  modifiedTime?: string;
   keywords?: string[];
   /** Skip the site-name suffix for titles that already include it. */
   absoluteTitle?: boolean;
@@ -33,12 +33,12 @@ export function buildMetadata({
   path,
   type = "website",
   publishedTime,
+  modifiedTime,
   keywords,
   absoluteTitle = false,
 }: SeoInput): Metadata {
   const url = canonicalUrl(path);
   const indexable = isIndexablePath(path);
-  const ogImage = shareImage(title);
   const ogTitle = absoluteTitle ? title : `${title} | ${site.name}`;
 
   return {
@@ -63,13 +63,14 @@ export function buildMetadata({
       locale: site.locale,
       type,
       ...(publishedTime ? { publishedTime } : {}),
-      images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
+      ...(modifiedTime ? { modifiedTime } : {}),
+      images: [{ url: shareImage, width: 1200, height: 630, alt: shareImageAlt, type: "image/png" }],
     },
     twitter: {
       card: "summary_large_image",
       title: ogTitle,
       description,
-      images: [ogImage],
+      images: [{ url: shareImage, alt: shareImageAlt }],
     },
   };
 }
@@ -97,12 +98,21 @@ export function organizationSchema() {
     logo: `${site.url}${brandLogo.mark}`,
     email: site.contact.email,
     telephone: site.contact.phoneHref,
-    contactPoint: { "@type": "ContactPoint", contactType: "sales", telephone: site.contact.phoneHref, email: site.contact.email, url: site.contact.whatsappUrl },
+    publishingPrinciples: `${canonicalUrl("/about")}#editorial-approach`,
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "sales",
+      telephone: site.contact.phoneHref,
+      email: site.contact.email,
+      url: canonicalUrl("/contact"),
+      hoursAvailable: {
+        "@type": "OpeningHoursSpecification",
+        ...site.contact.enquirySchedule,
+      },
+    },
     address: {
       "@type": "PostalAddress",
-      streetAddress: "2001–2002, IT Park",
-      addressLocality: "Surat",
-      addressCountry: "IN",
+      ...site.contact.address,
     },
     ...(profiles.length > 0 && { sameAs: profiles }),
   };
@@ -127,7 +137,7 @@ export function serviceSchema(name: string, description: string, path: string) {
     "@type": "Service",
     name,
     description,
-    url: `${site.url}${path}`,
+    url: canonicalUrl(path),
     provider: { "@id": organizationId },
     areaServed: "Worldwide",
   };
@@ -153,7 +163,7 @@ export function breadcrumbSchema(items: { name: string; path: string }[]) {
       "@type": "ListItem",
       position: i + 1,
       name: item.name,
-      item: `${site.url}${item.path}`,
+      item: canonicalUrl(item.path),
     })),
   };
 }
@@ -164,6 +174,8 @@ export function articleSchema(post: {
   date: string;
   author: string;
   slug: string;
+  references?: { label: string; href: string }[];
+  updated?: string;
 }) {
   return {
     "@context": "https://schema.org",
@@ -171,10 +183,12 @@ export function articleSchema(post: {
     headline: post.title,
     description: post.excerpt,
     datePublished: post.date,
-    image: [shareImage(post.title)],
+    ...(post.updated ? { dateModified: post.updated } : {}),
+    image: [shareImage],
     inLanguage: "en",
     author: { "@type": "Organization", name: post.author, url: `${site.url}/about` },
     publisher: { "@id": organizationId },
     mainEntityOfPage: `${site.url}/insights/${post.slug}`,
+    ...(post.references?.length ? { citation: post.references.map(reference => reference.href) } : {}),
   };
 }

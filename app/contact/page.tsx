@@ -12,7 +12,7 @@ import { ContactForm } from "@/components/forms/ContactForm";
 import { Card, CardContent } from "@/components/shadcn/card";
 
 export const metadata = buildMetadata({
-  title: "Contact",
+  title: "Contact Aarysoft Technologies in Surat",
   description:
     `Start a project with ${site.name}. Send a short brief and we will come back with an honest view of scope, approach and timelines.`,
   path: "/contact",
@@ -60,7 +60,7 @@ const channels = [
     label: "Phone",
     value: site.contact.phone,
     href: `tel:${site.contact.phoneHref}`,
-    note: site.contact.workingHours,
+    note: `Enquiries ${site.contact.enquiryHours}`,
   },
   {
     icon: WhatsAppIcon,
@@ -77,9 +77,9 @@ const channels = [
   },
   {
     icon: Clock,
-    label: "Working hours",
-    value: site.contact.workingHours,
-    note: "India Standard Time",
+    label: "Enquiry hours",
+    value: site.contact.enquiryHours,
+    note: "Every day",
   },
 ];
 
@@ -91,7 +91,7 @@ export default function ContactPage() {
 
       <PageHero
         eyebrow="Contact"
-        lines={["Let's Build", "Something Meaningful."]}
+        lines={["Contact Aarysoft", "Technologies"]}
         gradientLines={[1]}
         description="Tell us what you are trying to achieve. We will come back with an honest view of the scope, the approach and where the risks are."
         breadcrumb={[{ name: "Contact", href: "/contact" }]}

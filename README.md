@@ -6,6 +6,14 @@ SEO, with native scrolling, readable server content and desktop motion enhanceme
 
 ## Running it
 
+### Security gate before every push and build
+
+Run `npm ci` and `npm run security:check` before publishing. This checks the exact installed/locked Next.js versions, vendor-confirmed patched floors (Next 15.5.31 / 16.5.2 and semver 6.3.2 / 7.8.6), and all vulnerability severities in the public npm audit. Registry errors, timeouts or any reported vulnerability block the gate. An audit returning zero does not override known vulnerable package floors.
+
+`npm run build` and `npm run build:production` run the online gate first. `npm run start` verifies the installed/locked patched versions offline before listening, so service restarts do not depend on registry availability. `npm install` / `npm ci` installs `.githooks/pre-push` via `prepare` for local checkouts; `npm run security:install-hooks` reinstalls it. The hook audits the exact dependency files in each pushed revision and refuses a mismatch with the checked working tree. Do not bypass the hook with `--no-verify`, `--ignore-scripts` or an alternate build/start command.
+
+GitHub Actions checks security on pushes, PRs and daily scheduled runs. Dependabot checks npm updates daily. Protect the production branch with the required Website quality/verify check and configure Hostinger to build using the npm commands above. Repository code cannot enable remote branch protection or stop an account owner from bypassing controls; confirm those settings in GitHub/hPanel before deployment. The security gate covers known dependency advisories, not a guarantee that no undiscovered vulnerability exists.
+
 ```bash
 npm install
 npm run dev
@@ -36,11 +44,23 @@ server first, or build, then restart dev.
 
 Every push to the default branch redeploys production; other branches get preview URLs.
 
-Set `NEXT_PUBLIC_SITE_URL=https://aarysoft.com` for the canonical public deployment. Vercel previews and builds on other origins stay noindex. Outside Vercel, use the production build command below to enable indexing on the apex domain. HSTS is opt-in using `ENABLE_HSTS=true` after host verification.
+The committed `.env.production` supplies the approved public origin (`https://aarysoft.com`) and enables production indexing for standard Next.js builds. Host environment variables take precedence. Vercel previews stay noindex; staging must explicitly set `SITE_INDEXABLE=false`. Development does not load `.env.production`. HSTS is opt-in using `ENABLE_HSTS=true` after host verification.
 
 ### Hostinger production deployment
 
+Agent-readiness changes register two public read-only WebMCP tools from `/agent-tools.js` on page load, before React hydration is required. Feature detection prefers `document.modelContext` and supports the legacy navigator surface; unsupported browsers remain usable. Tool execution forwards cancellation signals and returns actionable HTTP errors. No forms are submitted by these tools.
+
+The production robots policy explicitly permits public paths for OAI-SearchBot, GPTBot, Claude-SearchBot, ClaudeBot, Claude-User, ChatGPT-User, Google-Extended and PerplexityBot while retaining the private API-path rule and independent training-use signal. Staging remains blocked. The sitemap lists only approved canonical public pages and uses maintained content-revision dates from `data/content-revisions.ts`; update those dates for meaningful changes, not on every build.
+
+The homepage remains prerendered with its complete text/navigation available without JavaScript. A shared hydration boundary avoids duplicating the whole section tree in inline React payloads; decorative node artwork loads after hydration. This reduces raw HTML at the cost of a larger homepage client bundle. The compact `/index.md` and negotiated Markdown alternatives remain available without user-agent content swapping. Test actual Hostinger token thresholds after deploying; a byte reduction is not a guaranteed scanner pass.
+
 Use `npm run build:production` as the build command for the approved Hostinger deployment at `https://aarysoft.com`. It sets the canonical origin and enables indexing before Next.js builds the pages, robots rules, sitemap and response headers. The normal start command is `npm run start`. Use `npm run build` with `SITE_INDEXABLE=false` for staging. Vercel previews stay excluded with the normal build command.
+
+`npm run start` uses the production Node entry point in `scripts/start-production.mjs`. Next.js 15 replaces the homepage's `Vary` header during rendering, so this entry point preserves `Accept` alongside Next's RSC tokens at the response boundary. Homepage representations, robots.txt and sitemap.xml use `no-store` headers to prevent stale indexing rules or mixed HTML/Markdown responses in shared caches. The application pages are still prerendered. Do not replace this start command with `next start` on Hostinger; adapters that bypass the Node entry point need equivalent response/cache rules at their edge.
+
+Startup checks that the runtime canonical origin and indexing policy match the build. A stale host override fails clearly instead of serving contradictory robots metadata and response headers. Set `NEXT_PUBLIC_SITE_URL=https://aarysoft.com` and `SITE_INDEXABLE=true` for both production build and runtime. `www.aarysoft.com` permanently redirects to the apex, retaining path and query. The host/CDN may need a one-time cache purge after deployment, and must forward the original Host header for the application redirect to apply.
+
+Hostinger's generic `npm run build` also loads the committed production defaults. Remove any stale host override of `SITE_INDEXABLE=false`, or set `NEXT_PUBLIC_SITE_URL=https://aarysoft.com` and `SITE_INDEXABLE=true` in hPanel. If you change these settings, run a fresh build through Redeploy so Next.js regenerates the HTML, headers and sitemap. Purge the host/CDN cache after deployment if it continues serving the previous robots rules or headers.
 
 `lib/indexing.ts` lists the pages approved for search. Page robots metadata and the XML sitemap use that same policy. Work demonstrations, insights, careers and legal notices remain publicly readable with `noindex, follow` pending publication review. The preview build blocks crawling and publishes an empty sitemap.
 
@@ -187,7 +207,7 @@ structured data: Organization, WebSite, BreadcrumbList, Service, FAQPage and
 BlogPosting.
 
 - `app/sitemap.ts` and `app/robots.txt/route.ts` generate `/sitemap.xml` and `/robots.txt` using the configured indexing policy.
-- `app/api/og/route.tsx` renders a branded Open Graph image per page at request time.
+- `public/aarysoft-social-preview.png` is the shared Open Graph and X preview. Older `/api/og` links redirect to the static image.
 - The site URL behind canonical links and the sitemap is resolved in `next.config.mjs`. On Vercel it follows the project's production domain automatically; set `NEXT_PUBLIC_SITE_URL` only to override it.
 
 ## Accessibility

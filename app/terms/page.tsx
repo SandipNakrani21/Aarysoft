@@ -1,5 +1,6 @@
 import { site } from "@/lib/site-config";
-import { buildMetadata } from "@/lib/seo";
+import { breadcrumbSchema, buildMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHero } from "@/components/sections/PageHero";
 import { Section } from "@/components/ui/Section";
 import { LegalDocument } from "@/components/sections/LegalDocument";
@@ -62,6 +63,7 @@ const sections = [
 export default function TermsPage() {
   return (
     <>
+      <JsonLd data={breadcrumbSchema([{ name: "Terms", path: "/terms" }])} />
       <PageHero
         eyebrow="Legal"
         lines={["Terms", "of Use."]}
