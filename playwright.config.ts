@@ -3,6 +3,7 @@ import { defineConfig } from '@playwright/test';
 export default defineConfig({
   testDir: './tests/browser',
   fullyParallel: true,
+  failOnFlakyTests: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,
   use: { baseURL: process.env.TEST_BASE_URL || 'http://localhost:3004', trace: 'retain-on-failure' },
   projects: [320, 390, 768, 1024, 1440, 1920].map(width => ({

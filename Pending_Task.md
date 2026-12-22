@@ -127,3 +127,5 @@ The social preview uses a static image. Existing `/api/og` links redirect to it.
 
 - Owner authorized committing/pushing all prepared dependency, indexing, cache and release-verification fixes to Dev after fresh security and QA gates. This supersedes the earlier local-only push restriction.
 - Production deployment and actual hosting security/AI Readiness remain separately verifiable tasks; Dev push alone is not a production release. Organization sameAs and all P1–P8 owner-proof items remain deferred.
+
+- Dev CI follow-up: corrected a reproduced hover/click race in desktop icon QA;30 repeated cases and the full111-case local browser suite pass (3not applicable). CI now rejects flaky outcomes. Runtime source/dependencies are unchanged. See docs/audits/dev-ci-menu-followup.md; actual Hostinger rollout and sameAs remain pending.
