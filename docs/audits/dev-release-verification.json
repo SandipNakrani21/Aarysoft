@@ -1,0 +1,72 @@
+{
+  "checkedAt": "2026-12-22T16:16:37.368Z",
+  "branch": "Dev",
+  "baseCommit": "a2dd07a8cb8e7596bab50ea24f309d97a1bb53e3",
+  "buildId": "BdWMB1Na27EzqaVPqN6MP",
+  "validation": {
+    "lint": "pass",
+    "typecheck": "pass",
+    "unitTestsPassed": 12,
+    "productionBuild": "pass",
+    "httpTestsPassed": 13,
+    "browser": {
+      "startTime": "2026-12-22T16:13:16.079Z",
+      "duration": 152545.568,
+      "expected": 111,
+      "skipped": 3,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  },
+  "dependencySecurity": {
+    "checkedAt": "2026-12-22T16:16:37.225Z",
+    "lockfileSha256": "78a782acb90620e0f874af7ef8e3369a25cda6c1f04adf7e8d1c5ccdc0031f8d",
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    }
+  },
+  "mechanicalAudit": {
+    "checkedAt": "2026-12-22T16:13:25.210Z",
+    "deferredFindings": [
+      {
+        "category": "Entity verification",
+        "name": "verified Organization sameAs profiles",
+        "pass": false,
+        "detail": "Owner deferred: verified official profile URLs needed."
+      }
+    ]
+  },
+  "basicCredentialPatternCheck": {
+    "checkedAt": "2026-12-22T16:13:50.521Z",
+    "scope": "Basic credential-format review of pending release text files; not a comprehensive application security audit",
+    "textFilesReviewed": 145,
+    "findings": []
+  },
+  "lastAcceptedEvidenceScores": [
+    {
+      "category": "Content / E-E-A-T evidence",
+      "score": 44.58
+    },
+    {
+      "category": "AEO readiness",
+      "score": 95
+    },
+    {
+      "category": "GEO readiness",
+      "score": 90
+    },
+    {
+      "category": "Local / International readiness",
+      "score": 85
+    }
+  ],
+  "ownerProof": "Deferred by owner; every outstanding criterion is in Pending_Task.md",
+  "sameAs": "Deferred by owner",
+  "pushAuthorization": "Owner explicitly authorized Dev push after passing security and QA; actual remote receipt is verified separately",
+  "productionVerification": "Not performed; Dev push is not deployed security or hPanel certification"
+}

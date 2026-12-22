@@ -1,16 +1,9 @@
 "use client";
 
-import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Cookie } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ComponentProps } from "react";
 import { Button } from "@/components/ui/Button";
-import { useIntroDone } from "@/lib/intro";
-import { CONSENT_KEY, readStorage, writeStorage, type Consent } from "@/lib/visit";
-import { EASE_OUT } from "@/lib/motion";
-
-/* A beat after the loader clears, so the page lands before the notice does. */
-const DELAY_MS = 700;
+import { CONSENT_KEY, CONSENT_NOTICE_ATTR, readStorage, writeStorage, type Consent } from "@/lib/visit";
 const consentDefaults = {
   analytics_storage: "denied",
   ad_storage: "denied",
@@ -54,59 +47,76 @@ function applyChoice(measurementId: string, choice: Consent) {
   document.head.append(script);
 }
 
+function useHydratedControl() {
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
+  return ready;
+}
+
+/** Arm only the tiny control, rather than rerendering the whole notice. */
+function ConsentAction(props: ComponentProps<typeof Button>) {
+  const ready = useHydratedControl();
+  return <Button {...props} disabled={!ready || props.disabled} />;
+}
+
+function ConsentSettings({ expanded, ...props }: ComponentProps<"button"> & { expanded: boolean }) {
+  const ready = useHydratedControl();
+  return <button {...props} disabled={!ready} aria-expanded={ready ? expanded : undefined} />;
+}
+
 export function CookieConsent({ measurementId }: { measurementId: string }) {
-  const introDone = useIntroDone();
-  const reduced = useReducedMotion();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(true);
 
   useEffect(() => {
-    if (!introDone) return;
     const saved = readStorage(CONSENT_KEY);
-    if (saved === "accepted" || saved === "declined") applyChoice(measurementId, saved);
-    const timer = saved === "accepted" || saved === "declined" ? undefined : window.setTimeout(() => {
-      const current = readStorage(CONSENT_KEY);
-      if (current !== "accepted" && current !== "declined") setOpen(true);
-    }, DELAY_MS);
+    if (saved === "accepted" || saved === "declined") {
+      applyChoice(measurementId, saved);
+      document.documentElement.removeAttribute(CONSENT_NOTICE_ATTR);
+      setOpen(false);
+    } else {
+      document.documentElement.setAttribute(CONSENT_NOTICE_ATTR, "");
+    }
     const syncChoice = (event: StorageEvent) => {
       if (event.key !== CONSENT_KEY) return;
       if (event.newValue === "accepted" || event.newValue === "declined") {
         applyChoice(measurementId, event.newValue);
+        document.documentElement.removeAttribute(CONSENT_NOTICE_ATTR);
         setOpen(false);
       }
     };
     window.addEventListener("storage", syncChoice);
     return () => {
-      window.clearTimeout(timer);
       window.removeEventListener("storage", syncChoice);
     };
-  }, [introDone, measurementId]);
+  }, [measurementId]);
 
   const choose = (value: Consent) => {
     writeStorage(CONSENT_KEY, value);
     applyChoice(measurementId, value);
+    document.documentElement.removeAttribute(CONSENT_NOTICE_ATTR);
     setOpen(false);
   };
 
   return (
     <>
-      <button
+      <ConsentSettings
         type="button"
-        aria-expanded={open}
-        onClick={() => setOpen(!open)}
+        expanded={open}
+        aria-controls="cookie-notice"
+        onClick={() => {
+          document.documentElement.toggleAttribute(CONSENT_NOTICE_ATTR, !open);
+          setOpen(!open);
+        }}
         className="transition-colors duration-200 hover:text-white"
       >
         Cookie settings
-      </button>
-      <AnimatePresence>
+      </ConsentSettings>
       {open && (
-        <motion.section
+        <section
+          id="cookie-notice"
           aria-labelledby="cookie-title"
           aria-describedby="cookie-body"
           className="fixed bottom-4 left-4 right-4 z-[80] rounded-[var(--radius-lg)] border border-ink-200 bg-white p-5 shadow-[0_24px_60px_-20px_rgba(13,12,21,0.35)] sm:bottom-6 sm:left-6 sm:right-auto sm:w-[25rem] sm:p-6"
-          initial={reduced ? { opacity: 0 } : { opacity: 0, y: 24, scale: 0.98 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={reduced ? { opacity: 0 } : { opacity: 0, y: 16 }}
-          transition={{ duration: 0.5, ease: EASE_OUT }}
         >
           <div className="flex items-start gap-4">
             <span
@@ -123,25 +133,24 @@ export function CookieConsent({ measurementId }: { measurementId: string }) {
               <p id="cookie-body" className="mt-1.5 text-[0.9375rem] leading-relaxed text-ink-500">
                 Allow Google Analytics cookies to help us understand how visitors use this site.
                 You can change your choice under Cookie settings. Read our{" "}
-                <Link href="/privacy" className="font-medium text-ink-900 underline underline-offset-2">
+                <a href="/privacy" className="font-medium text-ink-900 underline underline-offset-2">
                   Privacy Policy
-                </Link>
+                </a>
                 .
               </p>
             </div>
           </div>
 
           <div className="mt-5 grid grid-cols-2 gap-3">
-            <Button variant="secondary" className="w-full" onClick={() => choose("declined")}>
+            <ConsentAction variant="secondary" className="w-full" onClick={() => choose("declined")}>
               Decline
-            </Button>
-            <Button className="w-full" onClick={() => choose("accepted")}>
+            </ConsentAction>
+            <ConsentAction className="w-full" onClick={() => choose("accepted")}>
               Allow analytics
-            </Button>
+            </ConsentAction>
           </div>
-        </motion.section>
+        </section>
       )}
-      </AnimatePresence>
     </>
   );
 }

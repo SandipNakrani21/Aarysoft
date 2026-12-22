@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "publisher": "Aarysoft Technologies",
+  "project": "Aarysoft website",
+  "scope": "Historical first-party LOCAL production-mode validation snapshot. Public deployment, traffic, rankings and client outcomes were not measured.",
+  "capturedAt": "2026-12-20T19:53:43.792Z",
+  "method": "UTF-8 byte length and SHA-256 of fetched uncompressed HTML response text; same localhost URL and HTTP corpus script across two development builds.",
+  "before": {
+    "buildId": "kVPxK7im8C-awA-1KWB14",
+    "capturedAt": "2026-12-20T19:20:37.369Z",
+    "htmlBytes": 234855,
+    "responseSha256": "c052c0b394c9ac33feadb5fc7604cb8ca56617cd0d4883e1d7520c102995794c"
+  },
+  "after": {
+    "buildId": "W_cDqAfa-nALDuihAwHzK",
+    "capturedAt": "2026-12-20T19:53:43.792Z",
+    "htmlBytes": 71786,
+    "responseSha256": "6f01ee18f87d200f092280bc7781cd21e9d15608fbc25b6ad892e8b4bc30ed8a"
+  },
+  "checks": {
+    "approvedIndexablePages": 14,
+    "contentUrlsHttpChecked": 32,
+    "httpTestsPassed": 12,
+    "browserTestsPassed": 93,
+    "browserTestsSkipped": 3,
+    "browserTestsFailed": 0,
+    "viewportWidths": [
+      320,
+      390,
+      768,
+      1024,
+      1440,
+      1920
+    ]
+  },
+  "limitations": [
+    "The publisher collected these local measurements; no independent certification is implied.",
+    "Response digests identify the captured responses; the snapshot does not verify company scale figures or client results.",
+    "This dated record refers to the listed builds, not later development or the public deployment."
+  ]
+}

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { SpriteIcon } from "@/components/ui/SpriteIcon";
 import { trustLabels } from "@/data/company";
 
 function TechnologyList({ duplicate = false }: { duplicate?: boolean }) {
@@ -17,7 +18,7 @@ function TechnologyList({ duplicate = false }: { duplicate?: boolean }) {
             {item.logo ? (
               <Image src={item.logo} alt="" width={32} height={32} className="size-6 shrink-0 object-contain md:size-8" />
             ) : Glyph ? (
-              <Glyph className="size-6 shrink-0 text-ink-700 md:size-8" strokeWidth={1.6} aria-hidden="true" />
+              <SpriteIcon icon={Glyph} className="size-6 shrink-0 text-ink-700 md:size-8" strokeWidth={1.6} />
             ) : null}
             <span>{item.name}</span>
           </li>

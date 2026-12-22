@@ -1,0 +1,488 @@
+{
+  "method": "Fixed on-site heuristic derived from installed seo-technical, seo-agentic and seo-schema criteria. Not an official search-engine or Hostinger score. Unknown external measurements excluded explicitly, not treated as passes. Baseline captured before this follow-up's edits using kVPxK7im8C-awA-1KWB14 build and prior passing QA evidence.",
+  "baselineBuild": "kVPxK7im8C-awA-1KWB14",
+  "technicalSeo": {
+    "baselineScore": 97,
+    "maximum": 100,
+    "criteria": [
+      {
+        "id": "crawl-policy",
+        "weight": 5,
+        "status": "pass",
+        "evidence": "robots 200 text/plain, approved pages and resources allowed",
+        "afterStatus": "pass"
+      },
+      {
+        "id": "sitemap-content",
+        "weight": 5,
+        "status": "pass",
+        "evidence": "14 approved canonical URLs, valid non-future lastmod dates",
+        "afterStatus": "pass"
+      },
+      {
+        "id": "crawl-links",
+        "weight": 5,
+        "status": "pass",
+        "evidence": "Homepage navigation/service links expose approved pages within three clicks",
+        "afterStatus": "pass"
+      },
+      {
+        "id": "crawl-responses",
+        "weight": 5,
+        "status": "pass",
+        "evidence": "12 HTTP tests cover32contentURLs; sitemap/noindex policy agree",
+        "afterStatus": "pass"
+      },
+      {
+        "id": "canonical",
+        "weight": 5,
+        "status": "pass",
+        "evidence": "14/14 self canonicals; parameter variants retain canonical content URL",
+        "afterStatus": "pass"
+      },
+      {
+        "id": "intentional-exclusions",
+        "weight": 5,
+        "status": "pass",
+        "evidence": "Work/Insights samples and utility routes intentionally noindex;14approvedindexable",
+        "afterStatus": "pass"
+      },
+      {
+        "id": "canonical-host",
+        "weight": 5,
+        "status": "pass",
+        "evidence": "Local www Host redirect308 preserves path/query",
+        "afterStatus": "pass"
+      },
+      {
+        "id": "clean-url",
+        "weight": 3,
+        "status": "pass",
+        "evidence": "Descriptive hyphenated routes, under100characters",
+        "afterStatus": "pass"
+      },
+      {
+        "id": "slash-policy",
+        "weight": 3,
+        "status": "pass",
+        "evidence": "GET/services/ returns308/services",
+        "afterStatus": "pass"
+      },
+      {
+        "id": "true404",
+        "weight": 4,
+        "status": "pass",
+        "evidence": "UnregisteredURL returns404, not catch-all200",
+        "afterStatus": "pass"
+      },
+      {
+        "id": "dependency-policy",
+        "weight": 3,
+        "status": "pass",
+        "evidence": "Fresh prioronlineaudit0,Next/env15.5.31 and installed/locked verification;rootmustrescanfinalrevision",
+        "afterStatus": "pass"
+      },
+      {
+        "id": "security-response",
+        "weight": 2,
+        "status": "pass",
+        "evidence": "CSP,nosniff,frame,referrer,permissionsheaders present; not assessedasrankingboost",
+        "afterStatus": "pass"
+      },
+      {
+        "id": "responsive",
+        "weight": 3,
+        "status": "pass",
+        "evidence": "Viewport language correct14/14 and320–1920responsiveQA93passed3notapplicable",
+        "afterStatus": "pass"
+      },
+      {
+        "id": "focus-and-navigation",
+        "weight": 3,
+        "status": "pass",
+        "evidence": "Menus,focuscontainment,hashnavigationtests;extra18/18anchorstresscases",
+        "afterStatus": "pass"
+      },
+      {
+        "id": "form-errors",
+        "weight": 2,
+        "status": "pass",
+        "evidence": "Phonevalidation focuses readableerror;formlabelsandnativecontrols",
+        "afterStatus": "pass"
+      },
+      {
+        "id": "consent",
+        "weight": 2,
+        "status": "pass",
+        "evidence": "GAloadsafteroptin andwithdrawaltestpasses;no persistentblockingmodal",
+        "afterStatus": "pass"
+      },
+      {
+        "id": "lab-lcp",
+        "weight": 2,
+        "status": "pass",
+        "evidence": "Mobile~1205ms desktop~284ms,below2500ms;labproxyonly",
+        "afterStatus": "pass",
+        "afterEvidence": "Maximum LCP across six final trials 909.1ms; fixed budget2500ms."
+      },
+      {
+        "id": "lab-cls",
+        "weight": 2,
+        "status": "pass",
+        "evidence": "~0.003mobile/~0.006desktopbelow0.1;labproxyonly",
+        "afterStatus": "pass",
+        "afterEvidence": "Maximum CLS across six final trials 0.006977474710640193; fixed budget0.1."
+      },
+      {
+        "id": "lab-mobile-tbt",
+        "weight": 3,
+        "status": "fail",
+        "evidence": "Median360.5ms exceeds fixed200ms main-thread diagnosticbudget;thisisnotfieldINP",
+        "afterStatus": "fail",
+        "afterEvidence": "Final three-run mobile median TBT 246.49ms; fixed budget200ms, lab diagnostic only."
+      },
+      {
+        "id": "lab-desktop-tbt",
+        "weight": 3,
+        "status": "pass",
+        "evidence": "Median176ms below200ms diagnosticbudget",
+        "afterStatus": "pass",
+        "afterEvidence": "Final three-run desktop median TBT 22.5ms; fixed budget200ms, lab diagnostic only."
+      },
+      {
+        "id": "primary-html",
+        "weight": 8,
+        "status": "pass",
+        "evidence": "Maincopy,servicesandlinksservedwithoutJS;blockedJStestpasses",
+        "afterStatus": "pass"
+      },
+      {
+        "id": "metadata-html",
+        "weight": 6,
+        "status": "pass",
+        "evidence": "Title,description,canonical,robots ininitialHTML14/14",
+        "afterStatus": "pass"
+      },
+      {
+        "id": "html-fetch-cap",
+        "weight": 3,
+        "status": "pass",
+        "evidence": "AllapprovedHTMLbelow2MB fetchcap; homepage234855bytes",
+        "afterStatus": "pass"
+      },
+      {
+        "id": "parity-templates",
+        "weight": 3,
+        "status": "pass",
+        "evidence": "SameSSRmarkupresponsiveCSS,noUAcontentreplacement;Googlebot/Bingbottests",
+        "afterStatus": "pass"
+      },
+      {
+        "id": "schema-context-types",
+        "weight": 2,
+        "status": "pass",
+        "evidence": "InitialHTMLJSONLDhascontext/types;Organization,WebSite,CollectionPage,AboutPage,ContactPage,Service,BreadcrumbList,FAQPage",
+        "afterStatus": "pass"
+      },
+      {
+        "id": "schema-identity",
+        "weight": 2,
+        "status": "pass",
+        "evidence": "ConsistentabsoluteOrganization/WebSiteIDs,Serviceproviderandpublisherreferences",
+        "afterStatus": "pass"
+      },
+      {
+        "id": "schema-service",
+        "weight": 2,
+        "status": "pass",
+        "evidence": "EightServicesname/description/url/provider;areaServedcurrentlyWorldwideisbeingnarrowedtothedisclosedmarkets",
+        "afterStatus": "pass"
+      },
+      {
+        "id": "schema-breadcrumbs",
+        "weight": 2,
+        "status": "pass",
+        "evidence": "13nonhomepagesconsecutivepositionsabsolutecanonicalitems",
+        "afterStatus": "pass"
+      },
+      {
+        "id": "schema-visible-faq",
+        "weight": 2,
+        "status": "pass",
+        "evidence": "Contact5questionsand8servicepages3questionsmapvisibleFAQs;noinventedratingsorreviews;FAQnorichresultbenefitclaimed",
+        "afterStatus": "pass"
+      }
+    ]
+  },
+  "ownerAgentReadiness": {
+    "baselineScore": 85,
+    "weightPerCheck": 5,
+    "scope": "20explicitchecks:seo-agenticfunctional/discoverycriteria plusownerrequestedHTMLbudgetandverifiedsameAsfinding. ThisisnotLighthouseAgenticBrowsingX/N,notitsAgentUXscript,andnotHostingerAIReadiness.",
+    "criteria": [
+      {
+        "id": "meaningful-ssr",
+        "status": "pass",
+        "evidence": "NoJSmaincontenttest"
+      },
+      {
+        "id": "native-navigation-landmarks",
+        "status": "pass",
+        "evidence": "Nativea/button/nav/main/sectionIDs"
+      },
+      {
+        "id": "accessible-control-names",
+        "status": "pass",
+        "evidence": "PriorLighthouseaccessibility100+labelledform/iconcontrols"
+      },
+      {
+        "id": "keyboard-and-menus",
+        "status": "pass",
+        "evidence": "Responsivefocus/menuQA"
+      },
+      {
+        "id": "stable-layout",
+        "status": "pass",
+        "evidence": "CLSbelow0.1alltrials"
+      },
+      {
+        "id": "persistent-action-errors",
+        "status": "pass",
+        "evidence": "ContactvalidationandWebMCPHTTPerrors"
+      },
+      {
+        "id": "reachable-robots",
+        "status": "pass",
+        "evidence": "200text/plain"
+      },
+      {
+        "id": "purpose-specific-access",
+        "status": "pass",
+        "evidence": "Search/training/usertriggeredgroupsallowed;separatesearch=yes,ai-train=nousepolicy"
+      },
+      {
+        "id": "markdown-negotiation",
+        "status": "pass",
+        "evidence": "Acceptnegotiation,VaryAccept,qualityandrequestordertests"
+      },
+      {
+        "id": "markdown-parity",
+        "status": "fail",
+        "evidence": "2462characterhomepageMarkdownisadirectoryandcontactsummary,omitsmostactualhomecopy;rootfixing"
+      },
+      {
+        "id": "raw-html-budget",
+        "status": "fail",
+        "evidence": "234855bytesexceedsfixed100000byteownerbudget;Markdownalternatedoesnotpassthis"
+      },
+      {
+        "id": "llms-format",
+        "status": "pass",
+        "evidence": "H1,summary,sectionsandabsolutepagelinks,200text/plain"
+      },
+      {
+        "id": "discovery-links",
+        "status": "pass",
+        "evidence": "HomepageLinkheaderadvertisesllms,index.md,MCPcard"
+      },
+      {
+        "id": "unknown-resource-404",
+        "status": "pass",
+        "evidence": "Bothunknowncontentandabsentoptionalcatalogreturnreal404"
+      },
+      {
+        "id": "webmcp-modern",
+        "status": "pass",
+        "evidence": "document.modelContextfirst;runtimeintegrationtests"
+      },
+      {
+        "id": "webmcp-legacy-and-nohydration",
+        "status": "pass",
+        "evidence": "navigatorfallbackregistersevenifNextcannotload"
+      },
+      {
+        "id": "tool-safety",
+        "status": "pass",
+        "evidence": "OnlyreadOnlytools,consequentialfalse,noformsend/purchase/delete"
+      },
+      {
+        "id": "tool-cancellation",
+        "status": "pass",
+        "evidence": "Abortsignal,HTTPfailureintegrationtests"
+      },
+      {
+        "id": "mcp-functional",
+        "status": "pass",
+        "evidence": "HTTPinitialize/readOnlyexecutiontest"
+      },
+      {
+        "id": "verified-sameas",
+        "status": "fail",
+        "evidence": "Ownerdeferred;knownabsencestillcountsasgapinownerrequestedAIchecklist,notcoreagenticstandard"
+      }
+    ],
+    "afterScore": 95,
+    "afterCriteria": [
+      {
+        "id": "meaningful-ssr",
+        "status": "pass",
+        "evidence": "NoJSmaincontenttest"
+      },
+      {
+        "id": "native-navigation-landmarks",
+        "status": "pass",
+        "evidence": "Nativea/button/nav/main/sectionIDs"
+      },
+      {
+        "id": "accessible-control-names",
+        "status": "pass",
+        "evidence": "PriorLighthouseaccessibility100+labelledform/iconcontrols"
+      },
+      {
+        "id": "keyboard-and-menus",
+        "status": "pass",
+        "evidence": "Responsivefocus/menuQA"
+      },
+      {
+        "id": "stable-layout",
+        "status": "pass",
+        "evidence": "CLSbelow0.1alltrials"
+      },
+      {
+        "id": "persistent-action-errors",
+        "status": "pass",
+        "evidence": "ContactvalidationandWebMCPHTTPerrors"
+      },
+      {
+        "id": "reachable-robots",
+        "status": "pass",
+        "evidence": "200text/plain"
+      },
+      {
+        "id": "purpose-specific-access",
+        "status": "pass",
+        "evidence": "Search/training/usertriggeredgroupsallowed;separatesearch=yes,ai-train=nousepolicy"
+      },
+      {
+        "id": "markdown-negotiation",
+        "status": "pass",
+        "evidence": "Acceptnegotiation,VaryAccept,qualityandrequestordertests"
+      },
+      {
+        "id": "markdown-parity",
+        "status": "pass",
+        "evidence": "All68meaningfulsharedcopystringsarepresentinbothHTMLandMarkdown"
+      },
+      {
+        "id": "raw-html-budget",
+        "status": "pass",
+        "evidence": "Homepage76191bytespassesfixed100000bytebudget"
+      },
+      {
+        "id": "llms-format",
+        "status": "pass",
+        "evidence": "H1,summary,sectionsandabsolutepagelinks,200text/plain"
+      },
+      {
+        "id": "discovery-links",
+        "status": "pass",
+        "evidence": "HomepageLinkheaderadvertisesllms,index.md,MCPcard"
+      },
+      {
+        "id": "unknown-resource-404",
+        "status": "pass",
+        "evidence": "Bothunknowncontentandabsentoptionalcatalogreturnreal404"
+      },
+      {
+        "id": "webmcp-modern",
+        "status": "pass",
+        "evidence": "document.modelContextfirst;runtimeintegrationtests"
+      },
+      {
+        "id": "webmcp-legacy-and-nohydration",
+        "status": "pass",
+        "evidence": "navigatorfallbackregistersevenifNextcannotload"
+      },
+      {
+        "id": "tool-safety",
+        "status": "pass",
+        "evidence": "OnlyreadOnlytools,consequentialfalse,noformsend/purchase/delete"
+      },
+      {
+        "id": "tool-cancellation",
+        "status": "pass",
+        "evidence": "Abortsignal,HTTPfailureintegrationtests"
+      },
+      {
+        "id": "mcp-functional",
+        "status": "pass",
+        "evidence": "HTTPinitialize/readOnlyexecutiontest"
+      },
+      {
+        "id": "verified-sameas",
+        "status": "fail",
+        "evidence": "Ownerdeferred;knownabsencestillcountsasgapinownerrequestedAIchecklist,notcoreagenticstandard"
+      }
+    ]
+  },
+  "notMeasured": [
+    "Fieldp75LCP/INP/CLS",
+    "ActualGoogleindexcoverageandselectedcanonical",
+    "ProductionTLS/HSTS/certificate/HTTPtoHTTPS",
+    "ActualWAF/CDNverifiedbotlogs",
+    "LighthouseAgenticBrowsingfractionandbrowsernativeWebMCPsupport",
+    "ActualHostingerAIReadiness"
+  ],
+  "notApplicableOrInformative": [
+    "IndexNowoptionalnotimplemented;notrequiredforGoogleindexing",
+    "Paginationnotapplicabletothe14approvedroutes",
+    "HreflangnotneededforEnglishonlysite",
+    "A2A/UCP/OAuthcatalognotapplicablenosuchservices",
+    "ARDai-catalogoptionalabsence404notafailingprotocolresponse",
+    "FAQPagerichresultsbenefitnotclaimed"
+  ],
+  "after": {
+    "checkedAt": "2026-12-21T16:37:25.312Z",
+    "corpus": "reports/skill-followup/full-audit-after-criteria.json",
+    "ownerAgentReadinessScore": 95,
+    "ownerAgentReadinessPassed": 19,
+    "ownerAgentReadinessTotal": 20,
+    "homepageHtmlBytes": 93733,
+    "homepageMarkdownBytes": 10818,
+    "parityEvidence": {
+      "meaningfulSharedCopyStringsChecked": 68,
+      "missingFromHtml": 0,
+      "missingFromMarkdown": 0,
+      "method": "Compare every shared homepage copy string of at least25characters, excluding URL/slug fields, against normalized initial main HTML and Markdown. All sections included, not just navigation."
+    },
+    "fixedCriteria": [
+      "markdown-parity",
+      "raw-html-budget"
+    ],
+    "remainingFailedCriteria": [
+      "verified-sameas"
+    ],
+    "narrowLegacyAgentChecklist": {
+      "passed": 7,
+      "total": 7,
+      "percent": 100,
+      "limitation": "Different seven mechanical discovery checks; excludes sameAs and is not the full20criterion ownerAIheuristic."
+    },
+    "schemaDeliveryScope": {
+      "organization": true,
+      "contactPoint": true,
+      "service": true,
+      "countries": [
+        "India",
+        "Canada",
+        "United Kingdom",
+        "Germany"
+      ],
+      "limitation": "Delivery markets,not foreignofficeclaims."
+    },
+    "technicalScore": 97,
+    "technicalPending": [
+      "lab-mobile-tbt"
+    ],
+    "verificationLimit": "Final local production corpus, complete browser/HTTP checks and three lab trials per device. Production transport, actual indexing, field CWV, verified WAF logs, real assistant visibility and hPanel remain unmeasured."
+  }
+}

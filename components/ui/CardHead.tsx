@@ -1,6 +1,7 @@
 import type { LucideIcon } from "lucide-react";
 import type { ElementType, ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { SpriteIcon } from "./SpriteIcon";
 
 /**
  * The header every icon card on the site shares.
@@ -33,7 +34,7 @@ export function CardHead({
       <span className="corner-tab" aria-hidden="true">
         <span className="corner-fillet corner-fillet-top" />
         <span className="corner-fillet corner-fillet-side" />
-        <Icon className="corner-tab-icon h-7 w-7" strokeWidth={1.5} />
+        <SpriteIcon icon={Icon} className="corner-tab-icon h-7 w-7" strokeWidth={1.5} />
       </span>
       <Tag
         className={cn(

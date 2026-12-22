@@ -1,6 +1,6 @@
 # Repository security and release rules
 
-The owner requires dependency vulnerabilities to be resolved before every push or production deployment.
+The owner requires a fresh, passing dependency security check before reporting any code task complete, pushing, or deploying. Resolve every reported vulnerability, rerun the check, and report a blocked status if the scan cannot pass. Verify the deployed revision separately before reporting production security complete.
 
 - Run `npm run security:check` before pushing or publishing. Any severity, invalid audit response, network error, mismatched installed/locked dependencies or vendor-known vulnerable version blocks release. Do not report an unavailable scan as clean.
 - Keep Next.js and `@next/env` on the same vendor-patched version. Resolve every nested vulnerable semver occurrence. Retain and update the confirmed minimum safe versions in `scripts/security-policy.mjs` as new advisories require.

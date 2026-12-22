@@ -7,18 +7,18 @@ import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { AmbientPause } from "@/components/layout/AmbientPause";
 import { DesktopEffects } from "@/components/layout/DesktopEffects";
-import { MotionFeatures } from "@/components/layout/MotionFeatures";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { organizationSchema, websiteSchema } from "@/lib/seo";
 import { site } from "@/lib/site-config";
 import { brandGradient } from "@/lib/brand-gradient";
+import { consentScript } from "@/lib/visit";
 
 /* Single family across the whole site, matching the Aarsoft brand site. */
 const poppins = Poppins({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-body",
-  display: "swap",
+  display: "optional",
 });
 
 export const metadata: Metadata = {
@@ -81,22 +81,23 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       } as React.CSSProperties}
       suppressHydrationWarning
     >
-      <head><script src="/agent-tools.js" defer /></head>
+      <head>
+        <script src="/agent-tools.js" defer />
+        {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID && <script dangerouslySetInnerHTML={{ __html: consentScript }} />}
+      </head>
       <body>
         <JsonLd data={organizationSchema()} />
         <JsonLd data={websiteSchema()} />
 
-        <MotionFeatures>
-          <SmoothScroll />
-          <AmbientPause />
-          <DesktopEffects />
-          <Navbar />
-          <noscript><nav aria-label="Navigation without JavaScript" className="relative z-50 flex flex-wrap gap-4 bg-white px-6 py-4 text-ink-900">{["services", "solutions", "industries", "about", "work", "insights", "careers", "contact"].map(path => <a key={path} href={`/${path}`} className="capitalize underline">{path}</a>)}</nav></noscript>
+        <SmoothScroll />
+        <AmbientPause />
+        <DesktopEffects />
+        <Navbar />
+        <noscript><nav aria-label="Navigation without JavaScript" className="relative z-50 flex flex-wrap gap-4 bg-white px-6 py-4 text-ink-900">{["services", "solutions", "industries", "about", "work", "insights", "careers", "contact"].map(path => <a key={path} href={`/${path}`} className="capitalize underline">{path}</a>)}</nav></noscript>
 
-          <main id="main" tabIndex={-1}>{children}</main>
+        <main id="main" tabIndex={-1}>{children}</main>
 
-          <Footer />
-        </MotionFeatures>
+        <Footer />
       </body>
     </html>
   );

@@ -1,0 +1,56 @@
+{
+  "build": "AXoyifubAq_7ztqJJnylr",
+  "scope": "Fully QA-passing static overview before mobile paint simplification; every low score retained.",
+  "runs": {
+    "mobile": [
+      {
+        "file": "tbt-pre-mobile-paint-mobile-1.json",
+        "score": 90,
+        "tbt": 428.0845000000003,
+        "benchmark": 2426
+      },
+      {
+        "file": "tbt-pre-mobile-paint-mobile-2.json",
+        "score": 92,
+        "tbt": 339.0000000000001,
+        "benchmark": 2442
+      },
+      {
+        "file": "tbt-pre-mobile-paint-mobile-3.json",
+        "score": 86,
+        "tbt": 572.335,
+        "benchmark": 2398.5
+      }
+    ],
+    "desktop": [
+      {
+        "file": "tbt-pre-mobile-paint-desktop-1.json",
+        "score": 100,
+        "tbt": 47,
+        "benchmark": 2425
+      },
+      {
+        "file": "tbt-pre-mobile-paint-desktop-2.json",
+        "score": 100,
+        "tbt": 54.49999999999994,
+        "benchmark": 1837.5
+      },
+      {
+        "file": "tbt-pre-mobile-paint-desktop-3.json",
+        "score": 100,
+        "tbt": 56,
+        "benchmark": 1946
+      }
+    ]
+  },
+  "diagnostics": [
+    "tbt-diagnostic-1",
+    "tbt-diagnostic-2"
+  ],
+  "observedWait": {
+    "wallMs": 68.214,
+    "threadCpuMs": 0.133,
+    "overlappingGpuWallMs": 122.66,
+    "limitation": "Correlated renderer/compositor/GPU waits; underlying driver/scheduling cause is not proven."
+  }
+}

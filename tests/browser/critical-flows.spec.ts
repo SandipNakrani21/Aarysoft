@@ -1,7 +1,93 @@
 import { test, expect } from '@playwright/test';
 
+test('shared card icons load their external geometry on every viewport', async ({ page }) => {
+  await page.goto('/services');
+  await expect.poll(() => page.locator('header img').evaluateAll(images =>
+    images.length === 2 && images.every(image => (image as HTMLImageElement).complete && (image as HTMLImageElement).naturalWidth > 0)
+  )).toBeTruthy();
+  const icon = page.locator('.corner-tab-icon').first();
+  await icon.scrollIntoViewIfNeeded();
+  const reference = await icon.locator('use').getAttribute('href');
+  expect(reference).toMatch(/^\/icons\/ui-[a-f0-9]+\.svg#[A-Za-z0-9]+$/);
+  const asset = await page.request.get(reference!.split('#')[0]);
+  expect(asset.status()).toBe(200);
+  expect(asset.headers()['content-type']).toContain('image/svg+xml');
+  await expect.poll(() => icon.evaluate(el => (el as SVGGraphicsElement).getBBox().width)).toBeGreaterThan(0);
+  await expect(icon).toHaveAttribute('aria-hidden', 'true');
+  let menuIcon;
+  if ((page.viewportSize()?.width ?? 1920) < 1024) {
+    await page.getByRole('button', { name: 'Open menu', exact: true }).click();
+    const dialog = page.getByRole('dialog', { name: 'Main navigation' });
+    await dialog.getByRole('button', { name: 'Show Services links', exact: true }).click();
+    menuIcon = dialog.locator('svg:has(use)').first();
+  } else {
+    await page.getByRole('button', { name: 'Show Services menu', exact: true }).click();
+    menuIcon = page.locator('#nav-mega svg:has(use)').first();
+  }
+  await expect.poll(() => menuIcon.evaluate(el => (el as SVGGraphicsElement).getBBox().width)).toBeGreaterThan(0);
+  await expect(menuIcon).toHaveAttribute('aria-hidden', 'true');
+});
+
+test('homepage sections work after leaving and returning through client navigation', async ({ page }) => {
+  await page.goto('/');
+  const initialProject = page.locator('#work details').nth(1);
+  await initialProject.locator('summary').scrollIntoViewIfNeeded();
+  await initialProject.locator('summary').focus();
+  await page.keyboard.press('Enter');
+  await expect(initialProject).toHaveAttribute('open', '');
+  await page.evaluate(() => { (window as Window & { navigationAudit?: string }).navigationAudit = 'kept'; });
+  await page.getByRole('link', { name: /^discuss your project$/i }).click();
+  await expect(page).toHaveURL('/contact');
+  expect(await page.evaluate(() => (window as Window & { navigationAudit?: string }).navigationAudit)).toBe('kept');
+  await page.getByRole('banner').getByRole('link', { name: 'Aarysoft Technologies — home' }).click();
+  await expect(page).toHaveURL('/');
+  expect(await page.evaluate(() => (window as Window & { navigationAudit?: string }).navigationAudit)).toBe('kept');
+  const technology = page.locator('#technology');
+  await technology.getByRole('heading', { level: 2 }).scrollIntoViewIfNeeded();
+  await expect(technology.getByText('React', { exact: true })).toBeVisible();
+  const project = page.locator('#work details').nth(1);
+  await project.locator('summary').click();
+  await expect(project).toHaveAttribute('open', '');
+});
+
+test('service decision guidance remains readable on each viewport', async ({ page }) => {
+  for (const slug of ['custom-software-development', 'ai-and-automation', 'api-and-system-integration']) {
+    await page.goto(`/services/${slug}`);
+    await page.getByRole('link', { name: 'Sources and scope', exact: true }).click();
+    const sources = page.getByRole('complementary', { name: 'Who publishes this guidance, and what supports it?' });
+    await expect(sources.getByRole('heading', { level: 2 })).toBeInViewport();
+    await expect(sources.getByRole('link', { name: 'Aarysoft Technologies', exact: true })).toHaveAttribute('href', '/about#editorial-approach');
+    await expect(sources.locator('a[href^="https://"]')).toHaveCount(1);
+    const guide = page.locator('#project-fit');
+    await guide.getByRole('heading', { level: 2 }).scrollIntoViewIfNeeded();
+    await expect(guide.getByText('Consider an alternative when', { exact: true })).toBeVisible();
+    await expect(guide.getByRole('link', { name: 'How we describe our work' })).toHaveAttribute('href', '/about#editorial-approach');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBeTruthy();
+  }
+});
+
+test('offscreen homepage sections render and remain reachable', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('console', message => {
+    if (message.type() === 'error' && /hydration|server rendered HTML|didn't match|did not match/i.test(message.text())) errors.push(message.text());
+  });
+  await page.goto('/');
+  for (const id of ['technology', 'services', 'work', 'process']) {
+    const section = page.locator(`main section#${id}`);
+    const heading = section.getByRole('heading', { level: 2 }).first();
+    await heading.scrollIntoViewIfNeeded();
+    await expect(heading).toBeInViewport();
+    await expect.poll(() => section.evaluate(el => el.getBoundingClientRect().height)).toBeGreaterThan(100);
+    const link = section.getByRole('link').first();
+    await link.focus();
+    await expect(link).toBeFocused();
+  }
+  expect(errors).toEqual([]);
+});
+
 test('shared pages and long CTAs fit the viewport', async ({ page }) => {
-  for (const route of ['/contact', '/careers', '/industries', '/solutions']) {
+  for (const route of ['/contact', '/careers', '/industries', '/solutions', '/about']) {
     await page.goto(route);
     await expect(page.locator('h1')).toBeVisible();
     const dimensions = await page.evaluate(() => ({ content: document.documentElement.scrollWidth, viewport: innerWidth }));
@@ -66,12 +152,30 @@ test('contact rejects a punctuation-only phone and focuses its error target', as
   await expect(page.getByText('your enquiry is in', { exact: false })).toHaveCount(0);
 });
 
-test('server content survives blocked JavaScript and IDs are unique', async ({ browser }) => {
-  const context = await browser.newContext({ javaScriptEnabled: false, baseURL: process.env.TEST_BASE_URL || "http://localhost:3004" });
+test('server content survives blocked JavaScript and IDs are unique', async ({ browser, viewport }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, viewport, baseURL: process.env.TEST_BASE_URL || "http://localhost:3004" });
   const page = await context.newPage();
-  await page.goto('/');
+  // This verifies SSR content, not completion of every decorative image.
+  // Browsers eagerly fetch lazy images when JavaScript is disabled.
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('h1')).toBeVisible();
   await expect(page.getByRole('navigation', { name: 'Navigation without JavaScript' })).toBeVisible();
+  await expect(page.locator('section#technology')).toContainText('React');
+  await expect(page.locator('section#services')).toContainText('Custom Software');
+  await expect(page.locator('section#work')).toContainText(/demonstration/i);
+  // Text inside a hidden streamed segment is insufficient: the complete
+  // overview must be reachable inside main without React moving it there.
+  for (const id of ['technology', 'services', 'solutions', 'industries', 'work', 'process', 'ai']) {
+    const heading = page.locator(`main section#${id}`).getByRole('heading', { level: 2 }).first();
+    await heading.scrollIntoViewIfNeeded();
+    await expect(heading).toBeVisible();
+    await expect(heading).toBeInViewport();
+  }
+  const example = page.locator('main #work details').first();
+  await example.locator('summary').click();
+  await expect(example).toHaveAttribute('open', '');
+  await expect(example.getByRole('link')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBeTruthy();
   const ids = await page.locator('[id]').evaluateAll(nodes => nodes.map(el => el.id));
   expect(new Set(ids).size).toBe(ids.length);
   await context.close();

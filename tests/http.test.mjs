@@ -3,6 +3,22 @@ import assert from 'node:assert/strict';
 import { productionOrigin } from '../config/production-origin.mjs';
 const base = process.env.TEST_BASE_URL || 'http://localhost:3004';
 
+test('website validation snapshot is scoped, readable and excluded from search', async () => {
+  const response = await fetch(base + '/website-validation-2026-12-20.json');
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get('content-type') || '', /application\/json/);
+  assert.match(response.headers.get('x-robots-tag') || '', /noindex/);
+  const snapshot = await response.json();
+  assert.match(snapshot.scope, /LOCAL/);
+  assert.ok(snapshot.before.htmlBytes > snapshot.after.htmlBytes);
+  assert.equal(snapshot.checks.browserTestsFailed, 0);
+  const about = await fetch(base + '/about').then(r => r.text());
+  for (const item of [snapshot.before, snapshot.after]) {
+    assert.ok(about.includes(item.htmlBytes.toLocaleString('en-US')));
+    assert.match(item.responseSha256, /^[a-f0-9]{64}$/);
+  }
+});
+
 const expectedIndexing = process.env.TEST_INDEXABLE;
 const hasVaryToken = (response, token) => (response.headers.get('vary') || '').split(',').some(value => value.trim().toLowerCase() === token.toLowerCase());
 const searchPages = [
@@ -22,6 +38,35 @@ const reviewPages = [
   '/insights/design-systems-that-survive', '/insights/modernising-legacy-without-a-rewrite',
   '/insights/cloud-cost-is-an-architecture-decision', '/insights/integration-failures-should-be-loud',
 ];
+
+test('service decision guidance is available in HTML and company pages identify the same entity', async () => {
+  for (const path of searchPages.filter(path => path.startsWith('/services/'))) {
+    const response = await fetch(base + path);
+    assert.equal(response.status, 200);
+    const html = await response.text();
+    for (const phrase of ['id="project-fit"', 'A good fit when', 'Consider an alternative when', 'Bring to discovery', 'Agree how success will be tested', '/about#editorial-approach', 'Illustrative planning example', 'Primary technical reference:', 'Acceptance checks']) assert.ok(html.includes(phrase), `${path}: ${phrase}`);
+    assert.ok(html.includes('id="guidance-sources"'), `${path}: visible provenance`);
+    assert.ok(html.includes('Publisher and organizational author'), `${path}: honest authorship`);
+    const entities = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
+    const page = entities.find(entity => entity['@type'] === 'WebPage');
+    const service = entities.find(entity => entity['@type'] === 'Service');
+    assert.equal(page?.author?.['@id'], productionOrigin + '/#organization');
+    assert.equal(page?.publisher?.['@id'], page.author['@id']);
+    assert.equal(page?.mainEntity?.['@id'], service?.['@id']);
+    assert.equal(service?.mainEntityOfPage?.['@id'], page?.['@id']);
+    const visibleDates = [...html.matchAll(/<time\b[^>]*datetime="([^"]+)"/gi)].map(match => match[1]);
+    assert.ok(visibleDates.includes(page.dateModified), `${path}: visible date matches schema`);
+    assert.ok(html.includes(`href="${page.citation[0].url}"`), `${path}: visible citation matches schema`);
+    assert.equal(page.reviewedBy, undefined, 'Do not invent an expert reviewer');
+  }
+  for (const [path, type] of [['/about', 'AboutPage'], ['/contact', 'ContactPage']]) {
+    const html = await (await fetch(base + path)).text();
+    const entities = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
+    const page = entities.find(entity => entity['@type'] === type);
+    assert.equal(page?.mainEntity?.['@id'], productionOrigin + '/#organization');
+    assert.equal(page?.url, productionOrigin + path);
+  }
+});
 
 test('robots policy and sitemap agree on the eligible production URLs', async () => {
   const robots = await fetch(base + '/robots.txt');
@@ -188,7 +233,7 @@ test('agent discovery, negotiated Markdown and structured data', async () => {
   assert.ok(hasVaryToken(homepage, 'Accept'), 'HTML must vary on the exact Accept token, not only Accept-Encoding');
   assert.match(homepage.headers.get('cache-control') || '', /\bno-store\b/);
   const html = await homepage.text();
-  assert.ok(Buffer.byteLength(html) < 260000, 'Homepage raw HTML must stay below the239KB optimization baseline plus a small regression margin');
+  assert.ok(Buffer.byteLength(html) < 100000, 'Homepage raw HTML must stay below the measured100KB agent budget');
   assert.match(html, /src="\/agent-tools\.js"/);
   const toolScript = await fetch(base + '/agent-tools.js');
   assert.equal(toolScript.status, 200);
@@ -202,6 +247,11 @@ test('agent discovery, negotiated Markdown and structured data', async () => {
   assert.match(markdown.headers.get('cache-control') || '', /\bno-store\b/);
   const body = await markdown.text();
   assert.match(body, /^# Aarysoft Technologies/);
+  const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] || '';
+  const headings = [...main.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi)]
+    .map(match => match[1].replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').trim());
+  assert.ok(headings.length >= 8, 'Homepage must keep its primary overview sections');
+  for (const heading of headings) assert.ok(body.includes(heading), `Markdown omits main section: ${heading}`);
   assert.ok(body.length < html.length / 4, 'Markdown must be substantially smaller than HTML');
   const robots = await fetch(base + '/robots.txt').then(r => r.text());
   assert.match(robots, /Content-Signal: search=(yes|no), ai-train=no/);

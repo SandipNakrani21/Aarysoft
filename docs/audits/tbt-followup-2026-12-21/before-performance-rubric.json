@@ -1,0 +1,183 @@
+{
+  "method": "Fixed local lab and tested UX heuristic, frozen before measuring the new build. Not field Core Web Vitals, Google quality or a Hostinger score. Individual mobile/desktop Lighthouse medians are also reported without aggregation.",
+  "baselineBuild": "kVPxK7im8C-awA-1KWB14",
+  "baselineScore": 95.6,
+  "criteria": [
+    {
+      "id": "mobile-lab",
+      "weight": 35,
+      "before": 0.91,
+      "after": 0.96,
+      "method": "Median of all three default mobile Lighthouse performance runs, divided by100"
+    },
+    {
+      "id": "desktop-lab",
+      "weight": 25,
+      "before": 0.95,
+      "after": 1,
+      "method": "Median of all three default desktop Lighthouse performance runs, divided by100"
+    },
+    {
+      "id": "accessibility",
+      "weight": 15,
+      "before": 1,
+      "after": 1,
+      "method": "Lowest accessibility score across all six Lighthouse runs, divided by100"
+    },
+    {
+      "id": "responsive",
+      "weight": 10,
+      "before": 1,
+      "after": 1,
+      "method": "All applicable overflow/readability cases pass across320,390,768,1024,1440,1920pixels; any unresolved failure scores0"
+    },
+    {
+      "id": "navigation-and-consent",
+      "weight": 10,
+      "before": 1,
+      "after": 1,
+      "method": "All applicable menu,keyboard,anchor,form,consent cases pass; any unresolved failure scores0"
+    },
+    {
+      "id": "layout-stability",
+      "weight": 5,
+      "before": 1,
+      "after": 1,
+      "method": "Maximum CLS across all six lab runs no more than0.1; not a field p75 claim"
+    }
+  ],
+  "unmeasured": [
+    "Fieldp75LCP,INP,CLS",
+    "Actualproductionhostinglatency/CDN",
+    "Realuserexperienceacrossallhardwareandassistivetechnologies"
+  ],
+  "afterScore": 98.6,
+  "labEvidence": {
+    "mobile": {
+      "runs": [
+        {
+          "file": "full-audit-mobile-1.json",
+          "measuredAt": "2026-12-21T16:40:08.974Z",
+          "lighthouse": "13.9.1",
+          "benchmarkIndex": 1472,
+          "scores": {
+            "performance": 96,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "first-contentful-paint": 901.616,
+            "largest-contentful-paint": 901.616,
+            "total-blocking-time": 224.692,
+            "speed-index": 1624.5284627028227,
+            "cumulative-layout-shift": 0.002696237032176372
+          }
+        },
+        {
+          "file": "full-audit-mobile-2.json",
+          "measuredAt": "2026-12-21T16:40:24.284Z",
+          "lighthouse": "13.9.1",
+          "benchmarkIndex": 1734.5,
+          "scores": {
+            "performance": 96,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "first-contentful-paint": 905.018,
+            "largest-contentful-paint": 905.018,
+            "total-blocking-time": 246.49099999999999,
+            "speed-index": 1681.1664380736788,
+            "cumulative-layout-shift": 0.002696237032176372
+          }
+        },
+        {
+          "file": "full-audit-mobile-3.json",
+          "measuredAt": "2026-12-21T16:40:39.302Z",
+          "lighthouse": "13.9.1",
+          "benchmarkIndex": 1569.5,
+          "scores": {
+            "performance": 90,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "first-contentful-paint": 909.096,
+            "largest-contentful-paint": 909.096,
+            "total-blocking-time": 397.7259999999999,
+            "speed-index": 1897.643138159659,
+            "cumulative-layout-shift": 0.002696237032176372
+          }
+        }
+      ],
+      "median": 96,
+      "medianTbt": 246.49099999999999
+    },
+    "desktop": {
+      "runs": [
+        {
+          "file": "full-audit-desktop-1.json",
+          "measuredAt": "2026-12-21T16:40:54.386Z",
+          "lighthouse": "13.9.1",
+          "benchmarkIndex": 1204,
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "first-contentful-paint": 253.978,
+            "largest-contentful-paint": 253.978,
+            "total-blocking-time": 22.499999999999943,
+            "speed-index": 544.0480412345362,
+            "cumulative-layout-shift": 0.006977474710640193
+          }
+        },
+        {
+          "file": "full-audit-desktop-2.json",
+          "measuredAt": "2026-12-21T16:41:10.348Z",
+          "lighthouse": "13.9.1",
+          "benchmarkIndex": 1271,
+          "scores": {
+            "performance": 98,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "first-contentful-paint": 273.687,
+            "largest-contentful-paint": 273.687,
+            "total-blocking-time": 130.50000000000006,
+            "speed-index": 880.7968556168931,
+            "cumulative-layout-shift": 0.006977474710640193
+          }
+        },
+        {
+          "file": "full-audit-desktop-3.json",
+          "measuredAt": "2026-12-21T16:41:26.471Z",
+          "lighthouse": "13.9.1",
+          "benchmarkIndex": 1333.5,
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "first-contentful-paint": 260.433,
+            "largest-contentful-paint": 260.433,
+            "total-blocking-time": 4,
+            "speed-index": 619.7924262659017,
+            "cumulative-layout-shift": 0.006977474710640193
+          }
+        }
+      ],
+      "median": 100,
+      "medianTbt": 22.499999999999943
+    }
+  }
+}

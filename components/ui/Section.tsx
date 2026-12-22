@@ -123,6 +123,7 @@ export function Section({
   return (
     <section
       id={id}
+      tabIndex={id ? -1 : undefined}
       className={cn(
         "relative",
         compact ? "section-y-sm" : "section-y",

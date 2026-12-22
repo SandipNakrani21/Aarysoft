@@ -1,7 +1,7 @@
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
-import { dependencyPolicyFindings, auditPolicyFindings } from './security-policy.mjs';
+import { dependencyPolicyFindings, auditPolicyFindings, installedDependencyFindings } from './security-policy.mjs';
 
 const lockText = readFileSync('package-lock.json', 'utf8');
 const manifestText = readFileSync('package.json', 'utf8');
@@ -11,11 +11,10 @@ const findings = dependencyPolicyFindings(lock);
 for (const section of ['dependencies', 'devDependencies', 'overrides']) {
   if (section !== 'overrides' && JSON.stringify(manifest[section] || {}) !== JSON.stringify(lock.packages[''][section] || {})) findings.push(`package.json ${section} and lockfile differ; run npm install first.`);
 }
-const guardedPackages = Object.entries(lock.packages).filter(([location]) => ['node_modules/next', 'node_modules/@next/env'].includes(location) || location.endsWith('/semver'));
-for (const [location, pkg] of guardedPackages) {
-  const installed = JSON.parse(readFileSync(`${location}/package.json`, 'utf8')).version;
-  if (installed !== pkg.version) findings.push(`Installed ${location} differs from the lockfile; run npm ci first.`);
-}
+findings.push(...installedDependencyFindings(lock,
+  location => JSON.parse(readFileSync(`${location}/package.json`, 'utf8')).version,
+  { guardedOnly: process.argv.includes('--offline') },
+));
 if (process.argv.includes('--push')) {
   const refs = readFileSync(0, 'utf8').trim().split('\n').filter(Boolean);
   for (const line of refs) {

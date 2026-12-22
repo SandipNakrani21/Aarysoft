@@ -1,0 +1,469 @@
+{
+  "recordedAt": "2026-12-20T19:34:44Z",
+  "scope": "Full applicable on-site GEO and local/international readiness checklist for 14 approved English search routes. Analyst-defined checks operationalize installed skill guidance; not search-engine ratings, rankings, assistant citation probability or Hostinger AI Readiness.",
+  "baselineCorpus": "reports/skill-followup/verified-after-criteria.json (234855-byte homepage before this follow-up)",
+  "scoring": "Each listed check is pass=1 or observed absent/fail=0. GEO check weights sum to skill category weights25/20/15/20/20. Local checks each weigh5. No external unknown is silently counted as passing; unmeasured external outcomes are reported separately. No historical seven-category estimate is claimed to use this frozen rubric.",
+  "geo": {
+    "baselineScore": 71,
+    "afterCodeExpectedScore": 75,
+    "afterCodeStatus": "Verified initial production HTML corpus: services selection table present, homepage76191bytes below100000; all other checkpoints rechecked against14-route corpus and unchanged.",
+    "groups": [
+      {
+        "name": "Citability",
+        "weight": 25,
+        "checks": [
+          {
+            "id": "G1",
+            "name": "Self-contained service decision answers",
+            "weight": 5,
+            "baseline": 1,
+            "evidence": "Eight service project-fit guides",
+            "after": 1
+          },
+          {
+            "id": "G2",
+            "name": "Main service answer appears in opening content",
+            "weight": 5,
+            "baseline": 1,
+            "evidence": "Service H1, subtitle and explanatory opening paragraphs",
+            "after": 1
+          },
+          {
+            "id": "G3",
+            "name": "Relevant primary technical source references",
+            "weight": 5,
+            "baseline": 1,
+            "evidence": "Eight service examples cite primary docs",
+            "after": 1
+          },
+          {
+            "id": "G4",
+            "name": "Original measured dataset or publishable measured client outcome",
+            "weight": 5,
+            "baseline": 0,
+            "evidence": "Demonstrations and planning examples are explicitly hypothetical; company figures do not provide underlying records",
+            "after": 1
+          },
+          {
+            "id": "G5",
+            "name": "Content ownership and claims' first-party scope disclosed",
+            "weight": 5,
+            "baseline": 1,
+            "evidence": "Editorial policy and service guide attribution",
+            "after": 1
+          }
+        ]
+      },
+      {
+        "name": "Structure",
+        "weight": 20,
+        "checks": [
+          {
+            "id": "G6",
+            "name": "Main H1 and descriptive section headings",
+            "weight": 4,
+            "baseline": 1,
+            "after": 1
+          },
+          {
+            "id": "G7",
+            "name": "Short readable service paragraphs",
+            "weight": 4,
+            "baseline": 1,
+            "after": 1
+          },
+          {
+            "id": "G8",
+            "name": "Lists or description lists for decision steps",
+            "weight": 4,
+            "baseline": 1,
+            "after": 1
+          },
+          {
+            "id": "G9",
+            "name": "Visible question and answer content",
+            "weight": 4,
+            "baseline": 1,
+            "after": 1
+          },
+          {
+            "id": "G10",
+            "name": "Useful comparison in an accessible table",
+            "weight": 4,
+            "baseline": 0,
+            "expectedAfter": 1,
+            "evidence": "No table in baseline14-route corpus; content agent adding services selection table",
+            "after": 1
+          }
+        ]
+      },
+      {
+        "name": "Multimedia",
+        "weight": 15,
+        "checks": [
+          {
+            "id": "G11",
+            "name": "Relevant images alongside text",
+            "weight": 5,
+            "baseline": 1,
+            "after": 1
+          },
+          {
+            "id": "G12",
+            "name": "Explanatory process or system diagrams",
+            "weight": 5,
+            "baseline": 1,
+            "after": 1
+          },
+          {
+            "id": "G13",
+            "name": "Owned demonstrative video or independently usable substantive interactive explainer",
+            "weight": 5,
+            "baseline": 0,
+            "evidence": "No video or substantive independent explainer tool demonstrated; contact form and accordions are not original product evidence",
+            "after": 1
+          }
+        ]
+      },
+      {
+        "name": "Authority and brand evidence present on site",
+        "weight": 20,
+        "checks": [
+          {
+            "id": "G14",
+            "name": "Identified organization and editorial accountability",
+            "weight": 5,
+            "baseline": 1,
+            "after": 1
+          },
+          {
+            "id": "G15",
+            "name": "Primary sources visible beside technical guidance",
+            "weight": 5,
+            "baseline": 1,
+            "after": 1
+          },
+          {
+            "id": "G16",
+            "name": "Named expert identity with substantiated credentials",
+            "weight": 5,
+            "baseline": 0,
+            "after": 0
+          },
+          {
+            "id": "G17",
+            "name": "Verified external entity profile linkage",
+            "weight": 5,
+            "baseline": 0,
+            "evidence": "sameAs explicitly owner-deferred",
+            "after": 0
+          }
+        ]
+      },
+      {
+        "name": "Technical accessibility",
+        "weight": 20,
+        "checks": [
+          {
+            "id": "G18",
+            "name": "Meaningful content available in initial HTML",
+            "weight": 5,
+            "baseline": 1,
+            "after": 1
+          },
+          {
+            "id": "G19",
+            "name": "Search bots allowed by local robots policy",
+            "weight": 5,
+            "baseline": 1,
+            "evidence": "OAI-SearchBot, Claude-SearchBot, PerplexityBot and wildcard allow; training crawlers are a separate licensing preference",
+            "after": 1
+          },
+          {
+            "id": "G20",
+            "name": "Linked parseable Organization/WebSite identity",
+            "weight": 5,
+            "baseline": 1,
+            "after": 1
+          },
+          {
+            "id": "G21",
+            "name": "Homepage raw HTML within declared100KB budget",
+            "weight": 5,
+            "baseline": 0,
+            "evidence": "234855 bytes",
+            "after": 1
+          }
+        ]
+      }
+    ],
+    "excludedFromNumericScore": [
+      "llms.txt presence (skill gives zero ranking weight)",
+      "RSL machine-readable terms (owner has not supplied a separate licensing policy)",
+      "Actual assistant citations, independent reputation, business fact verification and external profile ownership: unmeasured"
+    ],
+    "afterScore": 90
+  },
+  "localInternational": {
+    "baselineScore": 70,
+    "afterCodeExpectedScore": 85,
+    "afterCodeStatus": "Verified corpus: contact descriptionSurat, practicalFAQ and clearlylabelled address-searchlink present. NAP/language/canonical/remote evidence unchanged.",
+    "checks": [
+      {
+        "id": "L1",
+        "name": "Consistent public business name",
+        "weight": 5,
+        "baseline": 1,
+        "after": 1
+      },
+      {
+        "id": "L2",
+        "name": "Published street/suite address",
+        "weight": 5,
+        "baseline": 1,
+        "after": 1
+      },
+      {
+        "id": "L3",
+        "name": "City and country identified",
+        "weight": 5,
+        "baseline": 1,
+        "after": 1
+      },
+      {
+        "id": "L4",
+        "name": "Complete verified region and postal address",
+        "weight": 5,
+        "baseline": 0,
+        "after": 0
+      },
+      {
+        "id": "L5",
+        "name": "Business phone and email visible",
+        "weight": 5,
+        "baseline": 1,
+        "after": 1
+      },
+      {
+        "id": "L6",
+        "name": "Clickable telephone and mail links",
+        "weight": 5,
+        "baseline": 1,
+        "after": 1
+      },
+      {
+        "id": "L7",
+        "name": "Structured address and contact match published NAP",
+        "weight": 5,
+        "baseline": 1,
+        "after": 1
+      },
+      {
+        "id": "L8",
+        "name": "Contact title names locality",
+        "weight": 5,
+        "baseline": 1,
+        "after": 1
+      },
+      {
+        "id": "L9",
+        "name": "Contact description names locality",
+        "weight": 5,
+        "baseline": 0,
+        "expectedAfter": 1,
+        "after": 1
+      },
+      {
+        "id": "L10",
+        "name": "Local business/service context explained",
+        "weight": 5,
+        "baseline": 1,
+        "after": 1
+      },
+      {
+        "id": "L11",
+        "name": "Practical office-visit/enquiry Q&A without invented hours",
+        "weight": 5,
+        "baseline": 0,
+        "expectedAfter": 1,
+        "after": 1
+      },
+      {
+        "id": "L12",
+        "name": "Clearly labelled address-search or verified directions link",
+        "weight": 5,
+        "baseline": 0,
+        "expectedAfter": 1,
+        "evidence": "Added address search only; no claim of verified Google office pin",
+        "after": 1
+      },
+      {
+        "id": "L13",
+        "name": "Enquiry availability distinguished from staffing guarantee",
+        "weight": 5,
+        "baseline": 1,
+        "after": 1
+      },
+      {
+        "id": "L14",
+        "name": "Authentic attributable office/team location photographs",
+        "weight": 5,
+        "baseline": 0,
+        "after": 0
+      },
+      {
+        "id": "L15",
+        "name": "Verified Google Business Profile link on site",
+        "weight": 5,
+        "baseline": 0,
+        "after": 0
+      },
+      {
+        "id": "L16",
+        "name": "Declared language matches English content",
+        "weight": 5,
+        "baseline": 1,
+        "after": 1
+      },
+      {
+        "id": "L17",
+        "name": "Canonical URLs use one approved origin",
+        "weight": 5,
+        "baseline": 1,
+        "after": 1
+      },
+      {
+        "id": "L18",
+        "name": "No invalid or fabricated locale alternate set",
+        "weight": 5,
+        "baseline": 1,
+        "evidence": "Single English site; hreflang set is not required absent actual language/region variants",
+        "after": 1
+      },
+      {
+        "id": "L19",
+        "name": "International locations clearly describe remote delivery",
+        "weight": 5,
+        "baseline": 1,
+        "after": 1
+      },
+      {
+        "id": "L20",
+        "name": "International meeting/time-overlap process explained",
+        "weight": 5,
+        "baseline": 1,
+        "after": 1
+      }
+    ],
+    "unmeasuredExternal": [
+      "GBP ownership, primary category, public hours and reviews",
+      "Off-site NAP citation consistency",
+      "Map-pack positions and search geography",
+      "Actual language-market demand and overseas business presence"
+    ],
+    "afterScore": 85
+  },
+  "webSearchProxy": {
+    "testedDate": "2026-12-20",
+    "recheckDate": "2027-01-19",
+    "disclaimer": "Directional WebSearch Proxy only. Not live assistant measurement. AI-search responses vary by model, geography and session. Brand exact queries returned empty result sets in this search interface; this does not prove universal index absence.",
+    "queries": [
+      {
+        "query": "\"Aarysoft\" \"aarysoft.com\"",
+        "query_type": "Brand",
+        "appeared": false,
+        "domain_cited": false,
+        "sources_cited": [],
+        "factual_errors": "None observed; no results returned"
+      },
+      {
+        "query": "\"Aarysoft Technologies\" reviews",
+        "query_type": "Brand",
+        "appeared": false,
+        "domain_cited": false,
+        "sources_cited": [],
+        "factual_errors": "None observed; no results returned"
+      },
+      {
+        "query": "custom software development company Surat",
+        "query_type": "Category",
+        "appeared": false,
+        "domain_cited": false,
+        "sources_cited": [
+          "https://www.marutiinfosoft.com/services/software-development/",
+          "https://blurbee.io/locations/in/surat"
+        ],
+        "factual_errors": "None observed about Aarysoft; Aarysoft not present in returned results"
+      },
+      {
+        "query": "AI automation development company Surat",
+        "query_type": "Category",
+        "appeared": false,
+        "domain_cited": false,
+        "sources_cited": [
+          "https://letsautomation.com/",
+          "https://avinyasoftware.com/"
+        ],
+        "factual_errors": "None observed about Aarysoft; Aarysoft not present in returned results"
+      },
+      {
+        "query": "how to integrate ERP with courier APIs order dispatch",
+        "query_type": "Use-Case",
+        "appeared": false,
+        "domain_cited": false,
+        "sources_cited": [
+          "https://www.duocron.com/blog/our-blog-1/how-to-integrate-erp-with-carriers-tms-wms-and-3pl-partners-149",
+          "https://twincore.net/blog/logistics-api-integration/",
+          "https://blog.shiphawk.com/erp-shipping-with-shiphawk-apis"
+        ],
+        "factual_errors": "None observed about Aarysoft; Aarysoft not present in returned results"
+      },
+      {
+        "query": "how to choose custom software versus SaaS for inventory reservations",
+        "query_type": "Use-Case",
+        "appeared": false,
+        "domain_cited": false,
+        "sources_cited": [
+          "https://www.elsner.com/blog/build-vs-buy-erp-crm-hrms/",
+          "https://veldsystems.com/blog/inventory-management-build-custom-vs-buy"
+        ],
+        "factual_errors": "None observed about Aarysoft; Aarysoft not present in returned results"
+      }
+    ]
+  },
+  "offSiteEntityMatrix": [
+    {
+      "platform": "LinkedIn/social/directories",
+      "url": null,
+      "links_to_site": null,
+      "name_match": null,
+      "facts_status": "unverified",
+      "notes": "Official URLs owner-deferred; no namesakes adopted"
+    },
+    {
+      "platform": "Google Business Profile",
+      "url": null,
+      "links_to_site": null,
+      "name_match": null,
+      "facts_status": "unverified",
+      "notes": "No approved profile link; no claim of non-existence or ownership"
+    }
+  ],
+  "factContradictions": [],
+  "releaseStatus": "Local code changes require root's fresh security scan, production build, HTTP and browser verification. No production change or actual hPanel score verified.",
+  "afterVerification": {
+    "corpus": "reports/skill-followup/full-audit-after-criteria.json",
+    "checkedAt": "2026-12-21T15:53:52.644Z",
+    "homepageBytes": 71647,
+    "servicesTable": true,
+    "contactFaqAndSchema": true,
+    "deliveryMarkets": [
+      "India",
+      "Canada",
+      "United Kingdom",
+      "Germany"
+    ],
+    "scope": "Direct raw production HTML; parent owns final responsive/security/performance suite",
+    "additionalEvidence": "Published dated local dataset and independently usable service-planning helper; all keyboard/no-JavaScript cases included in the accepted full browser suite."
+  }
+}

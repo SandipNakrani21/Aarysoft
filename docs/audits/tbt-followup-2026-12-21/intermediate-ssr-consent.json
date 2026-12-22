@@ -1,0 +1,46 @@
+{
+  "build": "B5Ax6mZlHUJBbFhI4d6CF",
+  "scope": "All111 browser tests pass; every mobile TBT below200ms; speed still98/97/97 before isolating readiness updates.",
+  "runs": {
+    "mobile": [
+      {
+        "file": "tbt-pre-leaf-ready-mobile-1.json",
+        "score": 98,
+        "tbt": 157,
+        "benchmark": 2173
+      },
+      {
+        "file": "tbt-pre-leaf-ready-mobile-2.json",
+        "score": 97,
+        "tbt": 185,
+        "benchmark": 2412.5
+      },
+      {
+        "file": "tbt-pre-leaf-ready-mobile-3.json",
+        "score": 97,
+        "tbt": 183.135,
+        "benchmark": 2416
+      }
+    ],
+    "desktop": [
+      {
+        "file": "tbt-pre-leaf-ready-desktop-1.json",
+        "score": 100,
+        "tbt": 6,
+        "benchmark": 2048
+      },
+      {
+        "file": "tbt-pre-leaf-ready-desktop-2.json",
+        "score": 100,
+        "tbt": 4,
+        "benchmark": 1833
+      },
+      {
+        "file": "tbt-pre-leaf-ready-desktop-3.json",
+        "score": 100,
+        "tbt": 1.5,
+        "benchmark": 1969.5
+      }
+    ]
+  }
+}

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import * as motion from "framer-motion/m";
+import { motion } from "framer-motion";
 import {
   AnimatePresence,
   useMotionValueEvent,

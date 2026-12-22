@@ -1,6 +1,6 @@
 import { values } from "@/data/company";
 import { site } from "@/lib/site-config";
-import { buildMetadata, breadcrumbSchema } from "@/lib/seo";
+import { buildMetadata, breadcrumbSchema, organizationPageSchema } from "@/lib/seo";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHero } from "@/components/sections/PageHero";
 import { Section, SectionHeading } from "@/components/ui/Section";
@@ -19,7 +19,7 @@ import { CtaSection } from "@/components/sections/CtaSection";
 export const metadata = buildMetadata({
   title: "About Our Software Engineering Team",
   description:
-    `${site.name} is a technology company building scalable software, AI solutions and cloud platforms. Our story, mission, values and engineering philosophy.`,
+    `${site.name} builds software, AI and cloud platforms from ${site.headquarters}. Explore our engineering approach, remote delivery and editorial policy.`,
   path: "/about",
   keywords: [`about ${site.shortName}`, "software company", "engineering culture", "technology partner"],
 });
@@ -59,6 +59,7 @@ export default function AboutPage() {
   return (
     <>
       <JsonLd data={breadcrumbSchema([{ name: "About", path: "/about" }])} />
+      <JsonLd data={organizationPageSchema("AboutPage", `About ${site.name}`, "/about")} />
 
       <PageHero
         eyebrow={`About ${site.shortName}`}
@@ -309,6 +310,7 @@ export default function AboutPage() {
         <div className="container-x max-w-4xl">
           <h2 className="fluid-h3 text-ink-900">Our editorial approach</h2>
           <p className="mt-5 text-lg leading-relaxed text-ink-700">Aarysoft Editorial is the organizational author of this site’s articles. Technical references are linked alongside the relevant reading. Worked examples explain a decision or workflow; they are not measured client outcomes or endorsements.</p>
+          <p className="mt-4 text-lg leading-relaxed text-ink-700">Our service planning guides explain suitable use cases, alternatives, discovery inputs and acceptance checks. They do not replace a project assessment or promise a particular cost, delivery date or improvement. Company figures are first-party statements; demonstration projects are not evidence of those figures.</p>
           <p className="mt-4 text-lg leading-relaxed text-ink-700">Project demonstrations are labelled. For a correction, a source question or a discussion about an example, contact <a href={`mailto:${site.contact.email}`} className="underline underline-offset-4">{site.contact.email}</a>.</p>
         </div>
       </Section>
@@ -321,6 +323,17 @@ export default function AboutPage() {
             <li>Check that page content is in the initial HTML and that invalid routes return HTTP 404.</li>
             <li>Run viewport regression checks for navigation, forms and touch-sized screens, and check that preview environments remain excluded.</li>
           </ol>
+            <h3 className="mt-10 text-2xl font-semibold text-ink-900">A local homepage markup comparison</h3>
+            <p className="mt-4 text-lg leading-relaxed text-ink-700">On 20 December 2026, we compared uncompressed HTML responses from two local production-mode builds of this website. We replaced repeated overview and decorative markup with compact summaries, kept the detailed service guides and preserved the approved indexing policy.</p>
+            <div className="mt-5 overflow-x-auto">
+              <table className="w-full text-left text-lg text-ink-700">
+                <caption className="mb-3 text-left font-semibold text-ink-900">Homepage HTML: dated local validation snapshot</caption>
+                <thead><tr className="border-b border-ink-200"><th scope="col" className="p-3">Measurement</th><th scope="col" className="p-3">Earlier local build</th><th scope="col" className="p-3">Later local build</th></tr></thead>
+                <tbody><tr><th scope="row" className="p-3 font-medium">Uncompressed response size</th><td className="p-3">234,855 bytes</td><td className="p-3">71,786 bytes</td></tr></tbody>
+              </table>
+            </div>
+            <p className="mt-4 text-base leading-relaxed text-ink-700">The later snapshot passed 12 HTTP tests over 32 content URLs and 93 browser checks across six viewport widths; three mobile-only cases were inapplicable on desktop. These are first-party local checks. Public deployment, traffic, rankings and client outcomes were outside the measurement.</p>
+            <p className="mt-4 text-base leading-relaxed text-ink-700"><a className="underline underline-offset-4" href="/website-validation-2026-12-20.json">Read the dated snapshot, build identifiers, response digests and limitations</a>. This record documents the listed builds rather than subsequent development stages or independently certified results.</p>
         </div>
       </Section>
 

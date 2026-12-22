@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { SpriteIcon } from "@/components/ui/SpriteIcon";
 import { industries } from "@/data/company";
 import { slugify } from "@/lib/utils";
 import { Section, SectionHeading } from "@/components/ui/Section";
@@ -64,7 +65,7 @@ export function IndustriesSection({ directory = false }: { directory?: boolean }
                   <span aria-hidden="true" className={styles.compactTitle}>{industry.name}</span>
                   <div className={styles.details}>
                     <h3 id={`${id}-title`} className={styles.title}>
-                      <Icon aria-hidden="true" className={styles.icon} strokeWidth={1.6} />
+                      <SpriteIcon icon={Icon} className={styles.icon} strokeWidth={1.6} />
                       {industry.name}
                     </h3>
                     <p id={`${id}-description`} className={styles.description}>{industry.description}</p>

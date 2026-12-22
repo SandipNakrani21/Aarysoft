@@ -11,7 +11,7 @@ import { ArrowIcon, ButtonLink } from "@/components/ui/Button";
 export const metadata = buildMetadata({
   title: "Software Solutions by Industry",
   description:
-    "Software solutions for manufacturing, healthcare, logistics, e-commerce, travel and hospitality, and care services.",
+    "Explore software for manufacturing, healthcare, logistics, commerce, travel and care. Compare sector workflows and discuss the constraints of your project.",
   path: "/industries",
   keywords: [
     "healthcare software development",

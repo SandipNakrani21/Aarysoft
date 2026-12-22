@@ -1,5 +1,44 @@
 @import "tailwindcss";
 
+/* The head bootstrap exposes the server-rendered notice only when needed.
+   No JavaScript means no analytics and no nonfunctional consent controls. */
+#cookie-notice { display: none; color: var(--color-ink-900); }
+html[data-consent-notice] #cookie-notice { display: block; }
+#cookie-notice p { color: var(--color-ink-500); line-height: 1.625; }
+
+/* Phones keep the same content and controls with fewer masked/composited
+   decorative surfaces. Desktop retains the signature split button outline. */
+@media (max-width: 767px) {
+  .btn-cut::after { -webkit-mask: none; mask: none; }
+  .btn-cut::before { display: none; }
+  .btn-cut:hover, .btn-cut:focus-visible { background: var(--gradient-primary); }
+  [aria-labelledby="cookie-title"] { box-shadow: 0 6px 20px -10px rgba(13, 12, 21, 0.3); }
+  /* Avoid repeated balancing/pretty-wrap passes on narrow text columns. */
+  h1, h2, h3, h4, p { text-wrap: wrap; }
+}
+
+/* Compact homepage summaries share typography instead of repeated card chrome. */
+.home-band { padding-block: clamp(3.5rem, 6vw, 6rem); }
+#technology.home-band, #services.home-band, #process.home-band { content-visibility: auto; contain-intrinsic-block-size: auto 36rem; }
+.home-title { max-width: 26ch; font-size: clamp(2rem, 3.8vw, 3.25rem); line-height: 1.12; font-weight: 600; letter-spacing: -0.025em; }
+.home-lead { max-width: 68ch; margin-top: 1.5rem; font-size: 1.125rem; }
+.home-band p, .home-band dd { line-height: 1.7; color: var(--color-ink-700); }
+.home-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.25rem 2rem; margin-block: 2rem; }
+.home-item { border-top: 1px solid var(--color-ink-200); padding-top: 1.25rem; min-width: 0; }
+.home-item h3, .home-item dt { margin-bottom: 0.65rem; font-size: 1.25rem; font-weight: 600; line-height: 1.4; }
+.home-index { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 1rem; }
+.home-index li { border-bottom: 1px solid var(--color-ink-200); padding-bottom: 0.25rem; }
+.home-link { display: inline-block; padding-block: 0.2rem; text-decoration: underline; text-underline-offset: 0.2em; }
+.home-actions { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; margin-top: 1.5rem; }
+.home-dark { background: var(--color-ink-900); color: white; }
+.home-dark p, .home-dark dd { color: var(--color-ink-200); }
+.home-dark .home-item, .home-dark .home-index li { border-color: rgb(255 255 255 / 0.2); }
+.home-process { list-style: decimal; padding-left: 1.5rem; }
+.home-projects { margin-block: 2rem; }
+.home-projects details { padding-block: 1.25rem; border-top: 1px solid var(--color-ink-200); }
+.home-projects summary { cursor: pointer; font-size: 1.25rem; font-weight: 600; }
+.home-projects details p { max-width: 65ch; margin-block: 1rem; }
+
 /* ==========================================================================
    AARSOFT TECHNOLOGIES — DESIGN TOKENS
    Five approved brand colours only. No other hues anywhere in the system.

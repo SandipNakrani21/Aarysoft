@@ -1,6 +1,6 @@
 "use client";
 
-import * as motion from "framer-motion/m";
+import { motion } from "framer-motion";
 import { useScroll, useSpring, useTransform } from "framer-motion";
 import { useRef, type ReactNode } from "react";
 import { useMotionTier } from "@/hooks/useMotionTier";

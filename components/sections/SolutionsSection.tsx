@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Check } from "lucide-react";
+import { SpriteIcon } from "@/components/ui/SpriteIcon";
 import type { CSSProperties } from "react";
 import { solutions } from "@/data/solutions";
 import { slugify } from "@/lib/utils";
@@ -41,14 +42,14 @@ export function SolutionsSection({ limit, directory = false }: { limit?: number;
                     <div className={styles.content}>
                       <div className={styles.cardMeta} aria-hidden="true">
                         <span className={styles.count}>{number(index + 1)}<span> / {number(list.length)}</span></span>
-                        <span className={styles.icon}><Icon size={22} strokeWidth={1.5} /></span>
+                        <span className={styles.icon}><SpriteIcon icon={Icon} size={22} strokeWidth={1.5} /></span>
                       </div>
                       <h3 id={`${anchorId}-title`} className={styles.title}>{solution.title}</h3>
                       <p className={styles.description}>{solution.value}</p>
                       <ul className={styles.outcomes}>
                         {solution.outcomes.map((outcome) => (
                           <li key={outcome}>
-                            <Check size={14} aria-hidden="true" />
+                            <SpriteIcon icon={Check} size={14} />
                             {outcome}
                           </li>
                         ))}

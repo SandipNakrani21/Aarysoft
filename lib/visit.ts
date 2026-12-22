@@ -11,6 +11,9 @@
 
 export const VISITED_KEY = "aarsoft-visited";
 export const CONSENT_KEY = "aarysoft-analytics-consent-v1";
+export const CONSENT_NOTICE_ATTR = "data-consent-notice";
+// Only controls the notice's initial visibility. It never enables analytics.
+export const consentScript = `try{var c=localStorage.getItem("${CONSENT_KEY}");if(c!=="accepted"&&c!=="declined")document.documentElement.setAttribute("${CONSENT_NOTICE_ATTR}","")}catch(e){document.documentElement.setAttribute("${CONSENT_NOTICE_ATTR}","")}`;
 
 /** Set on <html> before first paint by the inline script in the root layout. */
 export const VISITED_ATTR = "data-visited";

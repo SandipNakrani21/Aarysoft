@@ -8,6 +8,16 @@
   margin-block-start: clamp(0.75rem, 2vw, 2rem);
 }
 
+/* Defer offscreen desktop paint without removing server-rendered content.
+   Sticky sequences retain measured geometry. Small screens keep their
+   individually sized rules below to avoid jumps during section navigation. */
+@media (min-width: 48rem) {
+  .scene:not(:has(> :global(#why-us), > :global(#solutions))) {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 64rem;
+  }
+}
+
 @media (max-width: 47.999rem) {
   .scene:has(> :global(#technology)),
   .scene:has(> :global(#services)),

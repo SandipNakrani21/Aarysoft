@@ -5,6 +5,8 @@ import { canonicalUrl, isIndexablePath } from "@/lib/indexing";
 
 const organizationId = `${site.url}/#organization`;
 const websiteId = `${site.url}/#website`;
+// Delivery markets, not claims of offices or local registration abroad.
+const deliveryAreas = ["India", ...site.internationalTeams].map(name => ({ "@type": "Country", name }));
 
 const shareImage = `${site.url}/aarysoft-social-preview.png`;
 const shareImageAlt = `${site.name} — Digital Engineering & Product Development`;
@@ -98,6 +100,7 @@ export function organizationSchema() {
     logo: `${site.url}${brandLogo.mark}`,
     email: site.contact.email,
     telephone: site.contact.phoneHref,
+    areaServed: deliveryAreas,
     publishingPrinciples: `${canonicalUrl("/about")}#editorial-approach`,
     contactPoint: {
       "@type": "ContactPoint",
@@ -105,6 +108,7 @@ export function organizationSchema() {
       telephone: site.contact.phoneHref,
       email: site.contact.email,
       url: canonicalUrl("/contact"),
+      areaServed: deliveryAreas,
       hoursAvailable: {
         "@type": "OpeningHoursSpecification",
         ...site.contact.enquirySchedule,
@@ -131,15 +135,51 @@ export function websiteSchema() {
   };
 }
 
+export function organizationPageSchema(type: "AboutPage" | "ContactPage", name: string, path: string) {
+  const url = canonicalUrl(path);
+  return {
+    "@context": "https://schema.org",
+    "@type": type,
+    "@id": `${url}#webpage`,
+    name,
+    url,
+    inLanguage: "en",
+    mainEntity: { "@id": organizationId },
+    isPartOf: { "@id": websiteId },
+  };
+}
+
 export function serviceSchema(name: string, description: string, path: string) {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
+    "@id": `${canonicalUrl(path)}#service`,
     name,
     description,
     url: canonicalUrl(path),
+    mainEntityOfPage: { "@id": `${canonicalUrl(path)}#webpage` },
     provider: { "@id": organizationId },
-    areaServed: "Worldwide",
+    areaServed: deliveryAreas,
+  };
+}
+
+/** Attribute guidance to its actual organizational publisher, without a Person
+ * or expert-review claim. Citations mirror the source visible on the page. */
+export function serviceGuidancePageSchema(name: string, path: string, modified: string, reference: { title: string; href: string }) {
+  const url = canonicalUrl(path);
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${url}#webpage`,
+    name,
+    url,
+    inLanguage: "en",
+    dateModified: modified,
+    author: { "@id": organizationId },
+    publisher: { "@id": organizationId },
+    isPartOf: { "@id": websiteId },
+    mainEntity: { "@id": `${url}#service` },
+    citation: [{ "@type": "CreativeWork", name: reference.title, url: reference.href }],
   };
 }
 

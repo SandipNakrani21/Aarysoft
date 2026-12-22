@@ -10,7 +10,7 @@ import { ArrowIcon, ButtonLink } from "@/components/ui/Button";
 export const metadata = buildMetadata({
   title: "Business Software Solutions",
   description:
-    "SaaS platforms, enterprise software, CRM and ERP systems, e-commerce, business automation, AI applications, customer portals and analytics built around business outcomes.",
+    "Explore business software platforms, ERP and CRM, commerce, automation, portals and analytics. Compare the workflows each solution is designed to support.",
   path: "/solutions",
   keywords: [
     "SaaS platform development",
