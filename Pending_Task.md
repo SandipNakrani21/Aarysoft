@@ -34,7 +34,7 @@ Primary-source research and the release scope are recorded in [the Dev release r
 
 Latest focused SEO comparison: [content, AEO, GEO and local evidence follow-up](docs/audits/proof-followup-2026-12-21/REPORT.md). Owner action list and fill-in template: [OWNER_PROOF_REQUIRED.md](OWNER_PROOF_REQUIRED.md). The preceding [mobile TBT and seven-category audit](docs/audits/tbt-followup-2026-12-21/REPORT.md) retains the last measured speed window. Neither report certifies the running public deployment.
 
-- **Last measured mobile99 and TBT acceptance:** build H7af2FS6PL3CRZryzpzmd, runs99/97/99, median99; TBT116/183/142ms, all below200ms, median142ms. Desktop100/100/100. The subsequent service-attribution follow-up leaves homepage main HTML, JSON-LD and all10 initial JS/CSS assets identical; it does not claim a fresh speed measurement. All slower intermediate trials remain recorded. Local lab results are not a promise of99 on every run or a production score.
+- **Historical accepted mobile99 and TBT acceptance:** build H7af2FS6PL3CRZryzpzmd, runs99/97/99, median99; TBT116/183/142ms, all below200ms, median142ms. Desktop100/100/100. The subsequent service-attribution follow-up leaves homepage main HTML, JSON-LD and all10 initial JS/CSS assets identical; it does not claim a fresh speed measurement. All slower intermediate trials remain recorded. Local lab results are not a promise of99 on every run or a production score.
 - Current local QA: buildBdWMB1Na27EzqaVPqN6MP; guarded production build, lint/types,12 unit tests,13 HTTP tests and111 browser cases pass (3not applicable), including visible/schema source consistency, source-anchor navigation, consent, no-JavaScript visibility, responsive images and navigation sprites across six widths. Fresh dependency audit:0 at every severity; timestamp and lock fingerprint are in the latest evidence report. This does not certify the deployed revision.
 - **Remaining four-category targets require proof:** Content / E-E-A-T44.58 (previous42.5), AEO95, GEO90, Local85.37 unbounded/unsupported service statements were corrected; the modest Content uplift is the disclosed qualitative technical-understanding reassessment. Clearer attribution earns no duplicate points. First batch: P1 responsible technical author/reviewer, P2 approved real project evidence, P3 complete public address and P4 genuine photographs. Then P5 company-figure records, P6 approved testimonials, P7 available independent recognition and P8 verified Google Business listing. See the owner checklist for exact fields and publication permissions. sameAs stays deferred.
 
@@ -103,3 +103,27 @@ The tasks below are recorded for future implementation. Listing them does not ac
 ## Social preview
 
 The social preview uses a static image. Existing `/api/og` links redirect to it. Verify the redirect and refreshed share previews after deployment.
+
+
+## Production rollout follow-up —22 December2026
+
+- A new content rollout was observed during the22December audit:13/14 approved pages match the current Dev visible text (Contact differs in phone spacing), but all14 remain noindex, robots blocks crawling and the sitemap is empty. Publish the tested indexable production bundle, remove stale hosting indexing overrides, restart and purge Hostinger/CDN output. New release.json and npm run verify:live provide explicit tested-build/indexing/cache checks after publication.
+- Hosting access is currently blocked: the computer-use tool refused access to the open Opera Hostinger window. The owner subsequently chose local fixes/report only. No hosting environment or CDN mutation has been made. Public dependency inventory and actual hPanel AI Readiness remain unverified.
+- Code changes cannot supply the remaining owner-proof E-E-A-T/AEO/GEO/Local evidence. All existing P1–P8 tasks and deferred Organization sameAs remain pending unchanged.
+
+- Latest22December local/live retest: mobile97/98/98(local) and98/98/98(live), both medians98; desktop100/100/100 on both. Local/live mobile TBT medians164/171ms. Mobile99 remains open; previous accepted99 is historical, not a fresh result. All10 initial homepage JS/CSS assets and main HTML are unchanged by the new server/cache safeguards.
+- Full current live/local comparison and security/QA receipts: [22December cache/indexing follow-up](docs/audits/cache-indexing-2026-12-22/REPORT.md). Current live content rollout is visible, but indexing remains blocked; no push or deployment was performed in this local-only follow-up.
+
+
+## Four reported dependency findings —22December2026
+
+- Local Dev now pins Hono4.13.28 and flatted3.6.1; every installed/locked occurrence was checked. Vendor releases confirm the three Hono fixes and the flatted Go-port patch (JavaScript entry points unchanged). New policy floors prevent downgrade even if npm audit reports zero.
+- Fresh local security gate,16 unit tests,15 HTTP tests, guarded production build and111 responsive browser cases pass (3not applicable). All10 homepage initial JS/CSS assets remain unchanged.
+- Public robots still blocks crawling and its sitemap is empty. Production installation/indexing configuration and a real Hostinger rescan remain pending; no push/deployment occurred. sameAs and all P1–P8 owner-proof tasks remain deferred.
+- [Patch and agent-readiness receipt](docs/audits/dependency-fix-2026-12-22/REPORT.md).
+
+
+## Dev release authorization —22December2026
+
+- Owner authorized committing/pushing all prepared dependency, indexing, cache and release-verification fixes to Dev after fresh security and QA gates. This supersedes the earlier local-only push restriction.
+- Production deployment and actual hosting security/AI Readiness remain separately verifiable tasks; Dev push alone is not a production release. Organization sameAs and all P1–P8 owner-proof items remain deferred.

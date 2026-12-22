@@ -59,7 +59,7 @@ const nextConfig = {
       { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=()' },
       ...(!indexable ? [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] : []),
       ...(process.env.ENABLE_HSTS === 'true' && resolvedUrl.protocol === 'https:' ? [{ key: 'Strict-Transport-Security', value: 'max-age=31536000' }] : [])
-    ] }, ...(indexable ? ['/api/:path*', '/mcp', '/.well-known/mcp/server-card.json', '/llms.txt', '/website-validation-2026-12-20.json'].map(source => ({
+    ] }, ...(indexable ? ['/api/:path*', '/mcp', '/.well-known/mcp/server-card.json', '/llms.txt', '/website-validation-2026-12-20.json', '/release.json'].map(source => ({
       source,
       headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
     })) : [])];

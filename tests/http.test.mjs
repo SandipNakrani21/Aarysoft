@@ -347,3 +347,31 @@ test('public MCP supports initialization and read-only tool execution', async ()
   assert.equal(contact.enquiryHours, '24/7');
   assert.equal(contact.whatsapp, `https://wa.me/${contact.phone.replace(/\D/g, '')}`);
 });
+
+
+test('all content pages revalidate while fingerprinted assets remain immutable', async () => {
+  for (const path of [...searchPages, ...reviewPages]) {
+    const response = await fetch(base + path);
+    assert.doesNotMatch(response.headers.get('cache-control') || '', /s-maxage=[1-9]/, path);
+    assert.match(response.headers.get('cdn-cache-control') || '', /no-store|no-cache/, path);
+    assert.match(response.headers.get('cache-control') || '', /must-revalidate/, path);
+  }
+  const home = await fetch(base).then(response => response.text());
+  const asset = home.match(/src="([^"]*\/_next\/static\/[^"]+\.js)"/)?.[1];
+  assert.ok(asset, 'A fingerprinted script must be present');
+  const response = await fetch(new URL(asset, base));
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get('cache-control') || '', /immutable/);
+});
+
+test('release receipt identifies the served production build without entering search', async () => {
+  const response = await fetch(base + '/release.json');
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get('x-robots-tag') || '', /noindex/);
+  assert.match(response.headers.get('cache-control') || '', /no-store/);
+  const release = await response.json();
+  assert.ok(release.buildId);
+  assert.match(release.lockSha256, /^[a-f0-9]{64}$/);
+  assert.equal(release.indexable, true);
+  assert.equal(release.approvedUrlCount, 14);
+});

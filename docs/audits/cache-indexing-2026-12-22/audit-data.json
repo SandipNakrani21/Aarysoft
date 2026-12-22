@@ -1,0 +1,2535 @@
+{
+  "recordedAt": "2026-12-22T17:35:53.774Z",
+  "branch": "Dev",
+  "baseRevision": "b67cbe90ea43b2a57fbabf271b451c7a079cdd93",
+  "buildId": "cXNJDQgh0ki5U1fy3w2Py",
+  "uncommittedLocalChanges": true,
+  "pushed": false,
+  "deployed": false,
+  "scope": "Owner selected local fixes and report after Opera/Hostinger computer-use access was refused. No hosting/CDN mutations.",
+  "method": "Same frozen installed SEO-skill weights. Manual semantics/proof judgments retained after current14-page corpus review; observed13/14 identical main texts, Contact differs only in phone spacing. No SEO vendor score or hPanel result. Crawl exclusion remains a blocker regardless of content-readiness points.",
+  "scores": [
+    {
+      "category": "Technical SEO",
+      "previousLive": 68,
+      "currentLive": 74,
+      "currentLocal": 100
+    },
+    {
+      "category": "On-page SEO",
+      "previousLive": 70.71,
+      "currentLive": 100,
+      "currentLocal": 100
+    },
+    {
+      "category": "Content / E-E-A-T evidence",
+      "previousLive": 36.67,
+      "currentLive": 44.58,
+      "currentLocal": 44.58
+    },
+    {
+      "category": "AEO readiness",
+      "previousLive": 41.43,
+      "currentLive": 95,
+      "currentLocal": 95
+    },
+    {
+      "category": "GEO readiness",
+      "previousLive": 56,
+      "currentLive": 85,
+      "currentLocal": 90
+    },
+    {
+      "category": "Performance / UX",
+      "previousLive": 85.1,
+      "currentLive": 99.3,
+      "currentLocal": 99.3
+    },
+    {
+      "category": "Local / International readiness",
+      "previousLive": 70,
+      "currentLive": 85,
+      "currentLocal": 85
+    }
+  ],
+  "cases": {
+    "local": {
+      "scores": [
+        100,
+        100,
+        44.58,
+        95,
+        90,
+        99.3,
+        85
+      ],
+      "technicalUnverifiedPoints": 0,
+      "indexing": {
+        "crawlAllowed": true,
+        "sitemapUrls": 14,
+        "noindexPages": 0
+      },
+      "htmlBytes": 92650,
+      "pageEvidence": [
+        {
+          "path": "/",
+          "title": "Aarysoft Technologies | Custom Software Development",
+          "description": "Aarysoft Technologies is a software development company in Surat, India, building custom software, web and mobile apps, and AI automation for teams worldwide.",
+          "h1": 1,
+          "words": 1176,
+          "minimumHeuristic": 500,
+          "questionHeadings": 4
+        },
+        {
+          "path": "/about",
+          "title": "About Our Software Engineering Team | Aarysoft Technologies",
+          "description": "Aarysoft Technologies builds software, AI and cloud platforms from Surat, India. Explore our engineering approach, remote delivery and editorial policy.",
+          "h1": 1,
+          "words": 1048,
+          "minimumHeuristic": 400,
+          "questionHeadings": 0
+        },
+        {
+          "path": "/contact",
+          "title": "Contact Our Surat Team | Aarysoft Technologies",
+          "description": "Contact Aarysoft Technologies in Surat, India for software, web, mobile and AI projects. Share your brief and arrange a project discussion.",
+          "h1": 1,
+          "words": 508,
+          "minimumHeuristic": 0,
+          "questionHeadings": 0
+        },
+        {
+          "path": "/industries",
+          "title": "Software Solutions by Industry | Aarysoft Technologies",
+          "description": "Explore software for manufacturing, healthcare, logistics, commerce, travel and care. Compare sector workflows and discuss the constraints of your project.",
+          "h1": 1,
+          "words": 485,
+          "minimumHeuristic": 400,
+          "questionHeadings": 0
+        },
+        {
+          "path": "/solutions",
+          "title": "Business Software Solutions | Aarysoft Technologies",
+          "description": "Explore business software platforms, ERP and CRM, commerce, automation, portals and analytics. Compare the workflows each solution is designed to support.",
+          "h1": 1,
+          "words": 527,
+          "minimumHeuristic": 400,
+          "questionHeadings": 1
+        },
+        {
+          "path": "/services",
+          "title": "Software Development Services | Aarysoft Technologies",
+          "description": "Custom software, web and mobile development, AI and automation, UI/UX design, cloud and DevOps, ERP and CRM, and system integration from Aarysoft Technologies.",
+          "h1": 1,
+          "words": 821,
+          "minimumHeuristic": 400,
+          "questionHeadings": 1
+        },
+        {
+          "path": "/services/custom-software-development",
+          "title": "Custom Software Development | Aarysoft Technologies",
+          "description": "Custom software development for workflows existing products cannot support. Explore capabilities, build-versus-buy guidance and acceptance checks.",
+          "h1": 1,
+          "words": 1085,
+          "minimumHeuristic": 800,
+          "questionHeadings": 6
+        },
+        {
+          "path": "/services/web-development",
+          "title": "Web Development | Aarysoft Technologies",
+          "description": "Web development for browser-based business applications and websites. Explore accessibility, integrations, content management and project planning.",
+          "h1": 1,
+          "words": 1043,
+          "minimumHeuristic": 800,
+          "questionHeadings": 6
+        },
+        {
+          "path": "/services/mobile-app-development",
+          "title": "Mobile App Development | Aarysoft Technologies",
+          "description": "Mobile app development for iOS, Android and cross-platform workflows. Review offline use, device requirements, discovery inputs and acceptance checks.",
+          "h1": 1,
+          "words": 1039,
+          "minimumHeuristic": 800,
+          "questionHeadings": 6
+        },
+        {
+          "path": "/services/ai-and-automation",
+          "title": "AI & Automation | Aarysoft Technologies",
+          "description": "AI and automation for bounded business workflows. Review data readiness, human oversight, evaluation criteria and when simpler rules are a better fit.",
+          "h1": 1,
+          "words": 1097,
+          "minimumHeuristic": 800,
+          "questionHeadings": 6
+        },
+        {
+          "path": "/services/ui-ux-design",
+          "title": "UI/UX Design | Aarysoft Technologies",
+          "description": "UI/UX design for business applications: research, interaction design and prototypes. Explore task-based evaluation, accessibility and project fit.",
+          "h1": 1,
+          "words": 1040,
+          "minimumHeuristic": 800,
+          "questionHeadings": 6
+        },
+        {
+          "path": "/services/cloud-and-devops",
+          "title": "Cloud & DevOps | Aarysoft Technologies",
+          "description": "Cloud and DevOps services for repeatable releases and operations. Review deployment, monitoring, rollback, recovery and infrastructure planning.",
+          "h1": 1,
+          "words": 998,
+          "minimumHeuristic": 800,
+          "questionHeadings": 6
+        },
+        {
+          "path": "/services/erp-and-crm",
+          "title": "ERP & CRM | Aarysoft Technologies",
+          "description": "ERP and CRM development, configuration and integration for connected business records. Explore migration, workflow ownership and acceptance planning.",
+          "h1": 1,
+          "words": 1056,
+          "minimumHeuristic": 800,
+          "questionHeadings": 6
+        },
+        {
+          "path": "/services/api-and-system-integration",
+          "title": "API & System Integration | Aarysoft Technologies",
+          "description": "API and system integration for connected business workflows. Review data ownership, permissions, retries, reconciliation and reliable handover.",
+          "h1": 1,
+          "words": 1047,
+          "minimumHeuristic": 800,
+          "questionHeadings": 6
+        }
+      ]
+    },
+    "live": {
+      "scores": [
+        74,
+        100,
+        44.58,
+        95,
+        85,
+        99.3,
+        85
+      ],
+      "technicalUnverifiedPoints": 6,
+      "indexing": {
+        "crawlAllowed": false,
+        "sitemapUrls": 0,
+        "noindexPages": 14
+      },
+      "htmlBytes": 89903,
+      "pageEvidence": [
+        {
+          "path": "/",
+          "title": "Aarysoft Technologies | Custom Software Development",
+          "description": "Aarysoft Technologies is a software development company in Surat, India, building custom software, web and mobile apps, and AI automation for teams worldwide.",
+          "h1": 1,
+          "words": 1176,
+          "minimumHeuristic": 500,
+          "questionHeadings": 4
+        },
+        {
+          "path": "/about",
+          "title": "About Our Software Engineering Team | Aarysoft Technologies",
+          "description": "Aarysoft Technologies builds software, AI and cloud platforms from Surat, India. Explore our engineering approach, remote delivery and editorial policy.",
+          "h1": 1,
+          "words": 1048,
+          "minimumHeuristic": 400,
+          "questionHeadings": 0
+        },
+        {
+          "path": "/contact",
+          "title": "Contact Our Surat Team | Aarysoft Technologies",
+          "description": "Contact Aarysoft Technologies in Surat, India for software, web, mobile and AI projects. Share your brief and arrange a project discussion.",
+          "h1": 1,
+          "words": 504,
+          "minimumHeuristic": 0,
+          "questionHeadings": 0
+        },
+        {
+          "path": "/industries",
+          "title": "Software Solutions by Industry | Aarysoft Technologies",
+          "description": "Explore software for manufacturing, healthcare, logistics, commerce, travel and care. Compare sector workflows and discuss the constraints of your project.",
+          "h1": 1,
+          "words": 485,
+          "minimumHeuristic": 400,
+          "questionHeadings": 0
+        },
+        {
+          "path": "/solutions",
+          "title": "Business Software Solutions | Aarysoft Technologies",
+          "description": "Explore business software platforms, ERP and CRM, commerce, automation, portals and analytics. Compare the workflows each solution is designed to support.",
+          "h1": 1,
+          "words": 527,
+          "minimumHeuristic": 400,
+          "questionHeadings": 1
+        },
+        {
+          "path": "/services",
+          "title": "Software Development Services | Aarysoft Technologies",
+          "description": "Custom software, web and mobile development, AI and automation, UI/UX design, cloud and DevOps, ERP and CRM, and system integration from Aarysoft Technologies.",
+          "h1": 1,
+          "words": 821,
+          "minimumHeuristic": 400,
+          "questionHeadings": 1
+        },
+        {
+          "path": "/services/custom-software-development",
+          "title": "Custom Software Development | Aarysoft Technologies",
+          "description": "Custom software development for workflows existing products cannot support. Explore capabilities, build-versus-buy guidance and acceptance checks.",
+          "h1": 1,
+          "words": 1085,
+          "minimumHeuristic": 800,
+          "questionHeadings": 6
+        },
+        {
+          "path": "/services/web-development",
+          "title": "Web Development | Aarysoft Technologies",
+          "description": "Web development for browser-based business applications and websites. Explore accessibility, integrations, content management and project planning.",
+          "h1": 1,
+          "words": 1043,
+          "minimumHeuristic": 800,
+          "questionHeadings": 6
+        },
+        {
+          "path": "/services/mobile-app-development",
+          "title": "Mobile App Development | Aarysoft Technologies",
+          "description": "Mobile app development for iOS, Android and cross-platform workflows. Review offline use, device requirements, discovery inputs and acceptance checks.",
+          "h1": 1,
+          "words": 1039,
+          "minimumHeuristic": 800,
+          "questionHeadings": 6
+        },
+        {
+          "path": "/services/ai-and-automation",
+          "title": "AI & Automation | Aarysoft Technologies",
+          "description": "AI and automation for bounded business workflows. Review data readiness, human oversight, evaluation criteria and when simpler rules are a better fit.",
+          "h1": 1,
+          "words": 1097,
+          "minimumHeuristic": 800,
+          "questionHeadings": 6
+        },
+        {
+          "path": "/services/ui-ux-design",
+          "title": "UI/UX Design | Aarysoft Technologies",
+          "description": "UI/UX design for business applications: research, interaction design and prototypes. Explore task-based evaluation, accessibility and project fit.",
+          "h1": 1,
+          "words": 1040,
+          "minimumHeuristic": 800,
+          "questionHeadings": 6
+        },
+        {
+          "path": "/services/cloud-and-devops",
+          "title": "Cloud & DevOps | Aarysoft Technologies",
+          "description": "Cloud and DevOps services for repeatable releases and operations. Review deployment, monitoring, rollback, recovery and infrastructure planning.",
+          "h1": 1,
+          "words": 998,
+          "minimumHeuristic": 800,
+          "questionHeadings": 6
+        },
+        {
+          "path": "/services/erp-and-crm",
+          "title": "ERP & CRM | Aarysoft Technologies",
+          "description": "ERP and CRM development, configuration and integration for connected business records. Explore migration, workflow ownership and acceptance planning.",
+          "h1": 1,
+          "words": 1056,
+          "minimumHeuristic": 800,
+          "questionHeadings": 6
+        },
+        {
+          "path": "/services/api-and-system-integration",
+          "title": "API & System Integration | Aarysoft Technologies",
+          "description": "API and system integration for connected business workflows. Review data ownership, permissions, retries, reconciliation and reliable handover.",
+          "h1": 1,
+          "words": 1047,
+          "minimumHeuristic": 800,
+          "questionHeadings": 6
+        }
+      ]
+    }
+  },
+  "criteria": {
+    "local": {
+      "technical": [
+        {
+          "id": "crawl-policy",
+          "weight": 5,
+          "status": "pass",
+          "evidence": "robots 200 text/plain, approved pages and resources allowed",
+          "afterStatus": "pass",
+          "currentStatus": "pass",
+          "currentEvidence": "18/18 local crawl/index checks; HTTP sitemap/canonical/metadata consistency passes."
+        },
+        {
+          "id": "sitemap-content",
+          "weight": 5,
+          "status": "pass",
+          "evidence": "14 approved canonical URLs, valid non-future lastmod dates",
+          "afterStatus": "pass",
+          "currentStatus": "pass",
+          "currentEvidence": "18/18 local crawl/index checks; HTTP sitemap/canonical/metadata consistency passes."
+        },
+        {
+          "id": "crawl-links",
+          "weight": 5,
+          "status": "pass",
+          "evidence": "Homepage navigation/service links expose approved pages within three clicks",
+          "afterStatus": "pass",
+          "currentStatus": "pass",
+          "currentEvidence": "Fresh corpus, completed browser journeys, HTTP checks, TLS and unchanged rendered semantics; see linked raw receipts."
+        },
+        {
+          "id": "crawl-responses",
+          "weight": 5,
+          "status": "pass",
+          "evidence": "12 HTTP tests cover32contentURLs; sitemap/noindex policy agree",
+          "afterStatus": "pass",
+          "currentStatus": "pass",
+          "currentEvidence": "18/18 local crawl/index checks; HTTP sitemap/canonical/metadata consistency passes."
+        },
+        {
+          "id": "canonical",
+          "weight": 5,
+          "status": "pass",
+          "evidence": "14/14 self canonicals; parameter variants retain canonical content URL",
+          "afterStatus": "pass",
+          "currentStatus": "pass",
+          "currentEvidence": "Fresh corpus, completed browser journeys, HTTP checks, TLS and unchanged rendered semantics; see linked raw receipts."
+        },
+        {
+          "id": "intentional-exclusions",
+          "weight": 5,
+          "status": "pass",
+          "evidence": "Work/Insights samples and utility routes intentionally noindex;14approvedindexable",
+          "afterStatus": "pass",
+          "currentStatus": "pass",
+          "currentEvidence": "18/18 local crawl/index checks; HTTP sitemap/canonical/metadata consistency passes."
+        },
+        {
+          "id": "canonical-host",
+          "weight": 5,
+          "status": "pass",
+          "evidence": "Local www Host redirect308 preserves path/query",
+          "afterStatus": "pass",
+          "currentStatus": "pass",
+          "currentEvidence": "Fresh corpus, completed browser journeys, HTTP checks, TLS and unchanged rendered semantics; see linked raw receipts."
+        },
+        {
+          "id": "clean-url",
+          "weight": 3,
+          "status": "pass",
+          "evidence": "Descriptive hyphenated routes, under100characters",
+          "afterStatus": "pass",
+          "currentStatus": "pass",
+          "currentEvidence": "Fresh corpus, completed browser journeys, HTTP checks, TLS and unchanged rendered semantics; see linked raw receipts."
+        },
+        {
+          "id": "slash-policy",
+          "weight": 3,
+          "status": "pass",
+          "evidence": "GET/services/ returns308/services",
+          "afterStatus": "pass",
+          "currentStatus": "pass",
+          "currentEvidence": "Fresh corpus, completed browser journeys, HTTP checks, TLS and unchanged rendered semantics; see linked raw receipts."
+        },
+        {
+          "id": "true404",
+          "weight": 4,
+          "status": "pass",
+          "evidence": "UnregisteredURL returns404, not catch-all200",
+          "afterStatus": "pass",
+          "currentStatus": "pass",
+          "currentEvidence": "Fresh corpus, completed browser journeys, HTTP checks, TLS and unchanged rendered semantics; see linked raw receipts."
+        },
+        {
+          "id": "dependency-policy",
+          "weight": 3,
+          "status": "pass",
+          "evidence": "Fresh prioronlineaudit0,Next/env15.5.31 and installed/locked verification;rootmustrescanfinalrevision",
+          "afterStatus": "pass",
+          "currentStatus": "pass",
+          "currentEvidence": "Fresh guarded dependency audit:0 every severity; installed/locked versions match."
+        },
+        {
+          "id": "security-response",
+          "weight": 2,
+          "status": "pass",
+          "evidence": "CSP,nosniff,frame,referrer,permissionsheaders present; not assessedasrankingboost",
+          "afterStatus": "pass",
+          "currentStatus": "pass",
+          "currentEvidence": "Fresh corpus, completed browser journeys, HTTP checks, TLS and unchanged rendered semantics; see linked raw receipts."
+        },
+        {
+          "id": "responsive",
+          "weight": 3,
+          "status": "pass",
+          "evidence": "Viewport language correct14/14 and320–1920responsiveQA93passed3notapplicable",
+          "afterStatus": "pass",
+          "currentStatus": "pass",
+          "currentEvidence": "Fresh corpus, completed browser journeys, HTTP checks, TLS and unchanged rendered semantics; see linked raw receipts."
+        },
+        {
+          "id": "focus-and-navigation",
+          "weight": 3,
+          "status": "pass",
+          "evidence": "Menus,focuscontainment,hashnavigationtests;extra18/18anchorstresscases",
+          "afterStatus": "pass",
+          "currentStatus": "pass",
+          "currentEvidence": "Fresh corpus, completed browser journeys, HTTP checks, TLS and unchanged rendered semantics; see linked raw receipts."
+        },
+        {
+          "id": "form-errors",
+          "weight": 2,
+          "status": "pass",
+          "evidence": "Phonevalidation focuses readableerror;formlabelsandnativecontrols",
+          "afterStatus": "pass",
+          "currentStatus": "pass",
+          "currentEvidence": "Fresh corpus, completed browser journeys, HTTP checks, TLS and unchanged rendered semantics; see linked raw receipts."
+        },
+        {
+          "id": "consent",
+          "weight": 2,
+          "status": "pass",
+          "evidence": "GAloadsafteroptin andwithdrawaltestpasses;no persistentblockingmodal",
+          "afterStatus": "pass",
+          "currentStatus": "pass",
+          "currentEvidence": "Fresh corpus, completed browser journeys, HTTP checks, TLS and unchanged rendered semantics; see linked raw receipts."
+        },
+        {
+          "id": "lab-lcp",
+          "weight": 2,
+          "status": "pass",
+          "evidence": "Mobile~1205ms desktop~284ms,below2500ms;labproxyonly",
+          "afterStatus": "pass",
+          "afterEvidence": "Maximum LCP across six final trials 906.46ms; fixed budget2500ms.",
+          "currentStatus": "pass",
+          "currentEvidence": "All six trials versus2500ms."
+        },
+        {
+          "id": "lab-cls",
+          "weight": 2,
+          "status": "pass",
+          "evidence": "~0.003mobile/~0.006desktopbelow0.1;labproxyonly",
+          "afterStatus": "pass",
+          "afterEvidence": "Maximum CLS across six final trials 0; fixed budget0.1.",
+          "currentStatus": "pass",
+          "currentEvidence": "All six trials versus0.1."
+        },
+        {
+          "id": "lab-mobile-tbt",
+          "weight": 3,
+          "status": "fail",
+          "evidence": "Median360.5ms exceeds fixed200ms main-thread diagnosticbudget;thisisnotfieldINP",
+          "afterStatus": "pass",
+          "afterEvidence": "Final three-run mobile median TBT 142ms; fixed budget200ms, lab diagnostic only.",
+          "currentStatus": "pass",
+          "currentEvidence": "Three default Lighthouse mobile trials; median versus200ms."
+        },
+        {
+          "id": "lab-desktop-tbt",
+          "weight": 3,
+          "status": "pass",
+          "evidence": "Median176ms below200ms diagnosticbudget",
+          "afterStatus": "pass",
+          "afterEvidence": "Final three-run desktop median TBT 2ms; fixed budget200ms, lab diagnostic only.",
+          "currentStatus": "pass",
+          "currentEvidence": "Three default Lighthouse desktop trials; median versus200ms."
+        },
+        {
+          "id": "primary-html",
+          "weight": 8,
+          "status": "pass",
+          "evidence": "Maincopy,servicesandlinksservedwithoutJS;blockedJStestpasses",
+          "afterStatus": "pass",
+          "currentStatus": "pass",
+          "currentEvidence": "Fresh corpus, completed browser journeys, HTTP checks, TLS and unchanged rendered semantics; see linked raw receipts."
+        },
+        {
+          "id": "metadata-html",
+          "weight": 6,
+          "status": "pass",
+          "evidence": "Title,description,canonical,robots ininitialHTML14/14",
+          "afterStatus": "pass",
+          "currentStatus": "pass",
+          "currentEvidence": "Fresh corpus, completed browser journeys, HTTP checks, TLS and unchanged rendered semantics; see linked raw receipts."
+        },
+        {
+          "id": "html-fetch-cap",
+          "weight": 3,
+          "status": "pass",
+          "evidence": "AllapprovedHTMLbelow2MB fetchcap; homepage234855bytes",
+          "afterStatus": "pass",
+          "currentStatus": "pass",
+          "currentEvidence": "Fresh corpus, completed browser journeys, HTTP checks, TLS and unchanged rendered semantics; see linked raw receipts."
+        },
+        {
+          "id": "parity-templates",
+          "weight": 3,
+          "status": "pass",
+          "evidence": "SameSSRmarkupresponsiveCSS,noUAcontentreplacement;Googlebot/Bingbottests",
+          "afterStatus": "pass",
+          "currentStatus": "pass",
+          "currentEvidence": "All14 routes respond correctly for Googlebot/Bingbot UA in local HTTP tests."
+        },
+        {
+          "id": "schema-context-types",
+          "weight": 2,
+          "status": "pass",
+          "evidence": "InitialHTMLJSONLDhascontext/types;Organization,WebSite,CollectionPage,AboutPage,ContactPage,Service,BreadcrumbList,FAQPage",
+          "afterStatus": "pass",
+          "currentStatus": "pass",
+          "currentEvidence": "Fresh corpus, completed browser journeys, HTTP checks, TLS and unchanged rendered semantics; see linked raw receipts."
+        },
+        {
+          "id": "schema-identity",
+          "weight": 2,
+          "status": "pass",
+          "evidence": "ConsistentabsoluteOrganization/WebSiteIDs,Serviceproviderandpublisherreferences",
+          "afterStatus": "pass",
+          "currentStatus": "pass",
+          "currentEvidence": "Fresh corpus, completed browser journeys, HTTP checks, TLS and unchanged rendered semantics; see linked raw receipts."
+        },
+        {
+          "id": "schema-service",
+          "weight": 2,
+          "status": "pass",
+          "evidence": "EightServicesname/description/url/provider;areaServedcurrentlyWorldwideisbeingnarrowedtothedisclosedmarkets",
+          "afterStatus": "pass",
+          "currentStatus": "pass",
+          "currentEvidence": "Fresh corpus, completed browser journeys, HTTP checks, TLS and unchanged rendered semantics; see linked raw receipts."
+        },
+        {
+          "id": "schema-breadcrumbs",
+          "weight": 2,
+          "status": "pass",
+          "evidence": "13nonhomepagesconsecutivepositionsabsolutecanonicalitems",
+          "afterStatus": "pass",
+          "currentStatus": "pass",
+          "currentEvidence": "Fresh corpus, completed browser journeys, HTTP checks, TLS and unchanged rendered semantics; see linked raw receipts."
+        },
+        {
+          "id": "schema-visible-faq",
+          "weight": 2,
+          "status": "pass",
+          "evidence": "Contact5questionsand8servicepages3questionsmapvisibleFAQs;noinventedratingsorreviews;FAQnorichresultbenefitclaimed",
+          "afterStatus": "pass",
+          "currentStatus": "pass",
+          "currentEvidence": "Fresh corpus, completed browser journeys, HTTP checks, TLS and unchanged rendered semantics; see linked raw receipts."
+        }
+      ],
+      "onpage": [
+        {
+          "name": "Unique descriptive query-aligned title and description",
+          "weight": 25,
+          "before": 1,
+          "after": 1,
+          "evidence": "14 approved routes; no duplicate title/description",
+          "current": 1
+        },
+        {
+          "name": "Title30–60 and description120–160 display heuristics",
+          "weight": 10,
+          "before": 0.714286,
+          "after": 1,
+          "evidence": "Before12/14titles and8/14descriptions; final14-route rerender needed; rendered after 14/14 titles and 14/14 descriptions pass",
+          "current": 1
+        },
+        {
+          "name": "One topical H1 per approved page",
+          "weight": 10,
+          "before": 1,
+          "after": 1,
+          "evidence": "14/14 server HTML",
+          "current": 1
+        },
+        {
+          "name": "Direct definition/value proposition in lead",
+          "weight": 10,
+          "before": 0.428571,
+          "after": 1,
+          "evidence": "Before8 service leads were slogans; now8 explicit service definitions",
+          "current": 1
+        },
+        {
+          "name": "At least3 buyer-question H2s on detail template",
+          "weight": 10,
+          "before": 0,
+          "after": 1,
+          "evidence": "Before generic capability/tools/benefit headings; now3 question headings across8 detail pages",
+          "current": 1
+        },
+        {
+          "name": "Useful semantic comparison table on service selection hub",
+          "weight": 5,
+          "before": 0,
+          "after": 1,
+          "evidence": "New configure/integrate/custom-build table with caption and scoped headers",
+          "current": 1
+        },
+        {
+          "name": "Descriptive contextual internal links",
+          "weight": 10,
+          "before": 1,
+          "after": 1,
+          "evidence": "Related guide/service links in14 approved routes",
+          "current": 1
+        },
+        {
+          "name": "Applicable page-type content depth",
+          "weight": 10,
+          "before": 1,
+          "after": 1,
+          "evidence": "Home/About/category and8 detailed services meet installed word heuristics; Contact is not padded",
+          "current": 1
+        },
+        {
+          "name": "Primary navigation has accurate usable destinations and disclosed content scope",
+          "weight": 10,
+          "before": 1,
+          "after": 1,
+          "evidence": "Work/Insights return200 and their landing content discloses demonstrations/editorial scope. Intentional noindex alone is not a navigation defect. No observed broken or misleading primary destination establishes a failure here.",
+          "current": 1
+        }
+      ],
+      "eeat": [
+        {
+          "name": "Experience",
+          "weight": 20,
+          "checks": [
+            [
+              "First-hand publisher identity tied to actual involvement",
+              false,
+              false
+            ],
+            [
+              "Original documented photos/screenshots/data",
+              false,
+              true
+            ],
+            [
+              "Approved specific real client case",
+              false,
+              false
+            ],
+            [
+              "Documented personal/organizational methodology",
+              true,
+              true
+            ],
+            [
+              "Published verifiable before/after outcomes",
+              false,
+              false
+            ],
+            [
+              "First-party website release example",
+              true,
+              true
+            ]
+          ],
+          "before": 6.666666666666667,
+          "after": 10,
+          "current": 10
+        },
+        {
+          "name": "Expertise",
+          "weight": 25,
+          "checks": [
+            [
+              "Named relevant credentials",
+              false,
+              false
+            ],
+            [
+              "Technical depth appropriate to business decisions",
+              true,
+              true
+            ],
+            [
+              "Claims supported by sources",
+              0.5,
+              0.5
+            ],
+            [
+              "Specialist terminology used appropriately",
+              true,
+              true
+            ],
+            [
+              "Current technical understanding demonstrably evidenced",
+              0.5,
+              1
+            ],
+            [
+              "Named byline with credentials",
+              false,
+              false
+            ]
+          ],
+          "before": 12.5,
+          "after": 14.583333333333334,
+          "current": 14.583333333333334
+        },
+        {
+          "name": "Authority",
+          "weight": 25,
+          "checks": [
+            [
+              "Onsite evidence of independent niche recognition",
+              false,
+              false
+            ],
+            [
+              "Evidence author is externally recognized",
+              false,
+              false
+            ],
+            [
+              "Verifiable authoritative inbound citations displayed",
+              false,
+              false
+            ],
+            [
+              "Verified awards/certifications",
+              false,
+              false
+            ],
+            [
+              "Established approved topic publication history",
+              false,
+              false
+            ],
+            [
+              "Reputable media references",
+              false,
+              false
+            ],
+            [
+              "Verifiable professional affiliation",
+              false,
+              false
+            ]
+          ],
+          "before": 0,
+          "after": 0,
+          "current": 0
+        },
+        {
+          "name": "Trust",
+          "weight": 30,
+          "checks": [
+            [
+              "Clear physical/contact identity",
+              true,
+              true
+            ],
+            [
+              "Privacy and terms accessible",
+              true,
+              true
+            ],
+            [
+              "Transparent organizational authorship and example labels",
+              true,
+              true
+            ],
+            [
+              "Corrections contact and visible actual update information",
+              0.5,
+              1
+            ],
+            [
+              "Substantiation of company outcome/scale figures",
+              false,
+              false
+            ],
+            [
+              "Approved real reviews/testimonials",
+              false,
+              false
+            ]
+          ],
+          "before": 17.5,
+          "after": 20,
+          "current": 20
+        }
+      ],
+      "aeo": [
+        {
+          "name": "Answers in initial server HTML",
+          "weight": 15,
+          "before": 1,
+          "after": 1,
+          "evidence": "Approved HTML corpus and no-JS regression tests",
+          "current": 1
+        },
+        {
+          "name": "Self-contained direct lead answers",
+          "weight": 15,
+          "before": 0.428571,
+          "after": 1,
+          "evidence": "8 service definitions added",
+          "current": 1
+        },
+        {
+          "name": "Buyer-question H2s in detail template",
+          "weight": 10,
+          "before": 0,
+          "after": 1,
+          "evidence": "3 question-led H2s per service",
+          "current": 1
+        },
+        {
+          "name": "Visible buyer FAQ answers",
+          "weight": 10,
+          "before": 1,
+          "after": 1,
+          "evidence": "All8 service pages FAQ accordion renders server HTML",
+          "current": 1
+        },
+        {
+          "name": "Concrete bounded worked examples",
+          "weight": 10,
+          "before": 1,
+          "after": 1,
+          "evidence": "8 illustrative planning examples, explicitly not real client cases",
+          "current": 1
+        },
+        {
+          "name": "Structured comparison for selection intent",
+          "weight": 10,
+          "before": 0,
+          "after": 1,
+          "evidence": "Services hub semantic table",
+          "current": 1
+        },
+        {
+          "name": "Attributable answer ownership and expertise",
+          "weight": 10,
+          "before": 0.5,
+          "after": 0.5,
+          "evidence": "Organization attribution present, named credentialed reviewer absent",
+          "current": 0.5
+        },
+        {
+          "name": "Relevant primary technical references",
+          "weight": 10,
+          "before": 1,
+          "after": 1,
+          "evidence": "All8 service examples reference official technical documentation",
+          "current": 1
+        },
+        {
+          "name": "Visible honest update information",
+          "weight": 5,
+          "before": 0,
+          "after": 1,
+          "evidence": "Changed service pages display existing actual content revision date; no expert review claim",
+          "current": 1
+        },
+        {
+          "name": "Limitations and human next step",
+          "weight": 5,
+          "before": 1,
+          "after": 1,
+          "evidence": "Clear project dependencies, alternatives and contact route",
+          "current": 1
+        }
+      ],
+      "geo": [
+        {
+          "id": "G1",
+          "name": "Self-contained service decision answers",
+          "weight": 5,
+          "baseline": 1,
+          "evidence": "Eight service project-fit guides",
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "G2",
+          "name": "Main service answer appears in opening content",
+          "weight": 5,
+          "baseline": 1,
+          "evidence": "Service H1, subtitle and explanatory opening paragraphs",
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "G3",
+          "name": "Relevant primary technical source references",
+          "weight": 5,
+          "baseline": 1,
+          "evidence": "Eight service examples cite primary docs",
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "G4",
+          "name": "Original measured dataset or publishable measured client outcome",
+          "weight": 5,
+          "baseline": 0,
+          "evidence": "Demonstrations and planning examples are explicitly hypothetical; company figures do not provide underlying records",
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "G5",
+          "name": "Content ownership and claims' first-party scope disclosed",
+          "weight": 5,
+          "baseline": 1,
+          "evidence": "Editorial policy and service guide attribution",
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "G6",
+          "name": "Main H1 and descriptive section headings",
+          "weight": 4,
+          "baseline": 1,
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "G7",
+          "name": "Short readable service paragraphs",
+          "weight": 4,
+          "baseline": 1,
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "G8",
+          "name": "Lists or description lists for decision steps",
+          "weight": 4,
+          "baseline": 1,
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "G9",
+          "name": "Visible question and answer content",
+          "weight": 4,
+          "baseline": 1,
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "G10",
+          "name": "Useful comparison in an accessible table",
+          "weight": 4,
+          "baseline": 0,
+          "expectedAfter": 1,
+          "evidence": "No table in baseline14-route corpus; content agent adding services selection table",
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "G11",
+          "name": "Relevant images alongside text",
+          "weight": 5,
+          "baseline": 1,
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "G12",
+          "name": "Explanatory process or system diagrams",
+          "weight": 5,
+          "baseline": 1,
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "G13",
+          "name": "Owned demonstrative video or independently usable substantive interactive explainer",
+          "weight": 5,
+          "baseline": 0,
+          "evidence": "No video or substantive independent explainer tool demonstrated; contact form and accordions are not original product evidence",
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "G14",
+          "name": "Identified organization and editorial accountability",
+          "weight": 5,
+          "baseline": 1,
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "G15",
+          "name": "Primary sources visible beside technical guidance",
+          "weight": 5,
+          "baseline": 1,
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "G16",
+          "name": "Named expert identity with substantiated credentials",
+          "weight": 5,
+          "baseline": 0,
+          "after": 0,
+          "current": 0
+        },
+        {
+          "id": "G17",
+          "name": "Verified external entity profile linkage",
+          "weight": 5,
+          "baseline": 0,
+          "evidence": "sameAs explicitly owner-deferred",
+          "after": 0,
+          "current": 0
+        },
+        {
+          "id": "G18",
+          "name": "Meaningful content available in initial HTML",
+          "weight": 5,
+          "baseline": 1,
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "G19",
+          "name": "Search bots allowed by local robots policy",
+          "weight": 5,
+          "baseline": 1,
+          "evidence": "OAI-SearchBot, Claude-SearchBot, PerplexityBot and wildcard allow; training crawlers are a separate licensing preference",
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "G20",
+          "name": "Linked parseable Organization/WebSite identity",
+          "weight": 5,
+          "baseline": 1,
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "G21",
+          "name": "Homepage raw HTML within declared100KB budget",
+          "weight": 5,
+          "baseline": 0,
+          "evidence": "234855 bytes",
+          "after": 1,
+          "current": 1
+        }
+      ],
+      "local": [
+        {
+          "id": "L1",
+          "name": "Consistent public business name",
+          "weight": 5,
+          "baseline": 1,
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "L2",
+          "name": "Published street/suite address",
+          "weight": 5,
+          "baseline": 1,
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "L3",
+          "name": "City and country identified",
+          "weight": 5,
+          "baseline": 1,
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "L4",
+          "name": "Complete verified region and postal address",
+          "weight": 5,
+          "baseline": 0,
+          "after": 0,
+          "current": 0
+        },
+        {
+          "id": "L5",
+          "name": "Business phone and email visible",
+          "weight": 5,
+          "baseline": 1,
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "L6",
+          "name": "Clickable telephone and mail links",
+          "weight": 5,
+          "baseline": 1,
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "L7",
+          "name": "Structured address and contact match published NAP",
+          "weight": 5,
+          "baseline": 1,
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "L8",
+          "name": "Contact title names locality",
+          "weight": 5,
+          "baseline": 1,
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "L9",
+          "name": "Contact description names locality",
+          "weight": 5,
+          "baseline": 0,
+          "expectedAfter": 1,
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "L10",
+          "name": "Local business/service context explained",
+          "weight": 5,
+          "baseline": 1,
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "L11",
+          "name": "Practical office-visit/enquiry Q&A without invented hours",
+          "weight": 5,
+          "baseline": 0,
+          "expectedAfter": 1,
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "L12",
+          "name": "Clearly labelled address-search or verified directions link",
+          "weight": 5,
+          "baseline": 0,
+          "expectedAfter": 1,
+          "evidence": "Added address search only; no claim of verified Google office pin",
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "L13",
+          "name": "Enquiry availability distinguished from staffing guarantee",
+          "weight": 5,
+          "baseline": 1,
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "L14",
+          "name": "Authentic attributable office/team location photographs",
+          "weight": 5,
+          "baseline": 0,
+          "after": 0,
+          "current": 0
+        },
+        {
+          "id": "L15",
+          "name": "Verified Google Business Profile link on site",
+          "weight": 5,
+          "baseline": 0,
+          "after": 0,
+          "current": 0
+        },
+        {
+          "id": "L16",
+          "name": "Declared language matches English content",
+          "weight": 5,
+          "baseline": 1,
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "L17",
+          "name": "Canonical URLs use one approved origin",
+          "weight": 5,
+          "baseline": 1,
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "L18",
+          "name": "No invalid or fabricated locale alternate set",
+          "weight": 5,
+          "baseline": 1,
+          "evidence": "Single English site; hreflang set is not required absent actual language/region variants",
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "L19",
+          "name": "International locations clearly describe remote delivery",
+          "weight": 5,
+          "baseline": 1,
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "L20",
+          "name": "International meeting/time-overlap process explained",
+          "weight": 5,
+          "baseline": 1,
+          "after": 1,
+          "current": 1
+        }
+      ]
+    },
+    "live": {
+      "technical": [
+        {
+          "id": "crawl-policy",
+          "weight": 5,
+          "status": "pass",
+          "evidence": "robots 200 text/plain, approved pages and resources allowed",
+          "afterStatus": "pass",
+          "currentStatus": "fail",
+          "currentEvidence": "All14 approved pages noindex/nofollow; robots Disallow:/; sitemap0URLs."
+        },
+        {
+          "id": "sitemap-content",
+          "weight": 5,
+          "status": "pass",
+          "evidence": "14 approved canonical URLs, valid non-future lastmod dates",
+          "afterStatus": "pass",
+          "currentStatus": "fail",
+          "currentEvidence": "All14 approved pages noindex/nofollow; robots Disallow:/; sitemap0URLs."
+        },
+        {
+          "id": "crawl-links",
+          "weight": 5,
+          "status": "pass",
+          "evidence": "Homepage navigation/service links expose approved pages within three clicks",
+          "afterStatus": "pass",
+          "currentStatus": "pass",
+          "currentEvidence": "Fresh corpus, completed browser journeys, HTTP checks, TLS and unchanged rendered semantics; see linked raw receipts."
+        },
+        {
+          "id": "crawl-responses",
+          "weight": 5,
+          "status": "pass",
+          "evidence": "12 HTTP tests cover32contentURLs; sitemap/noindex policy agree",
+          "afterStatus": "pass",
+          "currentStatus": "fail",
+          "currentEvidence": "All14 approved pages noindex/nofollow; robots Disallow:/; sitemap0URLs."
+        },
+        {
+          "id": "canonical",
+          "weight": 5,
+          "status": "pass",
+          "evidence": "14/14 self canonicals; parameter variants retain canonical content URL",
+          "afterStatus": "pass",
+          "currentStatus": "pass",
+          "currentEvidence": "Fresh corpus, completed browser journeys, HTTP checks, TLS and unchanged rendered semantics; see linked raw receipts."
+        },
+        {
+          "id": "intentional-exclusions",
+          "weight": 5,
+          "status": "pass",
+          "evidence": "Work/Insights samples and utility routes intentionally noindex;14approvedindexable",
+          "afterStatus": "pass",
+          "currentStatus": "fail",
+          "currentEvidence": "All14 approved pages noindex/nofollow; robots Disallow:/; sitemap0URLs."
+        },
+        {
+          "id": "canonical-host",
+          "weight": 5,
+          "status": "pass",
+          "evidence": "Local www Host redirect308 preserves path/query",
+          "afterStatus": "pass",
+          "currentStatus": "pass",
+          "currentEvidence": "Fresh corpus, completed browser journeys, HTTP checks, TLS and unchanged rendered semantics; see linked raw receipts."
+        },
+        {
+          "id": "clean-url",
+          "weight": 3,
+          "status": "pass",
+          "evidence": "Descriptive hyphenated routes, under100characters",
+          "afterStatus": "pass",
+          "currentStatus": "pass",
+          "currentEvidence": "Fresh corpus, completed browser journeys, HTTP checks, TLS and unchanged rendered semantics; see linked raw receipts."
+        },
+        {
+          "id": "slash-policy",
+          "weight": 3,
+          "status": "pass",
+          "evidence": "GET/services/ returns308/services",
+          "afterStatus": "pass",
+          "currentStatus": "pass",
+          "currentEvidence": "Fresh corpus, completed browser journeys, HTTP checks, TLS and unchanged rendered semantics; see linked raw receipts."
+        },
+        {
+          "id": "true404",
+          "weight": 4,
+          "status": "pass",
+          "evidence": "UnregisteredURL returns404, not catch-all200",
+          "afterStatus": "pass",
+          "currentStatus": "pass",
+          "currentEvidence": "Fresh corpus, completed browser journeys, HTTP checks, TLS and unchanged rendered semantics; see linked raw receipts."
+        },
+        {
+          "id": "dependency-policy",
+          "weight": 3,
+          "status": "pass",
+          "evidence": "Fresh prioronlineaudit0,Next/env15.5.31 and installed/locked verification;rootmustrescanfinalrevision",
+          "afterStatus": "pass",
+          "currentStatus": "unverified",
+          "currentEvidence": "Client Next15.5.31 observed; actual installed server tree/lockfile inaccessible."
+        },
+        {
+          "id": "security-response",
+          "weight": 2,
+          "status": "pass",
+          "evidence": "CSP,nosniff,frame,referrer,permissionsheaders present; not assessedasrankingboost",
+          "afterStatus": "pass",
+          "currentStatus": "pass",
+          "currentEvidence": "Fresh corpus, completed browser journeys, HTTP checks, TLS and unchanged rendered semantics; see linked raw receipts."
+        },
+        {
+          "id": "responsive",
+          "weight": 3,
+          "status": "pass",
+          "evidence": "Viewport language correct14/14 and320–1920responsiveQA93passed3notapplicable",
+          "afterStatus": "pass",
+          "currentStatus": "pass",
+          "currentEvidence": "Fresh corpus, completed browser journeys, HTTP checks, TLS and unchanged rendered semantics; see linked raw receipts."
+        },
+        {
+          "id": "focus-and-navigation",
+          "weight": 3,
+          "status": "pass",
+          "evidence": "Menus,focuscontainment,hashnavigationtests;extra18/18anchorstresscases",
+          "afterStatus": "pass",
+          "currentStatus": "pass",
+          "currentEvidence": "Fresh corpus, completed browser journeys, HTTP checks, TLS and unchanged rendered semantics; see linked raw receipts."
+        },
+        {
+          "id": "form-errors",
+          "weight": 2,
+          "status": "pass",
+          "evidence": "Phonevalidation focuses readableerror;formlabelsandnativecontrols",
+          "afterStatus": "pass",
+          "currentStatus": "pass",
+          "currentEvidence": "Fresh corpus, completed browser journeys, HTTP checks, TLS and unchanged rendered semantics; see linked raw receipts."
+        },
+        {
+          "id": "consent",
+          "weight": 2,
+          "status": "pass",
+          "evidence": "GAloadsafteroptin andwithdrawaltestpasses;no persistentblockingmodal",
+          "afterStatus": "pass",
+          "currentStatus": "pass",
+          "currentEvidence": "Fresh corpus, completed browser journeys, HTTP checks, TLS and unchanged rendered semantics; see linked raw receipts."
+        },
+        {
+          "id": "lab-lcp",
+          "weight": 2,
+          "status": "pass",
+          "evidence": "Mobile~1205ms desktop~284ms,below2500ms;labproxyonly",
+          "afterStatus": "pass",
+          "afterEvidence": "Maximum LCP across six final trials 906.46ms; fixed budget2500ms.",
+          "currentStatus": "pass",
+          "currentEvidence": "All six trials versus2500ms."
+        },
+        {
+          "id": "lab-cls",
+          "weight": 2,
+          "status": "pass",
+          "evidence": "~0.003mobile/~0.006desktopbelow0.1;labproxyonly",
+          "afterStatus": "pass",
+          "afterEvidence": "Maximum CLS across six final trials 0; fixed budget0.1.",
+          "currentStatus": "pass",
+          "currentEvidence": "All six trials versus0.1."
+        },
+        {
+          "id": "lab-mobile-tbt",
+          "weight": 3,
+          "status": "fail",
+          "evidence": "Median360.5ms exceeds fixed200ms main-thread diagnosticbudget;thisisnotfieldINP",
+          "afterStatus": "pass",
+          "afterEvidence": "Final three-run mobile median TBT 142ms; fixed budget200ms, lab diagnostic only.",
+          "currentStatus": "pass",
+          "currentEvidence": "Three default Lighthouse mobile trials; median versus200ms."
+        },
+        {
+          "id": "lab-desktop-tbt",
+          "weight": 3,
+          "status": "pass",
+          "evidence": "Median176ms below200ms diagnosticbudget",
+          "afterStatus": "pass",
+          "afterEvidence": "Final three-run desktop median TBT 2ms; fixed budget200ms, lab diagnostic only.",
+          "currentStatus": "pass",
+          "currentEvidence": "Three default Lighthouse desktop trials; median versus200ms."
+        },
+        {
+          "id": "primary-html",
+          "weight": 8,
+          "status": "pass",
+          "evidence": "Maincopy,servicesandlinksservedwithoutJS;blockedJStestpasses",
+          "afterStatus": "pass",
+          "currentStatus": "pass",
+          "currentEvidence": "Fresh corpus, completed browser journeys, HTTP checks, TLS and unchanged rendered semantics; see linked raw receipts."
+        },
+        {
+          "id": "metadata-html",
+          "weight": 6,
+          "status": "pass",
+          "evidence": "Title,description,canonical,robots ininitialHTML14/14",
+          "afterStatus": "pass",
+          "currentStatus": "pass",
+          "currentEvidence": "Fresh corpus, completed browser journeys, HTTP checks, TLS and unchanged rendered semantics; see linked raw receipts."
+        },
+        {
+          "id": "html-fetch-cap",
+          "weight": 3,
+          "status": "pass",
+          "evidence": "AllapprovedHTMLbelow2MB fetchcap; homepage234855bytes",
+          "afterStatus": "pass",
+          "currentStatus": "pass",
+          "currentEvidence": "Fresh corpus, completed browser journeys, HTTP checks, TLS and unchanged rendered semantics; see linked raw receipts."
+        },
+        {
+          "id": "parity-templates",
+          "weight": 3,
+          "status": "pass",
+          "evidence": "SameSSRmarkupresponsiveCSS,noUAcontentreplacement;Googlebot/Bingbottests",
+          "afterStatus": "pass",
+          "currentStatus": "unverified",
+          "currentEvidence": "Spoofed Googlebot/Bingbot receive403 from this runner; verified engine-IP behavior is unmeasured."
+        },
+        {
+          "id": "schema-context-types",
+          "weight": 2,
+          "status": "pass",
+          "evidence": "InitialHTMLJSONLDhascontext/types;Organization,WebSite,CollectionPage,AboutPage,ContactPage,Service,BreadcrumbList,FAQPage",
+          "afterStatus": "pass",
+          "currentStatus": "pass",
+          "currentEvidence": "Fresh corpus, completed browser journeys, HTTP checks, TLS and unchanged rendered semantics; see linked raw receipts."
+        },
+        {
+          "id": "schema-identity",
+          "weight": 2,
+          "status": "pass",
+          "evidence": "ConsistentabsoluteOrganization/WebSiteIDs,Serviceproviderandpublisherreferences",
+          "afterStatus": "pass",
+          "currentStatus": "pass",
+          "currentEvidence": "Fresh corpus, completed browser journeys, HTTP checks, TLS and unchanged rendered semantics; see linked raw receipts."
+        },
+        {
+          "id": "schema-service",
+          "weight": 2,
+          "status": "pass",
+          "evidence": "EightServicesname/description/url/provider;areaServedcurrentlyWorldwideisbeingnarrowedtothedisclosedmarkets",
+          "afterStatus": "pass",
+          "currentStatus": "pass",
+          "currentEvidence": "Fresh corpus, completed browser journeys, HTTP checks, TLS and unchanged rendered semantics; see linked raw receipts."
+        },
+        {
+          "id": "schema-breadcrumbs",
+          "weight": 2,
+          "status": "pass",
+          "evidence": "13nonhomepagesconsecutivepositionsabsolutecanonicalitems",
+          "afterStatus": "pass",
+          "currentStatus": "pass",
+          "currentEvidence": "Fresh corpus, completed browser journeys, HTTP checks, TLS and unchanged rendered semantics; see linked raw receipts."
+        },
+        {
+          "id": "schema-visible-faq",
+          "weight": 2,
+          "status": "pass",
+          "evidence": "Contact5questionsand8servicepages3questionsmapvisibleFAQs;noinventedratingsorreviews;FAQnorichresultbenefitclaimed",
+          "afterStatus": "pass",
+          "currentStatus": "pass",
+          "currentEvidence": "Fresh corpus, completed browser journeys, HTTP checks, TLS and unchanged rendered semantics; see linked raw receipts."
+        }
+      ],
+      "onpage": [
+        {
+          "name": "Unique descriptive query-aligned title and description",
+          "weight": 25,
+          "before": 1,
+          "after": 1,
+          "evidence": "14 approved routes; no duplicate title/description",
+          "current": 1
+        },
+        {
+          "name": "Title30–60 and description120–160 display heuristics",
+          "weight": 10,
+          "before": 0.714286,
+          "after": 1,
+          "evidence": "Before12/14titles and8/14descriptions; final14-route rerender needed; rendered after 14/14 titles and 14/14 descriptions pass",
+          "current": 1
+        },
+        {
+          "name": "One topical H1 per approved page",
+          "weight": 10,
+          "before": 1,
+          "after": 1,
+          "evidence": "14/14 server HTML",
+          "current": 1
+        },
+        {
+          "name": "Direct definition/value proposition in lead",
+          "weight": 10,
+          "before": 0.428571,
+          "after": 1,
+          "evidence": "Before8 service leads were slogans; now8 explicit service definitions",
+          "current": 1
+        },
+        {
+          "name": "At least3 buyer-question H2s on detail template",
+          "weight": 10,
+          "before": 0,
+          "after": 1,
+          "evidence": "Before generic capability/tools/benefit headings; now3 question headings across8 detail pages",
+          "current": 1
+        },
+        {
+          "name": "Useful semantic comparison table on service selection hub",
+          "weight": 5,
+          "before": 0,
+          "after": 1,
+          "evidence": "New configure/integrate/custom-build table with caption and scoped headers",
+          "current": 1
+        },
+        {
+          "name": "Descriptive contextual internal links",
+          "weight": 10,
+          "before": 1,
+          "after": 1,
+          "evidence": "Related guide/service links in14 approved routes",
+          "current": 1
+        },
+        {
+          "name": "Applicable page-type content depth",
+          "weight": 10,
+          "before": 1,
+          "after": 1,
+          "evidence": "Home/About/category and8 detailed services meet installed word heuristics; Contact is not padded",
+          "current": 1
+        },
+        {
+          "name": "Primary navigation has accurate usable destinations and disclosed content scope",
+          "weight": 10,
+          "before": 1,
+          "after": 1,
+          "evidence": "Work/Insights return200 and their landing content discloses demonstrations/editorial scope. Intentional noindex alone is not a navigation defect. No observed broken or misleading primary destination establishes a failure here.",
+          "current": 1
+        }
+      ],
+      "eeat": [
+        {
+          "name": "Experience",
+          "weight": 20,
+          "checks": [
+            [
+              "First-hand publisher identity tied to actual involvement",
+              false,
+              false
+            ],
+            [
+              "Original documented photos/screenshots/data",
+              false,
+              true
+            ],
+            [
+              "Approved specific real client case",
+              false,
+              false
+            ],
+            [
+              "Documented personal/organizational methodology",
+              true,
+              true
+            ],
+            [
+              "Published verifiable before/after outcomes",
+              false,
+              false
+            ],
+            [
+              "First-party website release example",
+              true,
+              true
+            ]
+          ],
+          "before": 6.666666666666667,
+          "after": 10,
+          "current": 10
+        },
+        {
+          "name": "Expertise",
+          "weight": 25,
+          "checks": [
+            [
+              "Named relevant credentials",
+              false,
+              false
+            ],
+            [
+              "Technical depth appropriate to business decisions",
+              true,
+              true
+            ],
+            [
+              "Claims supported by sources",
+              0.5,
+              0.5
+            ],
+            [
+              "Specialist terminology used appropriately",
+              true,
+              true
+            ],
+            [
+              "Current technical understanding demonstrably evidenced",
+              0.5,
+              1
+            ],
+            [
+              "Named byline with credentials",
+              false,
+              false
+            ]
+          ],
+          "before": 12.5,
+          "after": 14.583333333333334,
+          "current": 14.583333333333334
+        },
+        {
+          "name": "Authority",
+          "weight": 25,
+          "checks": [
+            [
+              "Onsite evidence of independent niche recognition",
+              false,
+              false
+            ],
+            [
+              "Evidence author is externally recognized",
+              false,
+              false
+            ],
+            [
+              "Verifiable authoritative inbound citations displayed",
+              false,
+              false
+            ],
+            [
+              "Verified awards/certifications",
+              false,
+              false
+            ],
+            [
+              "Established approved topic publication history",
+              false,
+              false
+            ],
+            [
+              "Reputable media references",
+              false,
+              false
+            ],
+            [
+              "Verifiable professional affiliation",
+              false,
+              false
+            ]
+          ],
+          "before": 0,
+          "after": 0,
+          "current": 0
+        },
+        {
+          "name": "Trust",
+          "weight": 30,
+          "checks": [
+            [
+              "Clear physical/contact identity",
+              true,
+              true
+            ],
+            [
+              "Privacy and terms accessible",
+              true,
+              true
+            ],
+            [
+              "Transparent organizational authorship and example labels",
+              true,
+              true
+            ],
+            [
+              "Corrections contact and visible actual update information",
+              0.5,
+              1
+            ],
+            [
+              "Substantiation of company outcome/scale figures",
+              false,
+              false
+            ],
+            [
+              "Approved real reviews/testimonials",
+              false,
+              false
+            ]
+          ],
+          "before": 17.5,
+          "after": 20,
+          "current": 20
+        }
+      ],
+      "aeo": [
+        {
+          "name": "Answers in initial server HTML",
+          "weight": 15,
+          "before": 1,
+          "after": 1,
+          "evidence": "Approved HTML corpus and no-JS regression tests",
+          "current": 1
+        },
+        {
+          "name": "Self-contained direct lead answers",
+          "weight": 15,
+          "before": 0.428571,
+          "after": 1,
+          "evidence": "8 service definitions added",
+          "current": 1
+        },
+        {
+          "name": "Buyer-question H2s in detail template",
+          "weight": 10,
+          "before": 0,
+          "after": 1,
+          "evidence": "3 question-led H2s per service",
+          "current": 1
+        },
+        {
+          "name": "Visible buyer FAQ answers",
+          "weight": 10,
+          "before": 1,
+          "after": 1,
+          "evidence": "All8 service pages FAQ accordion renders server HTML",
+          "current": 1
+        },
+        {
+          "name": "Concrete bounded worked examples",
+          "weight": 10,
+          "before": 1,
+          "after": 1,
+          "evidence": "8 illustrative planning examples, explicitly not real client cases",
+          "current": 1
+        },
+        {
+          "name": "Structured comparison for selection intent",
+          "weight": 10,
+          "before": 0,
+          "after": 1,
+          "evidence": "Services hub semantic table",
+          "current": 1
+        },
+        {
+          "name": "Attributable answer ownership and expertise",
+          "weight": 10,
+          "before": 0.5,
+          "after": 0.5,
+          "evidence": "Organization attribution present, named credentialed reviewer absent",
+          "current": 0.5
+        },
+        {
+          "name": "Relevant primary technical references",
+          "weight": 10,
+          "before": 1,
+          "after": 1,
+          "evidence": "All8 service examples reference official technical documentation",
+          "current": 1
+        },
+        {
+          "name": "Visible honest update information",
+          "weight": 5,
+          "before": 0,
+          "after": 1,
+          "evidence": "Changed service pages display existing actual content revision date; no expert review claim",
+          "current": 1
+        },
+        {
+          "name": "Limitations and human next step",
+          "weight": 5,
+          "before": 1,
+          "after": 1,
+          "evidence": "Clear project dependencies, alternatives and contact route",
+          "current": 1
+        }
+      ],
+      "geo": [
+        {
+          "id": "G1",
+          "name": "Self-contained service decision answers",
+          "weight": 5,
+          "baseline": 1,
+          "evidence": "Eight service project-fit guides",
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "G2",
+          "name": "Main service answer appears in opening content",
+          "weight": 5,
+          "baseline": 1,
+          "evidence": "Service H1, subtitle and explanatory opening paragraphs",
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "G3",
+          "name": "Relevant primary technical source references",
+          "weight": 5,
+          "baseline": 1,
+          "evidence": "Eight service examples cite primary docs",
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "G4",
+          "name": "Original measured dataset or publishable measured client outcome",
+          "weight": 5,
+          "baseline": 0,
+          "evidence": "Demonstrations and planning examples are explicitly hypothetical; company figures do not provide underlying records",
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "G5",
+          "name": "Content ownership and claims' first-party scope disclosed",
+          "weight": 5,
+          "baseline": 1,
+          "evidence": "Editorial policy and service guide attribution",
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "G6",
+          "name": "Main H1 and descriptive section headings",
+          "weight": 4,
+          "baseline": 1,
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "G7",
+          "name": "Short readable service paragraphs",
+          "weight": 4,
+          "baseline": 1,
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "G8",
+          "name": "Lists or description lists for decision steps",
+          "weight": 4,
+          "baseline": 1,
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "G9",
+          "name": "Visible question and answer content",
+          "weight": 4,
+          "baseline": 1,
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "G10",
+          "name": "Useful comparison in an accessible table",
+          "weight": 4,
+          "baseline": 0,
+          "expectedAfter": 1,
+          "evidence": "No table in baseline14-route corpus; content agent adding services selection table",
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "G11",
+          "name": "Relevant images alongside text",
+          "weight": 5,
+          "baseline": 1,
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "G12",
+          "name": "Explanatory process or system diagrams",
+          "weight": 5,
+          "baseline": 1,
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "G13",
+          "name": "Owned demonstrative video or independently usable substantive interactive explainer",
+          "weight": 5,
+          "baseline": 0,
+          "evidence": "No video or substantive independent explainer tool demonstrated; contact form and accordions are not original product evidence",
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "G14",
+          "name": "Identified organization and editorial accountability",
+          "weight": 5,
+          "baseline": 1,
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "G15",
+          "name": "Primary sources visible beside technical guidance",
+          "weight": 5,
+          "baseline": 1,
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "G16",
+          "name": "Named expert identity with substantiated credentials",
+          "weight": 5,
+          "baseline": 0,
+          "after": 0,
+          "current": 0
+        },
+        {
+          "id": "G17",
+          "name": "Verified external entity profile linkage",
+          "weight": 5,
+          "baseline": 0,
+          "evidence": "sameAs explicitly owner-deferred",
+          "after": 0,
+          "current": 0
+        },
+        {
+          "id": "G18",
+          "name": "Meaningful content available in initial HTML",
+          "weight": 5,
+          "baseline": 1,
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "G19",
+          "name": "Search bots allowed by local robots policy",
+          "weight": 5,
+          "baseline": 1,
+          "evidence": "OAI-SearchBot, Claude-SearchBot, PerplexityBot and wildcard allow; training crawlers are a separate licensing preference",
+          "after": 1,
+          "current": 0
+        },
+        {
+          "id": "G20",
+          "name": "Linked parseable Organization/WebSite identity",
+          "weight": 5,
+          "baseline": 1,
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "G21",
+          "name": "Homepage raw HTML within declared100KB budget",
+          "weight": 5,
+          "baseline": 0,
+          "evidence": "234855 bytes",
+          "after": 1,
+          "current": 1
+        }
+      ],
+      "local": [
+        {
+          "id": "L1",
+          "name": "Consistent public business name",
+          "weight": 5,
+          "baseline": 1,
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "L2",
+          "name": "Published street/suite address",
+          "weight": 5,
+          "baseline": 1,
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "L3",
+          "name": "City and country identified",
+          "weight": 5,
+          "baseline": 1,
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "L4",
+          "name": "Complete verified region and postal address",
+          "weight": 5,
+          "baseline": 0,
+          "after": 0,
+          "current": 0
+        },
+        {
+          "id": "L5",
+          "name": "Business phone and email visible",
+          "weight": 5,
+          "baseline": 1,
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "L6",
+          "name": "Clickable telephone and mail links",
+          "weight": 5,
+          "baseline": 1,
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "L7",
+          "name": "Structured address and contact match published NAP",
+          "weight": 5,
+          "baseline": 1,
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "L8",
+          "name": "Contact title names locality",
+          "weight": 5,
+          "baseline": 1,
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "L9",
+          "name": "Contact description names locality",
+          "weight": 5,
+          "baseline": 0,
+          "expectedAfter": 1,
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "L10",
+          "name": "Local business/service context explained",
+          "weight": 5,
+          "baseline": 1,
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "L11",
+          "name": "Practical office-visit/enquiry Q&A without invented hours",
+          "weight": 5,
+          "baseline": 0,
+          "expectedAfter": 1,
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "L12",
+          "name": "Clearly labelled address-search or verified directions link",
+          "weight": 5,
+          "baseline": 0,
+          "expectedAfter": 1,
+          "evidence": "Added address search only; no claim of verified Google office pin",
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "L13",
+          "name": "Enquiry availability distinguished from staffing guarantee",
+          "weight": 5,
+          "baseline": 1,
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "L14",
+          "name": "Authentic attributable office/team location photographs",
+          "weight": 5,
+          "baseline": 0,
+          "after": 0,
+          "current": 0
+        },
+        {
+          "id": "L15",
+          "name": "Verified Google Business Profile link on site",
+          "weight": 5,
+          "baseline": 0,
+          "after": 0,
+          "current": 0
+        },
+        {
+          "id": "L16",
+          "name": "Declared language matches English content",
+          "weight": 5,
+          "baseline": 1,
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "L17",
+          "name": "Canonical URLs use one approved origin",
+          "weight": 5,
+          "baseline": 1,
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "L18",
+          "name": "No invalid or fabricated locale alternate set",
+          "weight": 5,
+          "baseline": 1,
+          "evidence": "Single English site; hreflang set is not required absent actual language/region variants",
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "L19",
+          "name": "International locations clearly describe remote delivery",
+          "weight": 5,
+          "baseline": 1,
+          "after": 1,
+          "current": 1
+        },
+        {
+          "id": "L20",
+          "name": "International meeting/time-overlap process explained",
+          "weight": 5,
+          "baseline": 1,
+          "after": 1,
+          "current": 1
+        }
+      ]
+    }
+  },
+  "performance": {
+    "local": {
+      "mobile": {
+        "runs": [
+          {
+            "file": "local-mobile-1.json",
+            "measuredAt": "2026-12-22T17:28:59.217Z",
+            "benchmark": 2383,
+            "performance": 97,
+            "accessibility": 100,
+            "tbt": 200,
+            "lcp": 904.578,
+            "cls": 0
+          },
+          {
+            "file": "local-mobile-2.json",
+            "measuredAt": "2026-12-22T17:29:09.430Z",
+            "benchmark": 2218,
+            "performance": 98,
+            "accessibility": 100,
+            "tbt": 154.26199999999994,
+            "lcp": 907.4760000000001,
+            "cls": 0
+          },
+          {
+            "file": "local-mobile-3.json",
+            "measuredAt": "2026-12-22T17:29:19.728Z",
+            "benchmark": 2401,
+            "performance": 98,
+            "accessibility": 100,
+            "tbt": 164.0000000000001,
+            "lcp": 907.818,
+            "cls": 0
+          }
+        ],
+        "median": 98,
+        "medianTbt": 164.0000000000001
+      },
+      "desktop": {
+        "runs": [
+          {
+            "file": "local-desktop-1.json",
+            "measuredAt": "2026-12-22T17:29:30.080Z",
+            "benchmark": 2360,
+            "performance": 100,
+            "accessibility": 100,
+            "tbt": 0,
+            "lcp": 244.042,
+            "cls": 0
+          },
+          {
+            "file": "local-desktop-2.json",
+            "measuredAt": "2026-12-22T17:30:28.147Z",
+            "benchmark": 2374.5,
+            "performance": 100,
+            "accessibility": 100,
+            "tbt": 7,
+            "lcp": 245.56,
+            "cls": 0
+          },
+          {
+            "file": "local-desktop-3.json",
+            "measuredAt": "2026-12-22T17:31:26.336Z",
+            "benchmark": 2413,
+            "performance": 100,
+            "accessibility": 100,
+            "tbt": 0,
+            "lcp": 244.788,
+            "cls": 0
+          }
+        ],
+        "median": 100,
+        "medianTbt": 0
+      }
+    },
+    "live": {
+      "mobile": {
+        "runs": [
+          {
+            "file": "live-mobile-1.json",
+            "measuredAt": "2026-12-22T17:32:24.293Z",
+            "benchmark": 2390.5,
+            "performance": 98,
+            "accessibility": 100,
+            "tbt": 171,
+            "lcp": 1101.846,
+            "cls": 0
+          },
+          {
+            "file": "live-mobile-2.json",
+            "measuredAt": "2026-12-22T17:32:34.814Z",
+            "benchmark": 2339.5,
+            "performance": 98,
+            "accessibility": 100,
+            "tbt": 157,
+            "lcp": 1098.076,
+            "cls": 0
+          },
+          {
+            "file": "live-mobile-3.json",
+            "measuredAt": "2026-12-22T17:32:45.318Z",
+            "benchmark": 2478,
+            "performance": 98,
+            "accessibility": 100,
+            "tbt": 174,
+            "lcp": 1100.2085,
+            "cls": 0
+          }
+        ],
+        "median": 98,
+        "medianTbt": 171
+      },
+      "desktop": {
+        "runs": [
+          {
+            "file": "live-desktop-1.json",
+            "measuredAt": "2026-12-22T17:32:55.777Z",
+            "benchmark": 2346.5,
+            "performance": 100,
+            "accessibility": 100,
+            "tbt": 0,
+            "lcp": 328.358,
+            "cls": 0
+          },
+          {
+            "file": "live-desktop-2.json",
+            "measuredAt": "2026-12-22T17:33:07.002Z",
+            "benchmark": 2416,
+            "performance": 100,
+            "accessibility": 100,
+            "tbt": 0,
+            "lcp": 332.58299999999997,
+            "cls": 0
+          },
+          {
+            "file": "live-desktop-3.json",
+            "measuredAt": "2026-12-22T17:33:18.146Z",
+            "benchmark": 2194.5,
+            "performance": 100,
+            "accessibility": 100,
+            "tbt": 0,
+            "lcp": 329.649,
+            "cls": 0
+          }
+        ],
+        "median": 100,
+        "medianTbt": 0
+      }
+    }
+  },
+  "qa": {
+    "local": {
+      "startTime": "2026-12-22T17:25:06.583Z",
+      "duration": 134391.06,
+      "expected": 111,
+      "skipped": 3,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "localUnitPassed": 15,
+    "localHttpPassed": 15,
+    "localReleaseVerifier": true,
+    "liveChecks": 72,
+    "liveFailed": [],
+    "liveSupplemental": [
+      {
+        "width": 390,
+        "anchor": {
+          "targetExists": true,
+          "focused": true,
+          "top": 212.1875
+        },
+        "invalidFields": 4,
+        "summary": [
+          "Please fix 4 fields before sending.Please enter your name.Please enter your work email.Please choose the service you are interested in.Please tell us a little about the project.",
+          ""
+        ],
+        "writeRequests": []
+      },
+      {
+        "width": 1440,
+        "anchor": {
+          "targetExists": true,
+          "focused": true,
+          "top": 206.015625
+        },
+        "invalidFields": 4,
+        "summary": [
+          "Please fix 4 fields before sending.Please enter your name.Please enter your work email.Please choose the service you are interested in.Please tell us a little about the project.",
+          ""
+        ],
+        "writeRequests": []
+      }
+    ]
+  },
+  "security": {
+    "localScan": {
+      "checkedAt": "2026-12-22T17:35:53.581Z",
+      "lockfileSha256": "78a782acb90620e0f874af7ef8e3369a25cda6c1f04adf7e8d1c5ccdc0031f8d",
+      "audit": {
+        "auditReportVersion": 2,
+        "vulnerabilities": {},
+        "metadata": {
+          "vulnerabilities": {
+            "info": 0,
+            "low": 0,
+            "moderate": 0,
+            "high": 0,
+            "critical": 0,
+            "total": 0
+          },
+          "dependencies": {
+            "prod": 122,
+            "dev": 337,
+            "optional": 66,
+            "peer": 0,
+            "peerOptional": 0,
+            "total": 495
+          }
+        }
+      }
+    },
+    "liveDependencyVulnerabilities": null,
+    "liveDependencyReason": "No deployed dependency inventory; browser version and local scans cannot certify production zero.",
+    "livePublicNext": [
+      "15.5.31"
+    ],
+    "tls": {
+      "authorized": true,
+      "protocol": "TLSv1.3",
+      "subject": {
+        "CN": "aarysoft.com"
+      },
+      "validTo": "Mar  8 17:34:08 2027 GMT",
+      "subjectAltName": "DNS:aarysoft.com, DNS:www.aarysoft.com"
+    }
+  },
+  "parity": {
+    "checkedAt": "2026-12-22T17:25:43.741Z",
+    "htmlBytes": 92650,
+    "mainIdentical": true,
+    "assets": [
+      {
+        "path": "/_next/static/css/2a09abe6f3b45a29.css",
+        "status": 200,
+        "sha256": "0c7db70079264ac4d417cef9ff115ec1aab2ad33b27770b15eade7ee373a2d21",
+        "identical": true
+      },
+      {
+        "path": "/_next/static/chunks/webpack-2f84db32a330857e.js",
+        "status": 200,
+        "sha256": "5410b3afb59a544286c7a36bdf63218144fdb664c391705b6c2a2f693c32177c",
+        "identical": true
+      },
+      {
+        "path": "/_next/static/chunks/4bd1b696-c023c6e3521b1417.js",
+        "status": 200,
+        "sha256": "2c752a401191671d5bbbe7514f5828bbb0a7cc50bfbe77ddaf1b1ccba4412ed2",
+        "identical": true
+      },
+      {
+        "path": "/_next/static/chunks/255-7494a9ede854e6b1.js",
+        "status": 200,
+        "sha256": "fb214f2e07d9072d139387475ff41e806916095513f44ee6537a17d0daf61df7",
+        "identical": true
+      },
+      {
+        "path": "/_next/static/chunks/main-app-d6f1fdfdad646b5b.js",
+        "status": 200,
+        "sha256": "5484e156adadf962b2258903b8193709211c31e39a5e1aaa177305db9ea662ab",
+        "identical": true
+      },
+      {
+        "path": "/_next/static/chunks/619-ba102abea3e3d0e4.js",
+        "status": 200,
+        "sha256": "9541ff3dd96091ca8bebc305fb72eca68e6015a177e1d3b4aa72859dc52fbdd7",
+        "identical": true
+      },
+      {
+        "path": "/_next/static/chunks/485-96f04730a892f663.js",
+        "status": 200,
+        "sha256": "d50546b5d4cd4a87f7fcec9554a62a721ea43f1ea8be9d65a2661cf7394c1ebc",
+        "identical": true
+      },
+      {
+        "path": "/_next/static/chunks/app/layout-03b067e3eb22a1d8.js",
+        "status": 200,
+        "sha256": "b3b22bc3e44bc7153ddef92a8fa62ab11f6b6e86ee6d816a41735d80787bbaaa",
+        "identical": true
+      },
+      {
+        "path": "/_next/static/chunks/app/page-35eb66e722e6764e.js",
+        "status": 200,
+        "sha256": "9450acd65155f915a049057196a20ed2792bace27d577f11c3f92b759da80717",
+        "identical": true
+      },
+      {
+        "path": "/_next/static/chunks/polyfills-42372ed130431b0a.js",
+        "status": 200,
+        "sha256": "0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683",
+        "identical": true
+      }
+    ],
+    "allInitialAssetsIdentical": true
+  },
+  "liveRollout": "New Dev content observed during audit without any hosting action by this agent; exact live SHA unavailable. Public release.json is absent, indexing policy remains excluded, and service HTML still advertises one-year shared caching.",
+  "actualHostingerAiScore": null,
+  "pending": {
+    "sameAs": "Deferred by owner",
+    "ownerProof": "All existing P1–P8 evidence tasks remain pending",
+    "mobile99": "Not verified: all final local/live mobile medians98. Preserve historical accepted99 separately; no retest selection or preset tuning."
+  }
+}
