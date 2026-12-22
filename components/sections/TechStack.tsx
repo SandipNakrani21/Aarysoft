@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { SpriteIcon } from "@/components/ui/SpriteIcon";
 import { techStack } from "@/data/company";
 import { Section } from "@/components/ui/Section";
 import { SplitHeading } from "@/components/ui/SplitHeading";
@@ -53,7 +54,7 @@ export function TechStack({ directory = false }: { directory?: boolean }) {
                                     className="h-[18px] w-[18px] object-contain"
                                   />
                                 ) : Glyph ? (
-                                  <Glyph
+                                  <SpriteIcon icon={Glyph}
                                     className="tech-chip-glyph h-4 w-4"
                                     strokeWidth={1.75}
                                     aria-hidden="true"

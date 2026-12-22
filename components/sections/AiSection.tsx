@@ -1,4 +1,5 @@
 import { Check } from "lucide-react";
+import { SpriteIcon } from "@/components/ui/SpriteIcon";
 import { SectionHeading } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { RevealGroup, RevealItem } from "@/components/ui/RevealGroup";
@@ -100,7 +101,7 @@ export function AiSection() {
                     className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1 group-hover:scale-110"
                     style={{ background: "rgba(193,184,255,0.14)" }}
                   >
-                    <Check
+                    <SpriteIcon icon={Check}
                       className="h-4 w-4 text-lavender transition-colors duration-400 group-hover:text-gold"
                       aria-hidden="true"
                     />

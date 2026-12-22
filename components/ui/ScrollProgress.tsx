@@ -1,7 +1,7 @@
 "use client";
 import { useMotionTier } from "@/hooks/useMotionTier";
 
-import * as motion from "framer-motion/m";
+import { motion } from "framer-motion";
 import { useScroll, useSpring } from "framer-motion";
 
 /** Thin gradient bar showing read progress, pinned under the navigation. */

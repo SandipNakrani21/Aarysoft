@@ -20,7 +20,7 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run test:unit
-      - run: npm run build
+      - run: npm run build:production
       - run: npx playwright install --with-deps chromium
       - run: npm test
       - name: Verify production HTTP, indexing and agent behavior

@@ -1,0 +1,220 @@
+{
+  "recordedAt": "2026-12-20T18:17:08.850Z",
+  "status": "blocked: 99 target not reached",
+  "branch": "Dev",
+  "pushed": false,
+  "deployed": false,
+  "localBuildId": "M2VUuVn1qS3eAsBhMNFkm",
+  "ownerProvidedCategoryScores": {
+    "verified": false,
+    "methodology": "original rubric requested; comparable after scores pending",
+    "values": {
+      "technicalSeo": 87,
+      "onPageSeo": 96.7,
+      "contentEeAt": 67.5,
+      "aeo": 91.7,
+      "geo": 56.7,
+      "performanceUx": 70.5,
+      "localInternationalSeo": 87.5
+    }
+  },
+  "performance": {
+    "methodology": "Three sequential after runs per device, default Lighthouse 13.9.1 presets, Chromium 1248. Historical before is one run. Benchmark variation makes this an uncontrolled comparison; no causal improvement or regression established.",
+    "devices": {
+      "mobile": {
+        "historicalBefore": {
+          "measuredAt": "2026-12-20T17:24:57.032Z",
+          "score": 95,
+          "benchmarkIndex": 2410.5
+        },
+        "afterRuns": [
+          {
+            "run": 1,
+            "measuredAt": "2026-12-20T18:08:29.355Z",
+            "benchmarkIndex": 1637,
+            "scores": {
+              "performance": 69,
+              "accessibility": 100,
+              "best-practices": 100,
+              "seo": 100
+            },
+            "totalBlockingTime": 2566
+          },
+          {
+            "run": 2,
+            "measuredAt": "2026-12-20T18:08:51.672Z",
+            "benchmarkIndex": 731.5,
+            "scores": {
+              "performance": 71,
+              "accessibility": 100,
+              "best-practices": 100,
+              "seo": 100
+            },
+            "totalBlockingTime": 2147.5
+          },
+          {
+            "run": 3,
+            "measuredAt": "2026-12-20T18:09:12.497Z",
+            "benchmarkIndex": 1038,
+            "scores": {
+              "performance": 70,
+              "accessibility": 100,
+              "best-practices": 100,
+              "seo": 100
+            },
+            "totalBlockingTime": 2476.3740000000016
+          }
+        ],
+        "median": 70
+      },
+      "desktop": {
+        "historicalBefore": {
+          "measuredAt": "2026-12-20T17:25:10.771Z",
+          "score": 94,
+          "benchmarkIndex": 2298
+        },
+        "afterRuns": [
+          {
+            "run": 1,
+            "measuredAt": "2026-12-20T18:09:33.616Z",
+            "benchmarkIndex": 968,
+            "scores": {
+              "performance": 98,
+              "accessibility": 100,
+              "best-practices": 100,
+              "seo": 100
+            },
+            "totalBlockingTime": 103.99999999999977
+          },
+          {
+            "run": 2,
+            "measuredAt": "2026-12-20T18:10:03.141Z",
+            "benchmarkIndex": 756,
+            "scores": {
+              "performance": 69,
+              "accessibility": 100,
+              "best-practices": 100,
+              "seo": 100
+            },
+            "totalBlockingTime": 877
+          },
+          {
+            "run": 3,
+            "measuredAt": "2026-12-20T18:10:35.465Z",
+            "benchmarkIndex": 636.5,
+            "scores": {
+              "performance": 67,
+              "accessibility": 100,
+              "best-practices": 100,
+              "seo": 100
+            },
+            "totalBlockingTime": 997
+          }
+        ],
+        "median": 69
+      }
+    }
+  },
+  "measuredChecklist": {
+    "methodology": "Unweighted pass ratios within explicit mechanical criteria. Not comprehensive SEO quality, search visibility, Lighthouse performance, or Hostinger AI Readiness. Content expertise, reputation, links and field CWV require separate evidence.",
+    "scores": {
+      "Crawl and indexing": {
+        "passed": 18,
+        "total": 18,
+        "percent": 100
+      },
+      "Agent readiness": {
+        "passed": 6,
+        "total": 7,
+        "percent": 86
+      },
+      "On-page metadata": {
+        "passed": 43,
+        "total": 43,
+        "percent": 100
+      },
+      "Content structure": {
+        "passed": 14,
+        "total": 14,
+        "percent": 100
+      },
+      "Mobile foundations": {
+        "passed": 14,
+        "total": 14,
+        "percent": 100
+      },
+      "Structured data": {
+        "passed": 14,
+        "total": 14,
+        "percent": 100
+      },
+      "Images": {
+        "passed": 14,
+        "total": 14,
+        "percent": 100
+      },
+      "Security headers": {
+        "passed": 14,
+        "total": 14,
+        "percent": 100
+      },
+      "Entity verification": {
+        "passed": 0,
+        "total": 1,
+        "percent": 0
+      }
+    },
+    "remaining": [
+      {
+        "category": "Agent readiness",
+        "name": "homepage HTML under 100 KB",
+        "pass": false,
+        "detail": {
+          "bytes": 241452,
+          "approximateTokens": 60357
+        }
+      },
+      {
+        "category": "Entity verification",
+        "name": "verified Organization sameAs profiles",
+        "pass": false,
+        "detail": "Owner deferred: verified official profile URLs needed."
+      }
+    ]
+  },
+  "security": {
+    "checkedAt": "2026-12-20T18:16:31.068Z",
+    "lockfileSha256": "78a782acb90620e0f874af7ef8e3369a25cda6c1f04adf7e8d1c5ccdc0031f8d",
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "scope": "local Dev dependencies; deployed revision not audited"
+  },
+  "validation": {
+    "buildProduction": "passed",
+    "lint": "passed",
+    "typecheck": "passed",
+    "unitPassed": 12,
+    "httpPassed": 12,
+    "responsivePassed": 81,
+    "responsiveNotApplicable": 3
+  },
+  "hostingerAiReadiness": {
+    "before": null,
+    "after": null,
+    "status": "authenticated hPanel sign-in required; browser is now available"
+  },
+  "liveRecheck": {
+    "checkedAt": "2026-12-20T18:17:08.852Z",
+    "robotsStatus": 200,
+    "robots": "User-agent: *\nDisallow: /\nContent-Signal: search=no, ai-train=no\n",
+    "indexingHeader": "noindex, nofollow",
+    "sitemapStatus": 200,
+    "sitemapUrls": 0
+  }
+}

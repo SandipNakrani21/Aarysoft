@@ -1,0 +1,631 @@
+{
+  "methodology": "Installed-skill-derived fixed onsite evidence rubric. Original historical estimates are not a reproducible baseline. These new before values refer to the already-fixed local build captured before THIS follow-up; not historical live-before. Full Google quality/assistant citation probability are not measured. Partial points are explicitly manual judgments. Unknown outside-the-site facts remain unknown; an absent on-site proof item earns zero evidence-completeness points, not a conclusion the real-world credential does not exist.",
+  "baselineCorpus": "reports/skill-followup/content-before.json",
+  "scope": "14 approved search URLs plus privacy/terms and source/editorial policy; direct source and saved HTTP corpus; no vendor data or fabricated proofs",
+  "skills": [
+    "C:/Users/sandi/.codex/skills/seo/references/eeat-framework.md",
+    "C:/Users/sandi/.codex/skills/seo/references/quality-gates.md",
+    "D:/Aarysoft/.agents/skills/on-page/SKILL.md"
+  ],
+  "onpage": {
+    "beforeScore": 76.43,
+    "afterScore": 100,
+    "checks": [
+      {
+        "name": "Unique descriptive query-aligned title and description",
+        "weight": 25,
+        "before": 1,
+        "after": 1,
+        "evidence": "14 approved routes; no duplicate title/description"
+      },
+      {
+        "name": "Title30–60 and description120–160 display heuristics",
+        "weight": 10,
+        "before": 0.714286,
+        "after": 1,
+        "evidence": "Before12/14titles and8/14descriptions; final14-route rerender needed; rendered after 14/14 titles and 14/14 descriptions pass"
+      },
+      {
+        "name": "One topical H1 per approved page",
+        "weight": 10,
+        "before": 1,
+        "after": 1,
+        "evidence": "14/14 server HTML"
+      },
+      {
+        "name": "Direct definition/value proposition in lead",
+        "weight": 10,
+        "before": 0.428571,
+        "after": 1,
+        "evidence": "Before8 service leads were slogans; now8 explicit service definitions"
+      },
+      {
+        "name": "At least3 buyer-question H2s on detail template",
+        "weight": 10,
+        "before": 0,
+        "after": 1,
+        "evidence": "Before generic capability/tools/benefit headings; now3 question headings across8 detail pages"
+      },
+      {
+        "name": "Useful semantic comparison table on service selection hub",
+        "weight": 5,
+        "before": 0,
+        "after": 1,
+        "evidence": "New configure/integrate/custom-build table with caption and scoped headers"
+      },
+      {
+        "name": "Descriptive contextual internal links",
+        "weight": 10,
+        "before": 1,
+        "after": 1,
+        "evidence": "Related guide/service links in14 approved routes"
+      },
+      {
+        "name": "Applicable page-type content depth",
+        "weight": 10,
+        "before": 1,
+        "after": 1,
+        "evidence": "Home/About/category and8 detailed services meet installed word heuristics; Contact is not padded"
+      },
+      {
+        "name": "Primary navigation has accurate usable destinations and disclosed content scope",
+        "weight": 10,
+        "before": 1,
+        "after": 1,
+        "evidence": "Work/Insights return200 and their landing content discloses demonstrations/editorial scope. Intentional noindex alone is not a navigation defect. No observed broken or misleading primary destination establishes a failure here."
+      }
+    ]
+  },
+  "aeo": {
+    "beforeScore": 61.43,
+    "sourceAfterScore": 95,
+    "renderedAfterVerification": "Confirmed in final HTTP corpus: initial HTML answers, 8 direct definitions, >=3 question-led H2s per detail page, native FAQ answers, 8 examples/references/date stamps, semantic hub table. Actual assistant citations unmeasured.",
+    "checks": [
+      {
+        "name": "Answers in initial server HTML",
+        "weight": 15,
+        "before": 1,
+        "after": 1,
+        "evidence": "Approved HTML corpus and no-JS regression tests"
+      },
+      {
+        "name": "Self-contained direct lead answers",
+        "weight": 15,
+        "before": 0.428571,
+        "after": 1,
+        "evidence": "8 service definitions added"
+      },
+      {
+        "name": "Buyer-question H2s in detail template",
+        "weight": 10,
+        "before": 0,
+        "after": 1,
+        "evidence": "3 question-led H2s per service"
+      },
+      {
+        "name": "Visible buyer FAQ answers",
+        "weight": 10,
+        "before": 1,
+        "after": 1,
+        "evidence": "All8 service pages FAQ accordion renders server HTML"
+      },
+      {
+        "name": "Concrete bounded worked examples",
+        "weight": 10,
+        "before": 1,
+        "after": 1,
+        "evidence": "8 illustrative planning examples, explicitly not real client cases"
+      },
+      {
+        "name": "Structured comparison for selection intent",
+        "weight": 10,
+        "before": 0,
+        "after": 1,
+        "evidence": "Services hub semantic table"
+      },
+      {
+        "name": "Attributable answer ownership and expertise",
+        "weight": 10,
+        "before": 0.5,
+        "after": 0.5,
+        "evidence": "Organization attribution present, named credentialed reviewer absent"
+      },
+      {
+        "name": "Relevant primary technical references",
+        "weight": 10,
+        "before": 1,
+        "after": 1,
+        "evidence": "All8 service examples reference official technical documentation"
+      },
+      {
+        "name": "Visible honest update information",
+        "weight": 5,
+        "before": 0,
+        "after": 1,
+        "evidence": "Changed service pages display existing actual content revision date; no expert review claim"
+      },
+      {
+        "name": "Limitations and human next step",
+        "weight": 5,
+        "before": 1,
+        "after": 1,
+        "evidence": "Clear project dependencies, alternatives and contact route"
+      }
+    ],
+    "afterScore": 95
+  },
+  "contentEeAt": {
+    "beforeScore": 36.67,
+    "sourceAfterScore": 42.5,
+    "frameworkWeights": "20/25/25/30",
+    "groups": [
+      {
+        "name": "Experience",
+        "weight": 20,
+        "checks": [
+          [
+            "First-hand publisher identity tied to actual involvement",
+            false,
+            false
+          ],
+          [
+            "Original documented photos/screenshots/data",
+            false,
+            true
+          ],
+          [
+            "Approved specific real client case",
+            false,
+            false
+          ],
+          [
+            "Documented personal/organizational methodology",
+            true,
+            true
+          ],
+          [
+            "Published verifiable before/after outcomes",
+            false,
+            false
+          ],
+          [
+            "First-party website release example",
+            true,
+            true
+          ]
+        ],
+        "before": 6.666666666666667,
+        "after": 10
+      },
+      {
+        "name": "Expertise",
+        "weight": 25,
+        "checks": [
+          [
+            "Named relevant credentials",
+            false,
+            false
+          ],
+          [
+            "Technical depth appropriate to business decisions",
+            true,
+            true
+          ],
+          [
+            "Claims supported by sources",
+            0.5,
+            0.5
+          ],
+          [
+            "Specialist terminology used appropriately",
+            true,
+            true
+          ],
+          [
+            "Current technical understanding demonstrably evidenced",
+            0.5,
+            0.5
+          ],
+          [
+            "Named byline with credentials",
+            false,
+            false
+          ]
+        ],
+        "before": 12.5,
+        "after": 12.5
+      },
+      {
+        "name": "Authority",
+        "weight": 25,
+        "checks": [
+          [
+            "Onsite evidence of independent niche recognition",
+            false,
+            false
+          ],
+          [
+            "Evidence author is externally recognized",
+            false,
+            false
+          ],
+          [
+            "Verifiable authoritative inbound citations displayed",
+            false,
+            false
+          ],
+          [
+            "Verified awards/certifications",
+            false,
+            false
+          ],
+          [
+            "Established approved topic publication history",
+            false,
+            false
+          ],
+          [
+            "Reputable media references",
+            false,
+            false
+          ],
+          [
+            "Verifiable professional affiliation",
+            false,
+            false
+          ]
+        ],
+        "before": 0,
+        "after": 0
+      },
+      {
+        "name": "Trust",
+        "weight": 30,
+        "checks": [
+          [
+            "Clear physical/contact identity",
+            true,
+            true
+          ],
+          [
+            "Privacy and terms accessible",
+            true,
+            true
+          ],
+          [
+            "Transparent organizational authorship and example labels",
+            true,
+            true
+          ],
+          [
+            "Corrections contact and visible actual update information",
+            0.5,
+            1
+          ],
+          [
+            "Substantiation of company outcome/scale figures",
+            false,
+            false
+          ],
+          [
+            "Approved real reviews/testimonials",
+            false,
+            false
+          ]
+        ],
+        "before": 17.5,
+        "after": 20
+      }
+    ],
+    "confidence": "High for visible absence/presence, moderate for depth/accuracy judgments. External authority, business authenticity and credential validation are unmeasured. Do not label this full E-E-A-T ranking quality.",
+    "afterScore": 42.5,
+    "newEvidence": "Dated first-party LOCAL response-size dataset on About; no independent certification, named credentials, company-scale substantiation or client results added."
+  },
+  "pending": [
+    "Root final metadata/nav evidence and rendered after audit",
+    "Verified named expert bios/credentials",
+    "Approved real client outcomes/screenshots",
+    "Independent recognition/citations",
+    "Records backing company figures"
+  ],
+  "methodologyCorrections": [
+    {
+      "criterionWeight": 10,
+      "original": "Primary navigation excludes intentionally unapproved content",
+      "corrected": "Primary navigation has accurate usable destinations and disclosed content scope",
+      "reason": "The installed on-page skill explicitly says to strip noindex URLs from nav, but its implied ranking penalty is not independently supported here. Legitimate intentionally excluded pages can serve users. Apply a conservative destination/usability check instead of changing business navigation for a score.",
+      "beforeEffect": "+10 points:66.43 to76.43",
+      "afterEffect": "Same passing10points; do not award this as a shipped navigation improvement",
+      "otherWeights": "unchanged"
+    }
+  ],
+  "finalEvidence": {
+    "checkedAt": "2026-12-20T19:45:40.398Z",
+    "corpusCheckedAt": "2026-12-20T19:44:45.600Z",
+    "corpus": "reports/skill-followup/full-audit-after-criteria.json",
+    "pages": [
+      {
+        "path": "/",
+        "title": "Aarysoft Technologies | Custom Software Development",
+        "titleLength": 51,
+        "description": "Aarysoft Technologies is a software development company in Surat, India, building custom software, web and mobile apps, and AI automation for teams worldwide.",
+        "descriptionLength": 158,
+        "words": 1170,
+        "h1Count": 1,
+        "questionH2s": [
+          "Which software service fits your project?",
+          "How does a software project move to release?",
+          "Where can AI and automation help?",
+          "Ready to discuss your project?"
+        ],
+        "hasTable": false,
+        "hasScopedHeaders": false,
+        "hasUpdatedDate": false,
+        "hasIllustrativeExample": false,
+        "hasTechnicalReference": false,
+        "nativeFaqCount": 2
+      },
+      {
+        "path": "/about",
+        "title": "About Our Software Engineering Team | Aarysoft Technologies",
+        "titleLength": 59,
+        "description": "Aarysoft Technologies builds software, AI and cloud platforms from Surat, India. Explore our engineering approach, remote delivery and editorial policy.",
+        "descriptionLength": 152,
+        "words": 917,
+        "h1Count": 1,
+        "questionH2s": [],
+        "hasTable": false,
+        "hasScopedHeaders": false,
+        "hasUpdatedDate": false,
+        "hasIllustrativeExample": false,
+        "hasTechnicalReference": false,
+        "nativeFaqCount": 0
+      },
+      {
+        "path": "/contact",
+        "title": "Contact Our Surat Team | Aarysoft Technologies",
+        "titleLength": 46,
+        "description": "Contact Aarysoft Technologies in Surat, India for software, web, mobile and AI projects. Share your brief and arrange a project discussion.",
+        "descriptionLength": 139,
+        "words": 504,
+        "h1Count": 1,
+        "questionH2s": [],
+        "hasTable": false,
+        "hasScopedHeaders": false,
+        "hasUpdatedDate": false,
+        "hasIllustrativeExample": false,
+        "hasTechnicalReference": false,
+        "nativeFaqCount": 6
+      },
+      {
+        "path": "/industries",
+        "title": "Software Solutions by Industry | Aarysoft Technologies",
+        "titleLength": 54,
+        "description": "Explore software for manufacturing, healthcare, logistics, commerce, travel and care. Compare sector workflows and discuss the constraints of your project.",
+        "descriptionLength": 155,
+        "words": 484,
+        "h1Count": 1,
+        "questionH2s": [],
+        "hasTable": false,
+        "hasScopedHeaders": false,
+        "hasUpdatedDate": false,
+        "hasIllustrativeExample": false,
+        "hasTechnicalReference": false,
+        "nativeFaqCount": 0
+      },
+      {
+        "path": "/solutions",
+        "title": "Business Software Solutions | Aarysoft Technologies",
+        "titleLength": 51,
+        "description": "Explore business software platforms, ERP and CRM, commerce, automation, portals and analytics. Compare the workflows each solution is designed to support.",
+        "descriptionLength": 154,
+        "words": 525,
+        "h1Count": 1,
+        "questionH2s": [
+          "Not Sure Which One You Need?"
+        ],
+        "hasTable": false,
+        "hasScopedHeaders": false,
+        "hasUpdatedDate": false,
+        "hasIllustrativeExample": false,
+        "hasTechnicalReference": false,
+        "nativeFaqCount": 0
+      },
+      {
+        "path": "/services",
+        "title": "Software Development Services | Aarysoft Technologies",
+        "titleLength": 53,
+        "description": "Custom software, web and mobile development, AI and automation, UI/UX design, cloud and DevOps, ERP and CRM, and system integration from Aarysoft Technologies.",
+        "descriptionLength": 159,
+        "words": 710,
+        "h1Count": 1,
+        "questionH2s": [
+          "How do I choose a software development service?"
+        ],
+        "hasTable": true,
+        "hasScopedHeaders": true,
+        "hasUpdatedDate": false,
+        "hasIllustrativeExample": false,
+        "hasTechnicalReference": false,
+        "nativeFaqCount": 0
+      },
+      {
+        "path": "/services/custom-software-development",
+        "title": "Custom Software Development | Aarysoft Technologies",
+        "titleLength": 51,
+        "description": "Custom software development for workflows existing products cannot support. Explore capabilities, build-versus-buy guidance and acceptance checks.",
+        "descriptionLength": 146,
+        "words": 978,
+        "h1Count": 1,
+        "questionH2s": [
+          "What does Custom Software Development include?",
+          "Which technologies can support this service?",
+          "What should the delivery achieve?",
+          "Is Custom Software Development right for your project?",
+          "Ready to Talk About Your Project?"
+        ],
+        "hasTable": false,
+        "hasScopedHeaders": false,
+        "hasUpdatedDate": true,
+        "hasIllustrativeExample": true,
+        "hasTechnicalReference": true,
+        "nativeFaqCount": 3
+      },
+      {
+        "path": "/services/web-development",
+        "title": "Web Development | Aarysoft Technologies",
+        "titleLength": 39,
+        "description": "Web development for browser-based business applications and websites. Explore accessibility, integrations, content management and project planning.",
+        "descriptionLength": 147,
+        "words": 926,
+        "h1Count": 1,
+        "questionH2s": [
+          "What does Web Development include?",
+          "Which technologies can support this service?",
+          "What should the delivery achieve?",
+          "Is Web Development right for your project?",
+          "Ready to Talk About Your Project?"
+        ],
+        "hasTable": false,
+        "hasScopedHeaders": false,
+        "hasUpdatedDate": true,
+        "hasIllustrativeExample": true,
+        "hasTechnicalReference": true,
+        "nativeFaqCount": 3
+      },
+      {
+        "path": "/services/mobile-app-development",
+        "title": "Mobile App Development | Aarysoft Technologies",
+        "titleLength": 46,
+        "description": "Mobile app development for iOS, Android and cross-platform workflows. Review offline use, device requirements, discovery inputs and acceptance checks.",
+        "descriptionLength": 150,
+        "words": 914,
+        "h1Count": 1,
+        "questionH2s": [
+          "What does Mobile App Development include?",
+          "Which technologies can support this service?",
+          "What should the delivery achieve?",
+          "Is Mobile App Development right for your project?",
+          "Ready to Talk About Your Project?"
+        ],
+        "hasTable": false,
+        "hasScopedHeaders": false,
+        "hasUpdatedDate": true,
+        "hasIllustrativeExample": true,
+        "hasTechnicalReference": true,
+        "nativeFaqCount": 3
+      },
+      {
+        "path": "/services/ai-and-automation",
+        "title": "AI & Automation | Aarysoft Technologies",
+        "titleLength": 39,
+        "description": "AI and automation for bounded business workflows. Review data readiness, human oversight, evaluation criteria and when simpler rules are a better fit.",
+        "descriptionLength": 150,
+        "words": 974,
+        "h1Count": 1,
+        "questionH2s": [
+          "What does AI & Automation include?",
+          "Which technologies can support this service?",
+          "What should the delivery achieve?",
+          "Is AI & Automation right for your project?",
+          "Ready to Talk About Your Project?"
+        ],
+        "hasTable": false,
+        "hasScopedHeaders": false,
+        "hasUpdatedDate": true,
+        "hasIllustrativeExample": true,
+        "hasTechnicalReference": true,
+        "nativeFaqCount": 3
+      },
+      {
+        "path": "/services/ui-ux-design",
+        "title": "UI/UX Design | Aarysoft Technologies",
+        "titleLength": 36,
+        "description": "UI/UX design for business applications: research, interaction design and prototypes. Explore task-based evaluation, accessibility and project fit.",
+        "descriptionLength": 146,
+        "words": 926,
+        "h1Count": 1,
+        "questionH2s": [
+          "What does UI/UX Design include?",
+          "Which technologies can support this service?",
+          "What should the delivery achieve?",
+          "Is UI/UX Design right for your project?",
+          "Ready to Talk About Your Project?"
+        ],
+        "hasTable": false,
+        "hasScopedHeaders": false,
+        "hasUpdatedDate": true,
+        "hasIllustrativeExample": true,
+        "hasTechnicalReference": true,
+        "nativeFaqCount": 3
+      },
+      {
+        "path": "/services/cloud-and-devops",
+        "title": "Cloud & DevOps | Aarysoft Technologies",
+        "titleLength": 38,
+        "description": "Cloud and DevOps services for repeatable releases and operations. Review deployment, monitoring, rollback, recovery and infrastructure planning.",
+        "descriptionLength": 144,
+        "words": 883,
+        "h1Count": 1,
+        "questionH2s": [
+          "What does Cloud & DevOps include?",
+          "Which technologies can support this service?",
+          "What should the delivery achieve?",
+          "Is Cloud & DevOps right for your project?",
+          "Ready to Talk About Your Project?"
+        ],
+        "hasTable": false,
+        "hasScopedHeaders": false,
+        "hasUpdatedDate": true,
+        "hasIllustrativeExample": true,
+        "hasTechnicalReference": true,
+        "nativeFaqCount": 3
+      },
+      {
+        "path": "/services/erp-and-crm",
+        "title": "ERP & CRM | Aarysoft Technologies",
+        "titleLength": 33,
+        "description": "ERP and CRM development, configuration and integration for connected business records. Explore migration, workflow ownership and acceptance planning.",
+        "descriptionLength": 149,
+        "words": 937,
+        "h1Count": 1,
+        "questionH2s": [
+          "What does ERP & CRM include?",
+          "Which technologies can support this service?",
+          "What should the delivery achieve?",
+          "Is ERP & CRM right for your project?",
+          "Ready to Talk About Your Project?"
+        ],
+        "hasTable": false,
+        "hasScopedHeaders": false,
+        "hasUpdatedDate": true,
+        "hasIllustrativeExample": true,
+        "hasTechnicalReference": true,
+        "nativeFaqCount": 3
+      },
+      {
+        "path": "/services/api-and-system-integration",
+        "title": "API & System Integration | Aarysoft Technologies",
+        "titleLength": 48,
+        "description": "API and system integration for connected business workflows. Review data ownership, permissions, retries, reconciliation and reliable handover.",
+        "descriptionLength": 143,
+        "words": 924,
+        "h1Count": 1,
+        "questionH2s": [
+          "What does API & System Integration include?",
+          "Which technologies can support this service?",
+          "What should the delivery achieve?",
+          "Is API & System Integration right for your project?",
+          "Ready to Talk About Your Project?"
+        ],
+        "hasTable": false,
+        "hasScopedHeaders": false,
+        "hasUpdatedDate": true,
+        "hasIllustrativeExample": true,
+        "hasTechnicalReference": true,
+        "nativeFaqCount": 3
+      }
+    ],
+    "validation": "HTTP corpus and source editorial review only; final security/build/responsive acceptance belongs to root; no live deployment attestation"
+  }
+}

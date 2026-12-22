@@ -1,0 +1,6 @@
+{
+  "scope": "Functional regression; reverted before final build. Never eligible for accepted speed scores.",
+  "failedGate": "npm run test:http: agent discovery, negotiated Markdown and structured data",
+  "finding": "Only two overview H2s remained within initial main; other sections were streamed outside main. Full content must remain in initial main without JavaScript.",
+  "action": "Removed all newly added explicit Suspense boundaries, kept original full-HTML parity checks, and strengthened no-JavaScript visibility/disclosure regression coverage."
+}

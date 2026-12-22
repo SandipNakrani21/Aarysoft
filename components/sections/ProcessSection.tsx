@@ -3,6 +3,7 @@ import { Section } from "@/components/ui/Section";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { ArrowIcon, ButtonLink } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
+import { SpriteIcon } from "@/components/ui/SpriteIcon";
 
 /**
  * The five delivery stages as a zig-zag of orbiting badges.
@@ -100,7 +101,7 @@ export function ProcessSection() {
                     )}
                     style={dark ? undefined : { background: "var(--gradient-primary)" }}
                   >
-                    <Icon className="h-[38%] w-[38%]" strokeWidth={1.4} aria-hidden="true" />
+                    <SpriteIcon icon={Icon} className="h-[38%] w-[38%]" strokeWidth={1.4} />
                   </div>
                 </div>
 

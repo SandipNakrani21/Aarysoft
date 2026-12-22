@@ -1,0 +1,59 @@
+{
+  "method": "Same default Lighthouse 13.9.1 configuration. Each profile belongs to the source stage described in REPORT.md; this is not a same-build repeated acceptance window. Shared navigation was removed after its profile.",
+  "runs": [
+    {
+      "file": "reports/skill-followup/tbt-candidate-mobile-1.json",
+      "fetchTime": "2026-12-21T16:53:56.453Z",
+      "performance": 99,
+      "tbt": 108.84400000000005,
+      "cls": 0.002696237032176372,
+      "benchmark": 2314,
+      "scope": "Exploratory profile, not final acceptance; all runs retained"
+    },
+    {
+      "file": "reports/skill-followup/tbt-leaf-candidate.json",
+      "fetchTime": "2026-12-21T17:27:35.916Z",
+      "performance": 98,
+      "tbt": 149.32399999999984,
+      "cls": 0.05816542783191206,
+      "benchmark": 2332,
+      "scope": "Exploratory profile, not final acceptance; all runs retained"
+    },
+    {
+      "file": "reports/skill-followup/tbt-image-candidate.json",
+      "fetchTime": "2026-12-21T17:38:28.134Z",
+      "performance": 93,
+      "tbt": 309.2470000000003,
+      "cls": 0,
+      "benchmark": 2447.5,
+      "scope": "Exploratory profile, not final acceptance; all runs retained"
+    },
+    {
+      "file": "reports/skill-followup/tbt-directory-candidate.json",
+      "fetchTime": "2026-12-21T17:45:16.998Z",
+      "performance": 96,
+      "tbt": 212.76499999999987,
+      "cls": 0.05816542783191206,
+      "benchmark": 2385.5,
+      "scope": "Exploratory profile, not final acceptance; all runs retained"
+    },
+    {
+      "file": "reports/skill-followup/tbt-shared-nav-candidate.json",
+      "fetchTime": "2026-12-21T17:55:28.862Z",
+      "performance": 94,
+      "tbt": 273.4999999999999,
+      "cls": 0.05816542783191206,
+      "benchmark": 2376,
+      "scope": "Exploratory profile, not final acceptance; all runs retained"
+    },
+    {
+      "file": "reports/skill-followup/tbt-font-candidate.json",
+      "fetchTime": "2026-12-21T17:59:03.317Z",
+      "performance": 96,
+      "tbt": 229.04600000000005,
+      "cls": 0,
+      "benchmark": 2452,
+      "scope": "Exploratory profile, not final acceptance; all runs retained"
+    }
+  ]
+}

@@ -3,10 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Minus, Plus } from "lucide-react";
+import { SpriteIcon } from "@/components/ui/SpriteIcon";
 import { caseStudies } from "@/data/work";
 import { Section } from "@/components/ui/Section";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { ArrowIcon, ButtonLink } from "@/components/ui/Button";
+import { ReadyButton } from "@/components/ui/ReadyButton";
 import styles from "./ProjectShowcase.module.css";
 
 export function ProjectShowcase() {
@@ -54,7 +56,7 @@ export function ProjectShowcase() {
             return (
               <li key={project.slug} className={styles.project} data-open={isOpen}>
                 <h3>
-                  <button
+                  <ReadyButton
                     type="button"
                     ref={index === 0 ? firstTrigger : undefined}
                     className={styles.trigger}
@@ -69,11 +71,11 @@ export function ProjectShowcase() {
                       {project.title}
                     </span>
                     <span className={styles.indicator} aria-hidden="true">
-                      <Plus className={styles.plus} />
-                      <Minus className={styles.minus} />
+                      <SpriteIcon icon={Plus} className={styles.plus} />
+                      <SpriteIcon icon={Minus} className={styles.minus} />
                     </span>
                     <Image src={image} alt="" width={56} height={48} className={styles.thumbnail} />
-                  </button>
+                  </ReadyButton>
                 </h3>
 
                 <div id={panelId} className={styles.panel} inert={!isOpen}>

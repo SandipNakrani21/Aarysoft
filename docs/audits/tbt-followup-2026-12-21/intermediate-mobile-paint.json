@@ -1,0 +1,46 @@
+{
+  "build": "yXT9kHK_zrjjEhdNwuY-n",
+  "scope": "Fully QA-passing mobile paint optimization before eliminating the obsolete delayed consent render; all trials retained.",
+  "runs": {
+    "mobile": [
+      {
+        "file": "tbt-pre-consent-mobile-1.json",
+        "score": 90,
+        "tbt": 398.63599999999997,
+        "benchmark": 2379.5
+      },
+      {
+        "file": "tbt-pre-consent-mobile-2.json",
+        "score": 96,
+        "tbt": 224.75250000000005,
+        "benchmark": 2438
+      },
+      {
+        "file": "tbt-pre-consent-mobile-3.json",
+        "score": 90,
+        "tbt": 426.5000000000001,
+        "benchmark": 2359.5
+      }
+    ],
+    "desktop": [
+      {
+        "file": "tbt-pre-consent-desktop-1.json",
+        "score": 100,
+        "tbt": 27.5,
+        "benchmark": 2372
+      },
+      {
+        "file": "tbt-pre-consent-desktop-2.json",
+        "score": 100,
+        "tbt": 14.000000000000028,
+        "benchmark": 2420.5
+      },
+      {
+        "file": "tbt-pre-consent-desktop-3.json",
+        "score": 100,
+        "tbt": 2.5,
+        "benchmark": 2352.5
+      }
+    ]
+  }
+}

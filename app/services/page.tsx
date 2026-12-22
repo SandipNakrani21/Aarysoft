@@ -11,9 +11,10 @@ import { CardHead } from "@/components/ui/CardHead";
 import { ProcessSection } from "@/components/sections/ProcessSection";
 import { TechStack } from "@/components/sections/TechStack";
 import { CtaSection } from "@/components/sections/CtaSection";
+import { ProjectFitGuide } from "@/components/sections/ProjectFitGuide";
 
 export const metadata = buildMetadata({
-  title: "Software Development & Engineering Services",
+  title: "Software Development Services",
   description:
     "Custom software, web and mobile development, AI and automation, UI/UX design, cloud and DevOps, ERP and CRM, and system integration from Aarysoft Technologies.",
   path: "/services",
@@ -174,6 +175,22 @@ export default function ServicesPage() {
             Start with one business workflow, the people who use it, and a result you can measure.
             The starting service depends on what prevents that result today.
           </p>
+          <ProjectFitGuide />
+          <div className="mt-6 overflow-x-auto rounded-xl border border-ink-200">
+            <table className="w-full min-w-[36rem] border-collapse text-left text-base leading-relaxed text-ink-700">
+              <caption className="p-4 text-left font-semibold text-ink-900">Compare the starting approaches before choosing a custom build</caption>
+              <thead className="bg-surface"><tr>
+                <th scope="col" className="border-t border-ink-200 p-4">Approach</th>
+                <th scope="col" className="border-t border-ink-200 p-4">When to consider it</th>
+                <th scope="col" className="border-t border-ink-200 p-4">What to check first</th>
+              </tr></thead>
+              <tbody>
+                <tr><th scope="row" className="border-t border-ink-200 p-4 align-top font-semibold">Configure an existing product</th><td className="border-t border-ink-200 p-4 align-top">An available product already covers the important workflow.</td><td className="border-t border-ink-200 p-4 align-top">Compare configuration, licensing, integration and support before replacing it.</td></tr>
+                <tr><th scope="row" className="border-t border-ink-200 p-4 align-top">Integrate existing systems</th><td className="border-t border-ink-200 p-4 align-top">The applications work, but teams re-enter data between them.</td><td className="border-t border-ink-200 p-4 align-top">Agree on record ownership, permissions, retries and reconciliation.</td></tr>
+                <tr><th scope="row" className="border-t border-ink-200 p-4 align-top">Build a custom application</th><td className="border-t border-ink-200 p-4 align-top">An important workflow cannot be adequately supported by existing products.</td><td className="border-t border-ink-200 p-4 align-top">Define a bounded first release, acceptance tasks and a support owner.</td></tr>
+              </tbody>
+            </table>
+          </div>
           <dl className="mt-6 space-y-5 text-lg text-ink-700">
             <div>
               <dt className="font-semibold text-ink-900">Existing systems need to share data</dt>

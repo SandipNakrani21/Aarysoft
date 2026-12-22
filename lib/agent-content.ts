@@ -1,5 +1,6 @@
 import { site } from "@/lib/site-config";
 import { services } from "@/data/services";
+import { homepageContent as home } from "@/data/homepage-content";
 
 export const agentPages = [
   ["Home", "/", "Company overview"],
@@ -40,7 +41,25 @@ export function companyInfo() {
 
 export function homepageMarkdown() {
   const company = companyInfo();
-  return [`# ${company.name}`, "", `> ${company.description}`, "", `Location: ${company.location}`, "", "## Services", ...agentServices().map(s => `- [${s.title}](${s.url}): ${s.description}`), "", "## Key pages", ...agentPages.map(([name, path, description]) => `- [${name}](${site.url}${path}): ${description}`), "", "## Contact", `- Business: ${company.contact.email}`, `- Careers: ${company.contact.careersEmail}`, `- Phone: ${company.contact.phone}`, `- [WhatsApp](${company.contact.whatsapp})`, ""].join("\n");
+  return [`# ${company.name} — Custom Software Development for Growing Businesses`, "", home.introduction,
+    "", "[Discuss your project](https://aarysoft.com/contact)", "[Explore our work](https://aarysoft.com/work)",
+    "", "## Company-reported figures", ...home.stats.slice(0, 3).map((item, i) => `- ${["Clients Served", "Projects Delivered", "Engineering Experts"][i]}: ${item.value}`),
+    "Company-reported figures. [How we describe our work](https://aarysoft.com/about#editorial-approach).",
+    "", `## ${home.headings.why}`, home.overview, ...home.differentiators.map(item => `- **${item.title}:** ${item.description}`),
+    "[About Aarysoft](https://aarysoft.com/about) · [How we verify a release](https://aarysoft.com/about#release-verification)",
+    "", `## ${home.headings.technology}`, "Choose tools for the workflow, accessibility, operating constraints and the people who will maintain the application.",
+    ...home.technology.map(group => `- **${group.category}:** ${group.summary} ${group.items.join(", ")}.`), "[Explore services and technology](https://aarysoft.com/services)",
+    "", `## ${home.headings.services}`, ...home.services.map(item => `- [${item.title}](${site.url}/services/${item.slug}): ${item.description}`),
+    "[Compare a custom build, an existing product and an integration](https://aarysoft.com/services#choosing-a-service)",
+    "", `## ${home.headings.solutions}`, "Start with the records and decisions your team needs to connect. Configure an existing product where it fits; build or integrate where the workflow needs it.", ...home.solutions.map(item => `- **${item.title}:** ${item.description}`), "[Explore business solutions](https://aarysoft.com/solutions)",
+    "", `## ${home.headings.industries}`, ...home.industries.map(item => `- **${item.name}:** ${item.description}`), "[Explore industry requirements](https://aarysoft.com/industries)",
+    "", `## ${home.headings.work}`, "These are illustrative platform demonstrations, not named client case studies or measured client outcomes. Open an example to see the workflow it illustrates.", ...home.projects.map(item => `- [${item.title}](${site.url}/work/${item.slug}): ${item.description}`), "[View all six demonstration platforms](https://aarysoft.com/work)",
+    "", `## ${home.headings.process}`, ...home.process.map((item, i) => `${i + 1}. **${item.title}:** ${item.description} ${item.detail}`), "[Discuss scope and acceptance checks](https://aarysoft.com/contact)",
+    "", `## ${home.headings.ai}`, home.aiIntroduction, ...home.aiCapabilities.map(item => `- ${item}`), "[Read AI and automation planning guidance](https://aarysoft.com/services/ai-and-automation)",
+    "", "## Ready to discuss your project?", "Tell us which workflow needs to change, who uses it and which systems are already involved. We can discuss the next discovery step and whether a custom build is appropriate.",
+    "[Discuss your requirements](https://aarysoft.com/contact) · [Browse service guides](https://aarysoft.com/services)",
+    "", "## Contact", `Location: ${company.location}`, `- Business: ${company.contact.email}`, `- Careers: ${company.contact.careersEmail}`, `- Phone: ${company.contact.phone}`, `- [WhatsApp](${company.contact.whatsapp})`,
+    "", "## Key pages", ...agentPages.map(([name, path, description]) => `- [${name}](${site.url}${path}): ${description}`), ""].join("\n");
 }
 
 export function llmsText() {

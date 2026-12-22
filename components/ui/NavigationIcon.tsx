@@ -1,4 +1,6 @@
-// Generated presentation mapping; content contains plain icon keys.
-import { Code2, Layers, Smartphone, Cpu, PenTool, Cloud, Boxes, Workflow, Gauge, Building2, UserSquare2, LayoutGrid, ShoppingCart, Zap, CircuitBoard, Users, ClipboardList, Factory, Plane, Stethoscope, Package, Truck, HeartHandshake } from 'lucide-react';
-export const navIcons = { Code2, Layers, Smartphone, Cpu, PenTool, Cloud, Boxes, Workflow, Gauge, Building2, UserSquare2, LayoutGrid, ShoppingCart, Zap, CircuitBoard, Users, ClipboardList, Factory, Plane, Stethoscope, Package, Truck, HeartHandshake };
-export function navigationIcon(key: string) { return navIcons[key as keyof typeof navIcons] ?? Code2; }
+// Generated presentation mapping; edit authoritative content instead.
+import type { ComponentProps } from 'react';
+import { SpriteGlyph } from './SpriteIcon';
+function namedIcon(name: string) { return function NavigationGlyph(props: Omit<ComponentProps<typeof SpriteGlyph>, 'name'>) { return <SpriteGlyph name={name} {...props} />; }; }
+export const navIcons = { Code2: namedIcon("CodeXml"), Layers: namedIcon("Layers"), Smartphone: namedIcon("Smartphone"), Cpu: namedIcon("Cpu"), PenTool: namedIcon("PenTool"), Cloud: namedIcon("Cloud"), Boxes: namedIcon("Boxes"), Workflow: namedIcon("Workflow"), Gauge: namedIcon("Gauge"), Building2: namedIcon("Building2"), UserSquare2: namedIcon("SquareUserRound"), LayoutGrid: namedIcon("LayoutGrid"), ShoppingCart: namedIcon("ShoppingCart"), Zap: namedIcon("Zap"), CircuitBoard: namedIcon("CircuitBoard"), Users: namedIcon("Users"), ClipboardList: namedIcon("ClipboardList"), Factory: namedIcon("Factory"), Plane: namedIcon("Plane"), Stethoscope: namedIcon("Stethoscope"), Package: namedIcon("Package"), Truck: namedIcon("Truck"), HeartHandshake: namedIcon("HeartHandshake") };
+export function navigationIcon(key: string) { return navIcons[key as keyof typeof navIcons] ?? navIcons.Code2; }

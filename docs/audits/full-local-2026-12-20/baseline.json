@@ -1,0 +1,1118 @@
+{
+  "buildId": "kVPxK7im8C-awA-1KWB14",
+  "measuredAt": "2026-12-20T19:25:04.749Z",
+  "performance": {
+    "mobile": {
+      "runs": [
+        {
+          "file": "verified-after-mobile-1.json",
+          "measuredAt": "2026-12-20T19:23:23.143Z",
+          "lighthouse": "13.9.1",
+          "benchmarkIndex": 2433.5,
+          "scores": {
+            "performance": 97,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "first-contentful-paint": {
+              "value": 1206.03,
+              "display": "1.2 s"
+            },
+            "largest-contentful-paint": {
+              "value": 1206.03,
+              "display": "1.2 s"
+            },
+            "total-blocking-time": {
+              "value": 206.48499999999945,
+              "display": "210 ms"
+            },
+            "speed-index": {
+              "value": 2111.072157626002,
+              "display": "2.1 s"
+            },
+            "cumulative-layout-shift": {
+              "value": 0.003356590042208482,
+              "display": "0.003"
+            }
+          }
+        },
+        {
+          "file": "verified-after-mobile-2.json",
+          "measuredAt": "2026-12-20T19:23:37.180Z",
+          "lighthouse": "13.9.1",
+          "benchmarkIndex": 2120.5,
+          "scores": {
+            "performance": 91,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "first-contentful-paint": {
+              "value": 1204.173,
+              "display": "1.2 s"
+            },
+            "largest-contentful-paint": {
+              "value": 1204.173,
+              "display": "1.2 s"
+            },
+            "total-blocking-time": {
+              "value": 360.49999999999955,
+              "display": "360 ms"
+            },
+            "speed-index": {
+              "value": 2407.6537739740907,
+              "display": "2.4 s"
+            },
+            "cumulative-layout-shift": {
+              "value": 0.003356590042208482,
+              "display": "0.003"
+            }
+          }
+        },
+        {
+          "file": "verified-after-mobile-3.json",
+          "measuredAt": "2026-12-20T19:23:52.188Z",
+          "lighthouse": "13.9.1",
+          "benchmarkIndex": 1846,
+          "scores": {
+            "performance": 90,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "first-contentful-paint": {
+              "value": 1207.219,
+              "display": "1.2 s"
+            },
+            "largest-contentful-paint": {
+              "value": 1207.219,
+              "display": "1.2 s"
+            },
+            "total-blocking-time": {
+              "value": 388,
+              "display": "390 ms"
+            },
+            "speed-index": {
+              "value": 2564.2543391190575,
+              "display": "2.6 s"
+            },
+            "cumulative-layout-shift": {
+              "value": 0.003356590042208482,
+              "display": "0.003"
+            }
+          }
+        }
+      ],
+      "median": 91
+    },
+    "desktop": {
+      "runs": [
+        {
+          "file": "verified-after-desktop-1.json",
+          "measuredAt": "2026-12-20T19:24:06.721Z",
+          "lighthouse": "13.9.1",
+          "benchmarkIndex": 1971.5,
+          "scores": {
+            "performance": 92,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "first-contentful-paint": {
+              "value": 284.15,
+              "display": "0.3 s"
+            },
+            "largest-contentful-paint": {
+              "value": 284.15,
+              "display": "0.3 s"
+            },
+            "total-blocking-time": {
+              "value": 226.07500000000022,
+              "display": "230 ms"
+            },
+            "speed-index": {
+              "value": 939.3862356141021,
+              "display": "0.9 s"
+            },
+            "cumulative-layout-shift": {
+              "value": 0.006347862520321542,
+              "display": "0.006"
+            }
+          }
+        },
+        {
+          "file": "verified-after-desktop-2.json",
+          "measuredAt": "2026-12-20T19:24:24.348Z",
+          "lighthouse": "13.9.1",
+          "benchmarkIndex": 2064,
+          "scores": {
+            "performance": 95,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "first-contentful-paint": {
+              "value": 285.2819999999999,
+              "display": "0.3 s"
+            },
+            "largest-contentful-paint": {
+              "value": 285.2819999999999,
+              "display": "0.3 s"
+            },
+            "total-blocking-time": {
+              "value": 175.99999999999983,
+              "display": "180 ms"
+            },
+            "speed-index": {
+              "value": 903.4431862429176,
+              "display": "0.9 s"
+            },
+            "cumulative-layout-shift": {
+              "value": 0.006347862520321542,
+              "display": "0.006"
+            }
+          }
+        },
+        {
+          "file": "verified-after-desktop-3.json",
+          "measuredAt": "2026-12-20T19:24:41.011Z",
+          "lighthouse": "13.9.1",
+          "benchmarkIndex": 1821,
+          "scores": {
+            "performance": 96,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "first-contentful-paint": {
+              "value": 283.09799999999996,
+              "display": "0.3 s"
+            },
+            "largest-contentful-paint": {
+              "value": 283.09799999999996,
+              "display": "0.3 s"
+            },
+            "total-blocking-time": {
+              "value": 155.99999999999994,
+              "display": "160 ms"
+            },
+            "speed-index": {
+              "value": 1068.926045280053,
+              "display": "1.1 s"
+            },
+            "cumulative-layout-shift": {
+              "value": 0.006347862520321542,
+              "display": "0.006"
+            }
+          }
+        }
+      ],
+      "median": 95
+    }
+  },
+  "criteria": {
+    "checkedAt": "2026-12-20T19:20:37.369Z",
+    "base": "http://localhost:3004",
+    "methodology": "Unweighted pass ratios within explicit mechanical criteria. Not comprehensive SEO quality, search visibility, Lighthouse performance, or Hostinger AI Readiness. Content expertise, reputation, links and field CWV require separate evidence.",
+    "scores": {
+      "Crawl and indexing": {
+        "passed": 18,
+        "total": 18,
+        "percent": 100
+      },
+      "Agent readiness": {
+        "passed": 6,
+        "total": 7,
+        "percent": 86
+      },
+      "On-page metadata": {
+        "passed": 43,
+        "total": 43,
+        "percent": 100
+      },
+      "Content structure": {
+        "passed": 14,
+        "total": 14,
+        "percent": 100
+      },
+      "Mobile foundations": {
+        "passed": 14,
+        "total": 14,
+        "percent": 100
+      },
+      "Structured data": {
+        "passed": 14,
+        "total": 14,
+        "percent": 100
+      },
+      "Images": {
+        "passed": 14,
+        "total": 14,
+        "percent": 100
+      },
+      "Security headers": {
+        "passed": 14,
+        "total": 14,
+        "percent": 100
+      },
+      "Entity verification": {
+        "passed": 0,
+        "total": 1,
+        "percent": 0
+      }
+    },
+    "checks": [
+      {
+        "category": "Crawl and indexing",
+        "name": "robots permits public crawling",
+        "pass": true
+      },
+      {
+        "category": "Crawl and indexing",
+        "name": "robots declares canonical sitemap",
+        "pass": true
+      },
+      {
+        "category": "Agent readiness",
+        "name": "AI crawlers allowed by robots",
+        "pass": true
+      },
+      {
+        "category": "Crawl and indexing",
+        "name": "sitemap lists all 14 approved pages",
+        "pass": true,
+        "detail": {
+          "count": 14
+        }
+      },
+      {
+        "category": "Crawl and indexing",
+        "name": "every URL has a valid non-future lastmod",
+        "pass": true
+      },
+      {
+        "category": "Crawl and indexing",
+        "name": "/: public HTTP 200 and indexable",
+        "pass": true
+      },
+      {
+        "category": "On-page metadata",
+        "name": "/: descriptive title",
+        "pass": true,
+        "detail": {
+          "title": "Aarysoft Technologies | Custom Software Development",
+          "length": 51
+        }
+      },
+      {
+        "category": "On-page metadata",
+        "name": "/: meta description",
+        "pass": true,
+        "detail": {
+          "length": 158
+        }
+      },
+      {
+        "category": "On-page metadata",
+        "name": "/: self canonical",
+        "pass": true
+      },
+      {
+        "category": "Content structure",
+        "name": "/: single server-rendered H1",
+        "pass": true
+      },
+      {
+        "category": "Mobile foundations",
+        "name": "/: language and responsive viewport",
+        "pass": true
+      },
+      {
+        "category": "Structured data",
+        "name": "/: parseable Organization and WebSite",
+        "pass": true
+      },
+      {
+        "category": "Images",
+        "name": "/: image alt attributes",
+        "pass": true,
+        "detail": {
+          "count": 81
+        }
+      },
+      {
+        "category": "Security headers",
+        "name": "/: security response headers",
+        "pass": true
+      },
+      {
+        "category": "Agent readiness",
+        "name": "homepage HTML under 100 KB",
+        "pass": false,
+        "detail": {
+          "bytes": 234855,
+          "approximateTokens": 58708
+        }
+      },
+      {
+        "category": "Agent readiness",
+        "name": "discovery Link header",
+        "pass": true
+      },
+      {
+        "category": "Entity verification",
+        "name": "verified Organization sameAs profiles",
+        "pass": false,
+        "detail": "Owner deferred: verified official profile URLs needed."
+      },
+      {
+        "category": "Crawl and indexing",
+        "name": "/about: public HTTP 200 and indexable",
+        "pass": true
+      },
+      {
+        "category": "On-page metadata",
+        "name": "/about: descriptive title",
+        "pass": true,
+        "detail": {
+          "title": "About Our Software Engineering Team | Aarysoft Technologies",
+          "length": 59
+        }
+      },
+      {
+        "category": "On-page metadata",
+        "name": "/about: meta description",
+        "pass": true,
+        "detail": {
+          "length": 162
+        }
+      },
+      {
+        "category": "On-page metadata",
+        "name": "/about: self canonical",
+        "pass": true
+      },
+      {
+        "category": "Content structure",
+        "name": "/about: single server-rendered H1",
+        "pass": true
+      },
+      {
+        "category": "Mobile foundations",
+        "name": "/about: language and responsive viewport",
+        "pass": true
+      },
+      {
+        "category": "Structured data",
+        "name": "/about: parseable Organization and WebSite",
+        "pass": true
+      },
+      {
+        "category": "Images",
+        "name": "/about: image alt attributes",
+        "pass": true,
+        "detail": {
+          "count": 3
+        }
+      },
+      {
+        "category": "Security headers",
+        "name": "/about: security response headers",
+        "pass": true
+      },
+      {
+        "category": "Crawl and indexing",
+        "name": "/contact: public HTTP 200 and indexable",
+        "pass": true
+      },
+      {
+        "category": "On-page metadata",
+        "name": "/contact: descriptive title",
+        "pass": true,
+        "detail": {
+          "title": "Contact Aarysoft Technologies in Surat | Aarysoft Technologies",
+          "length": 62
+        }
+      },
+      {
+        "category": "On-page metadata",
+        "name": "/contact: meta description",
+        "pass": true,
+        "detail": {
+          "length": 138
+        }
+      },
+      {
+        "category": "On-page metadata",
+        "name": "/contact: self canonical",
+        "pass": true
+      },
+      {
+        "category": "Content structure",
+        "name": "/contact: single server-rendered H1",
+        "pass": true
+      },
+      {
+        "category": "Mobile foundations",
+        "name": "/contact: language and responsive viewport",
+        "pass": true
+      },
+      {
+        "category": "Structured data",
+        "name": "/contact: parseable Organization and WebSite",
+        "pass": true
+      },
+      {
+        "category": "Images",
+        "name": "/contact: image alt attributes",
+        "pass": true,
+        "detail": {
+          "count": 3
+        }
+      },
+      {
+        "category": "Security headers",
+        "name": "/contact: security response headers",
+        "pass": true
+      },
+      {
+        "category": "Crawl and indexing",
+        "name": "/industries: public HTTP 200 and indexable",
+        "pass": true
+      },
+      {
+        "category": "On-page metadata",
+        "name": "/industries: descriptive title",
+        "pass": true,
+        "detail": {
+          "title": "Software Solutions by Industry | Aarysoft Technologies",
+          "length": 54
+        }
+      },
+      {
+        "category": "On-page metadata",
+        "name": "/industries: meta description",
+        "pass": true,
+        "detail": {
+          "length": 115
+        }
+      },
+      {
+        "category": "On-page metadata",
+        "name": "/industries: self canonical",
+        "pass": true
+      },
+      {
+        "category": "Content structure",
+        "name": "/industries: single server-rendered H1",
+        "pass": true
+      },
+      {
+        "category": "Mobile foundations",
+        "name": "/industries: language and responsive viewport",
+        "pass": true
+      },
+      {
+        "category": "Structured data",
+        "name": "/industries: parseable Organization and WebSite",
+        "pass": true
+      },
+      {
+        "category": "Images",
+        "name": "/industries: image alt attributes",
+        "pass": true,
+        "detail": {
+          "count": 15
+        }
+      },
+      {
+        "category": "Security headers",
+        "name": "/industries: security response headers",
+        "pass": true
+      },
+      {
+        "category": "Crawl and indexing",
+        "name": "/solutions: public HTTP 200 and indexable",
+        "pass": true
+      },
+      {
+        "category": "On-page metadata",
+        "name": "/solutions: descriptive title",
+        "pass": true,
+        "detail": {
+          "title": "Business Software Solutions | Aarysoft Technologies",
+          "length": 51
+        }
+      },
+      {
+        "category": "On-page metadata",
+        "name": "/solutions: meta description",
+        "pass": true,
+        "detail": {
+          "length": 170
+        }
+      },
+      {
+        "category": "On-page metadata",
+        "name": "/solutions: self canonical",
+        "pass": true
+      },
+      {
+        "category": "Content structure",
+        "name": "/solutions: single server-rendered H1",
+        "pass": true
+      },
+      {
+        "category": "Mobile foundations",
+        "name": "/solutions: language and responsive viewport",
+        "pass": true
+      },
+      {
+        "category": "Structured data",
+        "name": "/solutions: parseable Organization and WebSite",
+        "pass": true
+      },
+      {
+        "category": "Images",
+        "name": "/solutions: image alt attributes",
+        "pass": true,
+        "detail": {
+          "count": 17
+        }
+      },
+      {
+        "category": "Security headers",
+        "name": "/solutions: security response headers",
+        "pass": true
+      },
+      {
+        "category": "Crawl and indexing",
+        "name": "/services: public HTTP 200 and indexable",
+        "pass": true
+      },
+      {
+        "category": "On-page metadata",
+        "name": "/services: descriptive title",
+        "pass": true,
+        "detail": {
+          "title": "Software Development & Engineering Services | Aarysoft Technologies",
+          "length": 67
+        }
+      },
+      {
+        "category": "On-page metadata",
+        "name": "/services: meta description",
+        "pass": true,
+        "detail": {
+          "length": 159
+        }
+      },
+      {
+        "category": "On-page metadata",
+        "name": "/services: self canonical",
+        "pass": true
+      },
+      {
+        "category": "Content structure",
+        "name": "/services: single server-rendered H1",
+        "pass": true
+      },
+      {
+        "category": "Mobile foundations",
+        "name": "/services: language and responsive viewport",
+        "pass": true
+      },
+      {
+        "category": "Structured data",
+        "name": "/services: parseable Organization and WebSite",
+        "pass": true
+      },
+      {
+        "category": "Images",
+        "name": "/services: image alt attributes",
+        "pass": true,
+        "detail": {
+          "count": 35
+        }
+      },
+      {
+        "category": "Security headers",
+        "name": "/services: security response headers",
+        "pass": true
+      },
+      {
+        "category": "Crawl and indexing",
+        "name": "/services/custom-software-development: public HTTP 200 and indexable",
+        "pass": true
+      },
+      {
+        "category": "On-page metadata",
+        "name": "/services/custom-software-development: descriptive title",
+        "pass": true,
+        "detail": {
+          "title": "Custom Software Development | Aarysoft Technologies",
+          "length": 51
+        }
+      },
+      {
+        "category": "On-page metadata",
+        "name": "/services/custom-software-development: meta description",
+        "pass": true,
+        "detail": {
+          "length": 157
+        }
+      },
+      {
+        "category": "On-page metadata",
+        "name": "/services/custom-software-development: self canonical",
+        "pass": true
+      },
+      {
+        "category": "Content structure",
+        "name": "/services/custom-software-development: single server-rendered H1",
+        "pass": true
+      },
+      {
+        "category": "Mobile foundations",
+        "name": "/services/custom-software-development: language and responsive viewport",
+        "pass": true
+      },
+      {
+        "category": "Structured data",
+        "name": "/services/custom-software-development: parseable Organization and WebSite",
+        "pass": true
+      },
+      {
+        "category": "Images",
+        "name": "/services/custom-software-development: image alt attributes",
+        "pass": true,
+        "detail": {
+          "count": 11
+        }
+      },
+      {
+        "category": "Security headers",
+        "name": "/services/custom-software-development: security response headers",
+        "pass": true
+      },
+      {
+        "category": "Crawl and indexing",
+        "name": "/services/web-development: public HTTP 200 and indexable",
+        "pass": true
+      },
+      {
+        "category": "On-page metadata",
+        "name": "/services/web-development: descriptive title",
+        "pass": true,
+        "detail": {
+          "title": "Web Development | Aarysoft Technologies",
+          "length": 39
+        }
+      },
+      {
+        "category": "On-page metadata",
+        "name": "/services/web-development: meta description",
+        "pass": true,
+        "detail": {
+          "length": 121
+        }
+      },
+      {
+        "category": "On-page metadata",
+        "name": "/services/web-development: self canonical",
+        "pass": true
+      },
+      {
+        "category": "Content structure",
+        "name": "/services/web-development: single server-rendered H1",
+        "pass": true
+      },
+      {
+        "category": "Mobile foundations",
+        "name": "/services/web-development: language and responsive viewport",
+        "pass": true
+      },
+      {
+        "category": "Structured data",
+        "name": "/services/web-development: parseable Organization and WebSite",
+        "pass": true
+      },
+      {
+        "category": "Images",
+        "name": "/services/web-development: image alt attributes",
+        "pass": true,
+        "detail": {
+          "count": 10
+        }
+      },
+      {
+        "category": "Security headers",
+        "name": "/services/web-development: security response headers",
+        "pass": true
+      },
+      {
+        "category": "Crawl and indexing",
+        "name": "/services/mobile-app-development: public HTTP 200 and indexable",
+        "pass": true
+      },
+      {
+        "category": "On-page metadata",
+        "name": "/services/mobile-app-development: descriptive title",
+        "pass": true,
+        "detail": {
+          "title": "Mobile App Development | Aarysoft Technologies",
+          "length": 46
+        }
+      },
+      {
+        "category": "On-page metadata",
+        "name": "/services/mobile-app-development: meta description",
+        "pass": true,
+        "detail": {
+          "length": 120
+        }
+      },
+      {
+        "category": "On-page metadata",
+        "name": "/services/mobile-app-development: self canonical",
+        "pass": true
+      },
+      {
+        "category": "Content structure",
+        "name": "/services/mobile-app-development: single server-rendered H1",
+        "pass": true
+      },
+      {
+        "category": "Mobile foundations",
+        "name": "/services/mobile-app-development: language and responsive viewport",
+        "pass": true
+      },
+      {
+        "category": "Structured data",
+        "name": "/services/mobile-app-development: parseable Organization and WebSite",
+        "pass": true
+      },
+      {
+        "category": "Images",
+        "name": "/services/mobile-app-development: image alt attributes",
+        "pass": true,
+        "detail": {
+          "count": 8
+        }
+      },
+      {
+        "category": "Security headers",
+        "name": "/services/mobile-app-development: security response headers",
+        "pass": true
+      },
+      {
+        "category": "Crawl and indexing",
+        "name": "/services/ai-and-automation: public HTTP 200 and indexable",
+        "pass": true
+      },
+      {
+        "category": "On-page metadata",
+        "name": "/services/ai-and-automation: descriptive title",
+        "pass": true,
+        "detail": {
+          "title": "AI & Automation | Aarysoft Technologies",
+          "length": 39
+        }
+      },
+      {
+        "category": "On-page metadata",
+        "name": "/services/ai-and-automation: meta description",
+        "pass": true,
+        "detail": {
+          "length": 150
+        }
+      },
+      {
+        "category": "On-page metadata",
+        "name": "/services/ai-and-automation: self canonical",
+        "pass": true
+      },
+      {
+        "category": "Content structure",
+        "name": "/services/ai-and-automation: single server-rendered H1",
+        "pass": true
+      },
+      {
+        "category": "Mobile foundations",
+        "name": "/services/ai-and-automation: language and responsive viewport",
+        "pass": true
+      },
+      {
+        "category": "Structured data",
+        "name": "/services/ai-and-automation: parseable Organization and WebSite",
+        "pass": true
+      },
+      {
+        "category": "Images",
+        "name": "/services/ai-and-automation: image alt attributes",
+        "pass": true,
+        "detail": {
+          "count": 6
+        }
+      },
+      {
+        "category": "Security headers",
+        "name": "/services/ai-and-automation: security response headers",
+        "pass": true
+      },
+      {
+        "category": "Crawl and indexing",
+        "name": "/services/ui-ux-design: public HTTP 200 and indexable",
+        "pass": true
+      },
+      {
+        "category": "On-page metadata",
+        "name": "/services/ui-ux-design: descriptive title",
+        "pass": true,
+        "detail": {
+          "title": "UI/UX Design | Aarysoft Technologies",
+          "length": 36
+        }
+      },
+      {
+        "category": "On-page metadata",
+        "name": "/services/ui-ux-design: meta description",
+        "pass": true,
+        "detail": {
+          "length": 111
+        }
+      },
+      {
+        "category": "On-page metadata",
+        "name": "/services/ui-ux-design: self canonical",
+        "pass": true
+      },
+      {
+        "category": "Content structure",
+        "name": "/services/ui-ux-design: single server-rendered H1",
+        "pass": true
+      },
+      {
+        "category": "Mobile foundations",
+        "name": "/services/ui-ux-design: language and responsive viewport",
+        "pass": true
+      },
+      {
+        "category": "Structured data",
+        "name": "/services/ui-ux-design: parseable Organization and WebSite",
+        "pass": true
+      },
+      {
+        "category": "Images",
+        "name": "/services/ui-ux-design: image alt attributes",
+        "pass": true,
+        "detail": {
+          "count": 4
+        }
+      },
+      {
+        "category": "Security headers",
+        "name": "/services/ui-ux-design: security response headers",
+        "pass": true
+      },
+      {
+        "category": "Crawl and indexing",
+        "name": "/services/cloud-and-devops: public HTTP 200 and indexable",
+        "pass": true
+      },
+      {
+        "category": "On-page metadata",
+        "name": "/services/cloud-and-devops: descriptive title",
+        "pass": true,
+        "detail": {
+          "title": "Cloud & DevOps | Aarysoft Technologies",
+          "length": 38
+        }
+      },
+      {
+        "category": "On-page metadata",
+        "name": "/services/cloud-and-devops: meta description",
+        "pass": true,
+        "detail": {
+          "length": 116
+        }
+      },
+      {
+        "category": "On-page metadata",
+        "name": "/services/cloud-and-devops: self canonical",
+        "pass": true
+      },
+      {
+        "category": "Content structure",
+        "name": "/services/cloud-and-devops: single server-rendered H1",
+        "pass": true
+      },
+      {
+        "category": "Mobile foundations",
+        "name": "/services/cloud-and-devops: language and responsive viewport",
+        "pass": true
+      },
+      {
+        "category": "Structured data",
+        "name": "/services/cloud-and-devops: parseable Organization and WebSite",
+        "pass": true
+      },
+      {
+        "category": "Images",
+        "name": "/services/cloud-and-devops: image alt attributes",
+        "pass": true,
+        "detail": {
+          "count": 7
+        }
+      },
+      {
+        "category": "Security headers",
+        "name": "/services/cloud-and-devops: security response headers",
+        "pass": true
+      },
+      {
+        "category": "Crawl and indexing",
+        "name": "/services/erp-and-crm: public HTTP 200 and indexable",
+        "pass": true
+      },
+      {
+        "category": "On-page metadata",
+        "name": "/services/erp-and-crm: descriptive title",
+        "pass": true,
+        "detail": {
+          "title": "ERP & CRM | Aarysoft Technologies",
+          "length": 33
+        }
+      },
+      {
+        "category": "On-page metadata",
+        "name": "/services/erp-and-crm: meta description",
+        "pass": true,
+        "detail": {
+          "length": 114
+        }
+      },
+      {
+        "category": "On-page metadata",
+        "name": "/services/erp-and-crm: self canonical",
+        "pass": true
+      },
+      {
+        "category": "Content structure",
+        "name": "/services/erp-and-crm: single server-rendered H1",
+        "pass": true
+      },
+      {
+        "category": "Mobile foundations",
+        "name": "/services/erp-and-crm: language and responsive viewport",
+        "pass": true
+      },
+      {
+        "category": "Structured data",
+        "name": "/services/erp-and-crm: parseable Organization and WebSite",
+        "pass": true
+      },
+      {
+        "category": "Images",
+        "name": "/services/erp-and-crm: image alt attributes",
+        "pass": true,
+        "detail": {
+          "count": 10
+        }
+      },
+      {
+        "category": "Security headers",
+        "name": "/services/erp-and-crm: security response headers",
+        "pass": true
+      },
+      {
+        "category": "Crawl and indexing",
+        "name": "/services/api-and-system-integration: public HTTP 200 and indexable",
+        "pass": true
+      },
+      {
+        "category": "On-page metadata",
+        "name": "/services/api-and-system-integration: descriptive title",
+        "pass": true,
+        "detail": {
+          "title": "API & System Integration | Aarysoft Technologies",
+          "length": 48
+        }
+      },
+      {
+        "category": "On-page metadata",
+        "name": "/services/api-and-system-integration: meta description",
+        "pass": true,
+        "detail": {
+          "length": 132
+        }
+      },
+      {
+        "category": "On-page metadata",
+        "name": "/services/api-and-system-integration: self canonical",
+        "pass": true
+      },
+      {
+        "category": "Content structure",
+        "name": "/services/api-and-system-integration: single server-rendered H1",
+        "pass": true
+      },
+      {
+        "category": "Mobile foundations",
+        "name": "/services/api-and-system-integration: language and responsive viewport",
+        "pass": true
+      },
+      {
+        "category": "Structured data",
+        "name": "/services/api-and-system-integration: parseable Organization and WebSite",
+        "pass": true
+      },
+      {
+        "category": "Images",
+        "name": "/services/api-and-system-integration: image alt attributes",
+        "pass": true,
+        "detail": {
+          "count": 8
+        }
+      },
+      {
+        "category": "Security headers",
+        "name": "/services/api-and-system-integration: security response headers",
+        "pass": true
+      },
+      {
+        "category": "On-page metadata",
+        "name": "unique page titles",
+        "pass": true
+      },
+      {
+        "category": "Agent readiness",
+        "name": "/llms.txt: available",
+        "pass": true
+      },
+      {
+        "category": "Agent readiness",
+        "name": "/index.md: available",
+        "pass": true
+      },
+      {
+        "category": "Agent readiness",
+        "name": "/.well-known/mcp/server-card.json: available",
+        "pass": true
+      },
+      {
+        "category": "Agent readiness",
+        "name": "native WebMCP registration script available",
+        "pass": true,
+        "detail": "Runtime registration is separately exercised in the responsive browser suite."
+      }
+    ]
+  }
+}

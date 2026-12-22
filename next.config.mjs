@@ -1,5 +1,6 @@
 import { productionOrigin } from './config/production-origin.mjs';
 import { PHASE_PRODUCTION_BUILD } from 'next/constants.js';
+import { fileURLToPath } from 'node:url';
 
 const productionUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim() || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL : undefined);
 const dev = process.env.NODE_ENV === 'development';
@@ -28,6 +29,7 @@ const csp = [
 ].join('; ');
 const nextConfig = {
   output: 'standalone',
+  outputFileTracingRoot: fileURLToPath(new URL('.', import.meta.url)),
   distDir: process.env.NEXT_DIST_DIR || '.next',
   env: { NEXT_PUBLIC_SITE_URL: resolvedUrl.origin, NEXT_PUBLIC_SITE_INDEXABLE: String(indexable), NEXT_PUBLIC_GA_MEASUREMENT_ID: measurementId },
   devIndicators: false, poweredByHeader: false, compress: true, reactStrictMode: true,
@@ -57,7 +59,7 @@ const nextConfig = {
       { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=()' },
       ...(!indexable ? [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] : []),
       ...(process.env.ENABLE_HSTS === 'true' && resolvedUrl.protocol === 'https:' ? [{ key: 'Strict-Transport-Security', value: 'max-age=31536000' }] : [])
-    ] }, ...(indexable ? ['/api/:path*', '/mcp', '/.well-known/mcp/server-card.json', '/llms.txt'].map(source => ({
+    ] }, ...(indexable ? ['/api/:path*', '/mcp', '/.well-known/mcp/server-card.json', '/llms.txt', '/website-validation-2026-12-20.json'].map(source => ({
       source,
       headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
     })) : [])];

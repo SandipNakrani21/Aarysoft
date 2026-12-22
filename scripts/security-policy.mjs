@@ -1,4 +1,23 @@
-/** Vendor-patched floors verified 2026-12-17; npm audit covers later advisories. */
+/** Vendor-patched floors rechecked 2026-12-20; npm audit covers later advisories. */
+export function installedDependencyFindings(lock, readVersion, { guardedOnly = false } = {}) {
+  const findings = [];
+  for (const [location, pkg] of Object.entries(lock.packages || {})) {
+    if (!location || pkg.link) continue;
+    const guarded = ['node_modules/next', 'node_modules/@next/env'].includes(location) || location.endsWith('/semver');
+    if (guardedOnly && !guarded) continue;
+    let installed;
+    try { installed = readVersion(location); }
+    catch (error) {
+      // npm legitimately omits unsupported optional native packages.
+      if (error.code === 'ENOENT' && pkg.optional && !guarded) continue;
+      findings.push(`Cannot verify installed ${location}; run npm ci before release.`);
+      continue;
+    }
+    if (installed !== pkg.version) findings.push(`Installed ${location}@${installed} differs from locked ${pkg.version}; run npm ci first.`);
+  }
+  return findings;
+}
+
 export function dependencyPolicyFindings(lock) {
   const findings = [];
   const nextVersion = lock.packages?.['node_modules/next']?.version;
@@ -21,9 +40,17 @@ export function dependencyPolicyFindings(lock) {
 }
 
 export function auditPolicyFindings(report) {
-  if (report.error || !report.metadata?.vulnerabilities) return ['The registry audit did not return a valid vulnerability report.'];
+  if (!report || report.error || report.auditReportVersion !== 2 || !report.metadata?.vulnerabilities ||
+      !report.vulnerabilities || typeof report.vulnerabilities !== 'object' || Array.isArray(report.vulnerabilities)) {
+    return ['The registry audit did not return a valid vulnerability report.'];
+  }
   const counts = report.metadata.vulnerabilities;
-  const total = Number(counts.total);
-  if (!Number.isFinite(total)) return ['The audit vulnerability count is invalid.'];
+  const total = counts.total;
+  const severities = ['info', 'low', 'moderate', 'high', 'critical'];
+  if (![total, ...severities.map(key => counts[key])].every(value => Number.isInteger(value) && value >= 0) ||
+      severities.reduce((sum, key) => sum + counts[key], 0) !== total ||
+      (total === 0 && Object.keys(report.vulnerabilities).length !== 0)) {
+    return ['The audit vulnerability counts are invalid or inconsistent.'];
+  }
   return total > 0 ? [`Registry audit reports ${total} vulnerable dependencies; every severity must be resolved before push/build.`] : [];
 }

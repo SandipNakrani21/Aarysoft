@@ -1,0 +1,35 @@
+{
+  "build": "9zsXgHlsNjW4oeefSXRFH",
+  "qa": {
+    "startTime": "2026-12-21T18:02:36.358Z",
+    "duration": 143026.474,
+    "expected": 111,
+    "skipped": 3,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "runs": [
+    {
+      "file": "reports/skill-followup/tbt-expanded-containment-mobile-1.json",
+      "performance": 97,
+      "tbt": 184.67300000000023,
+      "accessibility": 97,
+      "benchmark": 2172
+    },
+    {
+      "file": "reports/skill-followup/tbt-expanded-containment-mobile-2.json",
+      "performance": 93,
+      "tbt": 330.0000000000002,
+      "accessibility": 97,
+      "benchmark": 2186.5
+    },
+    {
+      "file": "reports/skill-followup/tbt-expanded-containment-mobile-3.json",
+      "performance": 92,
+      "tbt": 353.5,
+      "accessibility": 97,
+      "benchmark": 1479.5
+    }
+  ],
+  "reason": "Not final acceptance: expanding content-visibility created a contrast audit regression for a dark section child overlapping estimated geometry. Scope is reverted to the three previously validated sections."
+}

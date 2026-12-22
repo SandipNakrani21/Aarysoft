@@ -1,0 +1,10 @@
+{
+  "beforeBuild": "H7af2FS6PL3CRZryzpzmd",
+  "afterBuild": "83j3knVUOdbKHdiahN1IB",
+  "htmlIdenticalApartFromBuildId": true,
+  "beforeBytes": 92650,
+  "afterBytes": 92650,
+  "mainHtmlIdentical": true,
+  "structuredDataIdentical": true,
+  "scope": "Homepage parity only, not a fresh speed measurement"
+}

@@ -1,0 +1,60 @@
+{
+  "buildId": "7Ocq-2STRUpqY-TC8K_yO",
+  "scope": "Valid fully functional intermediate build, before explicit selective-hydration boundaries; all six default runs retained, not rejected for low scores.",
+  "qa": {
+    "startTime": "2026-12-21T16:18:53.240Z",
+    "duration": 246409.585,
+    "expected": 105,
+    "skipped": 3,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "performance": {
+    "mobile": [
+      {
+        "file": "pre-selective-hydration-mobile-1.json",
+        "fetchTime": "2026-12-21T16:23:37.577Z",
+        "benchmark": 518,
+        "performance": 68,
+        "tbt": 2065
+      },
+      {
+        "file": "pre-selective-hydration-mobile-2.json",
+        "fetchTime": "2026-12-21T16:24:13.433Z",
+        "benchmark": 496,
+        "performance": 67,
+        "tbt": 5409
+      },
+      {
+        "file": "pre-selective-hydration-mobile-3.json",
+        "fetchTime": "2026-12-21T16:24:46.033Z",
+        "benchmark": 479,
+        "performance": 67,
+        "tbt": 5679.5
+      }
+    ],
+    "desktop": [
+      {
+        "file": "pre-selective-hydration-desktop-1.json",
+        "fetchTime": "2026-12-21T16:25:19.528Z",
+        "benchmark": 474.5,
+        "performance": 71,
+        "tbt": 802.5000000000001
+      },
+      {
+        "file": "pre-selective-hydration-desktop-2.json",
+        "fetchTime": "2026-12-21T16:25:54.076Z",
+        "benchmark": 472,
+        "performance": 78,
+        "tbt": 485.5
+      },
+      {
+        "file": "pre-selective-hydration-desktop-3.json",
+        "fetchTime": "2026-12-21T16:26:11.919Z",
+        "benchmark": 1420.5,
+        "performance": 100,
+        "tbt": 7
+      }
+    ]
+  }
+}

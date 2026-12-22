@@ -3,8 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import * as motion from "framer-motion/m";
-import { AnimatePresence, useReducedMotion } from "framer-motion";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { mainNav } from "@/data/navigation";
 import { site } from "@/lib/site-config";
@@ -13,14 +11,14 @@ import { TypewriterButton } from "@/components/ui/TypewriterButton";
 import { MegaMenu } from "./MegaMenu";
 import { Logo } from "@/components/ui/Logo";
 import { cn } from "@/lib/utils";
-import { EASE_OUT } from "@/lib/motion";
-import { useIntroDone } from "@/lib/intro";
+import { ReadyButton } from "@/components/ui/ReadyButton";
 
 /* Layers that can sit over the page without being its ground: the bar, loaders, the cookie notice. */
 const OVERLAYS = "header, .intro-loader, .route-loader, [aria-labelledby='cookie-title']";
 
 export function Navbar() {
   const pathname = usePathname();
+  const previousPathname = useRef(pathname);
   const [scrolled, setScrolled] = useState(false);
   /* Every page opens on the Deep Black ground, so start there and measure. */
   const [overDark, setOverDark] = useState(true);
@@ -32,9 +30,6 @@ export function Navbar() {
   const dialogRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const reduced = useReducedMotion();
-  /* The bar enters as the intro loader opens, not unseen behind it. */
-  const introDone = useIntroDone();
 
   /*
    * Two things follow the scroll position: whether the bar has elevated,
@@ -115,6 +110,10 @@ export function Navbar() {
 
   /* Close every menu whenever the route changes. */
   useEffect(() => {
+    // A replayed click can arrive before mount effects. Only navigation,
+    // not the initial effect, should close a menu the visitor just opened.
+    if (previousPathname.current === pathname) return;
+    previousPathname.current = pathname;
     setOpen(false);
     setMenu(null);
   }, [pathname]);
@@ -195,22 +194,6 @@ export function Navbar() {
   /* Light text whenever the ground behind the bar is dark, docked or not. */
   const lightText = overDark && !open;
 
-  /*
-   * First-load entrance: logo, then links in a quick stagger, then the call
-   * to action. The bar lives in the root layout, so this plays once per
-   * visit rather than on every navigation. Only the contents animate — the
-   * bar itself carries a CSS transition for docking, and driving it from
-   * script as well would make the two fight.
-   */
-  const enter = (delay: number) =>
-    reduced
-      ? {}
-      : {
-          initial: false as const,
-          animate: introDone ? { opacity: 1, y: 0 } : undefined,
-          transition: { duration: 0.6, delay, ease: EASE_OUT },
-        };
-
   return (
     <>
       <a
@@ -228,7 +211,7 @@ export function Navbar() {
        */}
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
+          "fixed inset-x-0 top-0 z-50 transition-all motion-reduce:transition-none duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
           scrolled && "pt-3 md:pt-4",
         )}
       >
@@ -242,13 +225,13 @@ export function Navbar() {
           <nav
             aria-label="Main"
             className={cn(
-              "relative flex h-[var(--nav-h)] items-center justify-between gap-4 xl:gap-6 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
+              "relative flex h-[var(--nav-h)] items-center justify-between gap-4 xl:gap-6 transition-all motion-reduce:transition-none duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
               scrolled
                 ? "nav-gloss -mx-3 rounded-full px-3 sm:-mx-5 sm:px-5 md:-mx-7 md:px-7"
                 : "border border-transparent bg-transparent",
             )}
           >
-            <motion.div {...enter(0)} className="shrink-0">
+            <div className="shrink-0">
               {/* Full lockup; a touch taller so "TECHNOLOGIES" stays legible. */}
               {/* The open mobile menu is white, so it always takes the black word. */}
               <Logo
@@ -257,16 +240,15 @@ export function Navbar() {
                 priority
                 imageClassName="h-14"
               />
-            </motion.div>
+            </div>
 
           <ul className="hidden items-center lg:flex xl:gap-1">
-            {mainNav.map((item, i) => {
+            {mainNav.map((item) => {
               const hasMenu = Boolean(item.menu);
               const expanded = menu === item.label;
               return (
-                <motion.li
+                <li
                   key={item.href}
-                  {...enter(0.1 + i * 0.04)}
                   className="relative flex items-center"
                   onMouseEnter={hasMenu ? () => openMenu(item.label) : closeMenuSoon}
                   onMouseLeave={hasMenu ? closeMenuSoon : undefined}
@@ -278,7 +260,7 @@ export function Navbar() {
                     data-text={item.label}
                     className={cn(
                       /* Slightly tighter below xl, where the bar is at its fullest. */
-                      "link-gradient relative rounded-[var(--radius-sm)] py-2 text-[1rem] font-medium xl:text-[1.125rem] transition-colors duration-200",
+                      "link-gradient relative rounded-[var(--radius-sm)] py-2 text-[1rem] font-medium xl:text-[1.125rem] transition-colors motion-reduce:transition-none duration-200",
                       hasMenu ? "pl-2 pr-0.5 xl:pl-3.5" : "px-2 xl:px-3.5",
                       /* Solid white over dark ground, solid black over light; the active page is marked by its underline. */
                       lightText ? "text-white" : "link-gradient-light text-ink-900",
@@ -286,53 +268,51 @@ export function Navbar() {
                   >
                     {item.label}
                     {isActive(item.href) && (
-                      <motion.span
-                        layoutId={reduced ? undefined : "nav-active"}
+                      <span
                         aria-hidden="true"
                         className={cn(
                           "bg-gradient-primary absolute -bottom-0.5 h-[2px] rounded-full",
                           hasMenu ? "left-2 right-0.5 xl:left-3.5" : "inset-x-2 xl:inset-x-3.5",
                         )}
-                        transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                       />
                     )}
                   </Link>
 
                   {/* The chevron is the keyboard and touch way into the menu. */}
                   {hasMenu && (
-                    <button
+                    <ReadyButton
                       type="button"
                       aria-expanded={expanded}
                       aria-controls="nav-mega"
                       aria-label={`${expanded ? "Hide" : "Show"} ${item.label} menu`}
                       onClick={() => (expanded ? setMenu(null) : openMenu(item.label))}
                       className={cn(
-                        "mr-1 inline-flex h-7 w-6 items-center justify-center rounded-md transition-colors xl:mr-2",
+                        "mr-1 inline-flex h-7 w-6 items-center justify-center rounded-md transition-colors motion-reduce:transition-none xl:mr-2",
                         lightText ? "text-white" : "text-ink-900",
                       )}
                     >
                       <ChevronDown
                         className={cn(
-                          "h-4 w-4 transition-transform duration-300",
+                          "h-4 w-4 transition-transform motion-reduce:transition-none duration-300",
                           expanded && "rotate-180",
                         )}
                         aria-hidden="true"
                       />
-                    </button>
+                    </ReadyButton>
                   )}
-                </motion.li>
+                </li>
               );
             })}
           </ul>
 
-          <motion.div {...enter(0.35)} className="flex items-center gap-2">
+          <div className="flex items-center gap-2">
             {/* Wrapper handles the breakpoint: `hidden` on the button itself
                 would lose to the `inline-flex` in the button base styles. */}
             <span className="hidden sm:block">
               <TypewriterButton variant={lightText ? "onDark" : "primary"} />
             </span>
 
-            <button
+            <ReadyButton
               type="button"
               onClick={() => setOpen((v) => !v)}
               ref={triggerRef}
@@ -340,15 +320,15 @@ export function Navbar() {
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}
               className={cn(
-                "inline-flex h-12 w-12 items-center justify-center rounded-[var(--radius-sm)] border transition-colors lg:hidden",
+                "inline-flex h-12 w-12 items-center justify-center rounded-[var(--radius-sm)] border transition-colors motion-reduce:transition-none lg:hidden",
                 lightText
                   ? "border-[rgba(193,184,255,0.3)] text-white hover:bg-white/10"
                   : "border-ink-200 text-ink-900 hover:bg-ink-100",
               )}
             >
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </button>
-          </motion.div>
+            </ReadyButton>
+          </div>
 
             {/*
              * Mega menu. It hangs from the whole bar rather than its own
@@ -356,16 +336,11 @@ export function Navbar() {
              * transparent top padding bridges the gap from the link, so the
              * pointer can travel down into the panel without closing it.
              */}
-            <AnimatePresence>
+
               {activeMenu?.menu && (
-                <motion.div
+                <div
                   key="mega"
                   id="nav-mega"
-                  /* Unfolds from its top edge; reduced motion gets a plain fade. */
-                  initial={reduced ? { opacity: 0 } : { opacity: 0, y: -6, clipPath: "inset(0% 0% 100% 0%)" }}
-                  animate={reduced ? { opacity: 1 } : { opacity: 1, y: 0, clipPath: "inset(0% 0% 0% 0%)" }}
-                  exit={reduced ? { opacity: 0 } : { opacity: 0, y: -6, clipPath: "inset(0% 0% 100% 0%)" }}
-                  transition={{ duration: 0.45, ease: EASE_OUT }}
                   onMouseEnter={cancelClose}
                   onMouseLeave={closeMenuSoon}
                   onBlur={(e) => {
@@ -378,19 +353,18 @@ export function Navbar() {
                     label={activeMenu.label}
                     href={activeMenu.href}
                     menu={activeMenu.menu}
-                    reduced={Boolean(reduced)}
                     onNavigate={() => setMenu(null)}
                   />
-                </motion.div>
+                </div>
               )}
-            </AnimatePresence>
+
           </nav>
         </div>
       </header>
 
-      <AnimatePresence>
+
         {open && (
-          <motion.div
+          <div
             id="mobile-menu"
             ref={dialogRef}
             role="dialog"
@@ -399,10 +373,6 @@ export function Navbar() {
             onClick={(event) => {
               if ((event.target as HTMLElement).closest("a")) setOpen(false);
             }}
-            initial={reduced ? { opacity: 0 } : { opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reduced ? { opacity: 0 } : { opacity: 0, y: -12 }}
-            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
             className="fixed inset-0 z-[60] flex flex-col bg-white pt-[var(--nav-h)] lg:hidden"
           >
             <button type="button" onClick={() => setOpen(false)} aria-label="Close menu" className="absolute right-4 top-4 z-10 flex h-12 w-12 items-center justify-center rounded-md border border-ink-200 text-ink-900"><X aria-hidden="true" className="h-5 w-5" /></button>
@@ -416,15 +386,8 @@ export function Navbar() {
                 {mainNav.map((item, i) => {
                   const groupOpen = mobileGroup === item.label;
                   return (
-                    <motion.li
+                    <li
                       key={item.href}
-                      initial={reduced ? false : { opacity: 0, y: 16 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{
-                        delay: reduced ? 0 : 0.06 + i * 0.045,
-                        duration: 0.5,
-                        ease: [0.16, 1, 0.3, 1],
-                      }}
                       className="border-b border-ink-200"
                     >
                       <div className="flex items-center justify-between gap-4">
@@ -442,11 +405,11 @@ export function Navbar() {
                             aria-controls={`mobile-group-${i}`}
                             aria-label={`${groupOpen ? "Hide" : "Show"} ${item.label} links`}
                             onClick={() => setMobileGroup(groupOpen ? null : item.label)}
-                            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-ink-200 text-ink-900 transition-colors hover:bg-ink-100"
+                            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-ink-200 text-ink-900 transition-colors motion-reduce:transition-none hover:bg-ink-100"
                           >
                             <ChevronDown
                               className={cn(
-                                "h-5 w-5 transition-transform duration-300",
+                                "h-5 w-5 transition-transform motion-reduce:transition-none duration-300",
                                 groupOpen && "rotate-180",
                               )}
                               aria-hidden="true"
@@ -459,14 +422,10 @@ export function Navbar() {
                         )}
                       </div>
 
-                      <AnimatePresence initial={false}>
+
                         {item.menu && groupOpen && (
-                          <motion.div
+                          <div
                             id={`mobile-group-${i}`}
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: "auto", opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: reduced ? 0 : 0.35, ease: EASE_OUT }}
                             className="overflow-hidden"
                           >
                             <ul className="grid gap-0.5 pb-4">
@@ -477,7 +436,7 @@ export function Navbar() {
                                     <Link
                                       href={sub.href}
                                       onClick={() => setOpen(false)}
-                                      className="flex items-center gap-3 rounded-[var(--radius-sm)] px-2 py-2.5 text-[1rem] text-ink-700 transition-colors hover:bg-lavender-faint hover:text-ink-900"
+                                      className="flex items-center gap-3 rounded-[var(--radius-sm)] px-2 py-2.5 text-[1rem] text-ink-700 transition-colors motion-reduce:transition-none hover:bg-lavender-faint hover:text-ink-900"
                                     >
                                       <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-sm)] bg-lavender-soft text-ink-700">
                                         <Icon className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
@@ -488,10 +447,10 @@ export function Navbar() {
                                 );
                               })}
                             </ul>
-                          </motion.div>
+                          </div>
                         )}
-                      </AnimatePresence>
-                    </motion.li>
+
+                    </li>
                   );
                 })}
               </ul>
@@ -506,9 +465,9 @@ export function Navbar() {
                 </a>
               </div>
             </div>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
+
     </>
   );
 }

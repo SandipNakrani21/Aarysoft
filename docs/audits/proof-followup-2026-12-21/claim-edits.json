@@ -1,0 +1,153 @@
+{
+  "scope": "Conditional service guidance and scoped delivery goals; no client results or credentials invented",
+  "edits": [
+    {
+      "before": "Off-the-shelf tools force your process into someone else's model. We engineer systems that fit the way your teams already operate, then scale with them.",
+      "after": "An existing product may not fit every workflow. We assess configuration and integration options before proposing a custom system for the requirements that remain."
+    },
+    {
+      "before": "Growing companies outgrow their tools. Work moves into spreadsheets, manual handoffs multiply, and nobody trusts the numbers.",
+      "after": "When existing tools no longer support a workflow, teams may move work into spreadsheets and manual handoffs. Map these exceptions before deciding whether to configure, integrate or build."
+    },
+    {
+      "before": "Most business websites are slow, hard to update and invisible to search. Every one of those costs revenue.",
+      "after": "A business website can be difficult to use when content loads slowly, forms fail or updates are hard to publish. Check the affected user journeys and evidence before deciding which changes matter."
+    },
+    {
+      "before": "Many business apps are a website in a shell. They feel slow, ignore platform conventions, and get deleted.",
+      "after": "A mobile app can frustrate users when navigation is unfamiliar, essential tasks need an unavailable connection or failures are hard to diagnose. Test these scenarios with the intended users and devices."
+    },
+    {
+      "before": "AI pilots stall because they start with the technology instead of a process that costs real time or money.",
+      "after": "An AI pilot can be difficult to evaluate if it lacks an agreed workflow, representative data or a baseline. Define those before choosing a model."
+    },
+    {
+      "before": "Complex products accumulate screens. Without a system, every new feature makes the last one harder to find.",
+      "after": "As features accumulate, navigation and interaction patterns can become inconsistent. Test important tasks with intended users rather than assuming the screen structure is clear."
+    },
+    {
+      "before": "Manual deployments and unclear environments turn every release into an incident waiting to happen.",
+      "after": "Manual deployments and different environments can make releases harder to reproduce, diagnose or recover. Document failure and rollback cases before automating the process."
+    },
+    {
+      "before": "Departments adopt their own tools. The data diverges, reconciliation becomes a job, and reporting becomes an argument.",
+      "after": "Separate departmental tools can hold conflicting customer, order or inventory records. Map reconciliation work and reporting dependencies before choosing a migration."
+    },
+    {
+      "before": "Point-to-point integrations accumulate quietly until nobody can change anything without breaking something else.",
+      "after": "Point-to-point connections can become difficult to maintain when dependencies and failure handling are undocumented. Identify which changes affect consumers before altering a contract."
+    },
+    {
+      "before": "Web Experiences That Load Fast and Convert Better.",
+      "after": "Web Development for Performance, Accessibility and Search."
+    },
+    {
+      "before": "A good mobile app respects the platform, works offline, and does one job exceptionally well. We build for that standard.",
+      "after": "Choose platform conventions, offline requirements and the app's core task before deciding on a shared or native implementation."
+    },
+    {
+      "before": "The value of AI is not the model. It is the workflow you can remove, the answer you can get in seconds, and the decision you can make with confidence.",
+      "after": "Start with a bounded workflow and a measurable baseline. Assess whether automation or an AI-assisted step can help, then evaluate quality, latency, cost and human oversight."
+    },
+    {
+      "before": "Good design is not decoration. It is the difference between a tool people avoid and one they rely on every day.",
+      "after": "Design starts with the tasks people need to complete. Research, prototypes and accessibility checks help test whether an interface supports those tasks."
+    },
+    {
+      "before": "Releases should be uneventful. We build the pipelines, environments and monitoring that make deployment a non-event.",
+      "after": "Define repeatable deployments, environment configuration and observability around the availability and recovery needs of the application."
+    },
+    {
+      "before": "Most operational pain is not inside a system. It is in the gap between two of them, currently bridged by a person and a spreadsheet.",
+      "after": "When teams move information between systems by hand, start by mapping records, owners and failure cases. An integration needs maintainable contracts and clear operating responsibilities."
+    },
+    {
+      "before": "Modular architecture so features ship without regressions",
+      "after": "Modular architecture with automated regression checks"
+    },
+    {
+      "before": "Clean architecture keeps the cost of change flat as you grow.",
+      "after": "Document architecture decisions against expected maintenance, licensing and change costs."
+    },
+    {
+      "before": "Lower long-term cost",
+      "after": "Understand long-term cost"
+    },
+    {
+      "before": "Full source code, documentation and handover. No lock-in.",
+      "after": "Agree source-code ownership, third-party licence terms, documentation and handover in the contract."
+    },
+    {
+      "before": "You own it",
+      "after": "Clear ownership"
+    },
+    {
+      "before": "Designed for the load and team size you expect in three years.",
+      "after": "Agree expected workloads, growth assumptions and capacity tests before delivery."
+    },
+    {
+      "before": "Your team edits content without a release cycle.",
+      "after": "Define who can edit which content and whether publication needs a deployment."
+    },
+    {
+      "before": "Tested across the full range of real devices.",
+      "after": "Validate the browser and device matrix agreed for the project."
+    },
+    {
+      "before": "Works everywhere",
+      "after": "Agreed device coverage"
+    },
+    {
+      "before": "Useful even when the connection is not.",
+      "after": "Specify which tasks and records remain available offline and test conflict recovery."
+    },
+    {
+      "before": "Automated pipelines remove release-day risk.",
+      "after": "Use automated checks and a documented release process; allow for store review and operational failures."
+    },
+    {
+      "before": "Hours of repetitive work removed every week.",
+      "after": "Compare representative tasks with the baseline, including review, exception handling and rework."
+    },
+    {
+      "before": "Time returned",
+      "after": "Measure time spent"
+    },
+    {
+      "before": "Answers in seconds",
+      "after": "Test knowledge retrieval"
+    },
+    {
+      "before": "Institutional knowledge becomes searchable.",
+      "after": "Evaluate whether answers are supported by the documents users are allowed to access."
+    },
+    {
+      "before": "Interfaces people understand without a manual.",
+      "after": "Check whether intended users can complete priority tasks with agreed support."
+    },
+    {
+      "before": "We define infrastructure as code, automate the path to production, and instrument the system so you see problems first.",
+      "after": "Define infrastructure and release configuration in version control, automate guarded steps and agree observability, alerting and operating ownership."
+    },
+    {
+      "before": "Consistent environments remove a whole class of failure.",
+      "after": "Check configuration differences and test failure and recovery paths; incidents remain possible."
+    },
+    {
+      "before": "We model the business properly, migrate data carefully, and roll out in stages so operations never stop.",
+      "after": "Agree a shared data model, validate migration records and plan phased cutovers with business owners. Define acceptable downtime and test the fallback rather than promising uninterrupted operations."
+    },
+    {
+      "before": "Idempotent operations and automatic retry with backoff",
+      "after": "Idempotency where supported; retries based on the provider's contract"
+    },
+    {
+      "before": "Dead-letter handling so nothing disappears silently",
+      "after": "Exception queues with reconciliation and documented recovery"
+    },
+    {
+      "before": "Problems alert your team, not your customers.",
+      "after": "Route failed operations to agreed monitoring or exception handling with a responsible operating role."
+    }
+  ]
+}

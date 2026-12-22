@@ -28,16 +28,45 @@ export function SmoothScroll() {
     return () => document.removeEventListener("click", onClick);
   }, []);
   useEffect(() => {
-    let frame = requestAnimationFrame(() => {
+    if (!location.hash) return;
+    let frame = 0;
+    const applyHash = () => {
+      if (!location.hash) return true;
+      try {
+        const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (!target) return false;
+        if (document.activeElement !== target && (!document.activeElement || document.activeElement === document.body)) {
+          focusTarget(target, false);
+        }
+      } catch { /* Ignore malformed hashes. */ }
+      return true;
+    };
+    // A client-navigation target may arrive in a later Suspense commit.
+    const schedule = () => {
+      if (frame) return;
       frame = requestAnimationFrame(() => {
-        if (!location.hash) return;
-        try {
-          const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-          if (target) focusTarget(target, false);
-        } catch { /* Ignore malformed hashes. */ }
+        frame = requestAnimationFrame(() => {
+          frame = 0;
+          applyHash();
+        });
       });
-    });
-    return () => cancelAnimationFrame(frame);
+    };
+    const observer = new MutationObserver(schedule);
+    observer.observe(document.body, { childList: true, subtree: true });
+    // A deferred section can replace the initially focused server node.
+    // Follow those commits until the visitor takes control; never move focus
+    // back after they click or use the keyboard elsewhere.
+    const stop = () => { cancelAnimationFrame(frame); observer.disconnect(); };
+    document.addEventListener("pointerdown", stop, { once: true });
+    document.addEventListener("keydown", stop, { once: true });
+    document.addEventListener("wheel", stop, { once: true, passive: true });
+    schedule();
+    return () => {
+      stop();
+      document.removeEventListener("pointerdown", stop);
+      document.removeEventListener("keydown", stop);
+      document.removeEventListener("wheel", stop);
+    };
   }, [pathname]);
   return null;
 }

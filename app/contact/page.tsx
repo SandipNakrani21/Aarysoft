@@ -1,7 +1,7 @@
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { WhatsAppIcon } from "@/components/ui/BrandIcons";
 import { site } from "@/lib/site-config";
-import { buildMetadata, breadcrumbSchema, faqSchema } from "@/lib/seo";
+import { buildMetadata, breadcrumbSchema, faqSchema, organizationPageSchema } from "@/lib/seo";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHero } from "@/components/sections/PageHero";
 import { Section, SectionHeading } from "@/components/ui/Section";
@@ -12,14 +12,19 @@ import { ContactForm } from "@/components/forms/ContactForm";
 import { Card, CardContent } from "@/components/shadcn/card";
 
 export const metadata = buildMetadata({
-  title: "Contact Aarysoft Technologies in Surat",
+  title: "Contact Our Surat Team",
   description:
-    `Start a project with ${site.name}. Send a short brief and we will come back with an honest view of scope, approach and timelines.`,
+    `Contact ${site.name} in Surat, India for software, web, mobile and AI projects. Share your brief and arrange a project discussion.`,
   path: "/contact",
   keywords: ["contact software company", "start a project", "software development enquiry"],
 });
 
 const faqs = [
+  {
+    question: "Does 24/7 enquiry availability mean the Surat office is open all day?",
+    answer:
+      "24/7 refers to when you can send an enquiry. It is not a promise of round-the-clock office staffing or an immediate response. Call or email before travelling to confirm the location details and agree a meeting time.",
+  },
   {
     question: "What happens after I send an enquiry?",
     answer:
@@ -43,7 +48,7 @@ const faqs = [
   {
     question: "Do you work with clients outside India?",
     answer:
-      "Yes. We work with clients internationally and arrange overlap hours with your team's working day.",
+      `Yes. We work remotely with teams in ${site.internationalTeams.join(", ")}. Meeting times and working-hour overlap are agreed with your team; these locations are not presented as additional Aarysoft offices.`,
   },
 ];
 
@@ -87,6 +92,7 @@ export default function ContactPage() {
   return (
     <>
       <JsonLd data={breadcrumbSchema([{ name: "Contact", path: "/contact" }])} />
+      <JsonLd data={organizationPageSchema("ContactPage", `Contact ${site.name} in Surat`, "/contact")} />
       <JsonLd data={faqSchema(faqs)} />
 
       <PageHero
@@ -96,6 +102,15 @@ export default function ContactPage() {
         description="Tell us what you are trying to achieve. We will come back with an honest view of the scope, the approach and where the risks are."
         breadcrumb={[{ name: "Contact", href: "/contact" }]}
       />
+
+      <Section compact id="location-and-delivery">
+        <div className="container-x max-w-5xl">
+          <h2 className="fluid-h3 text-ink-900">Based in Surat, working with international teams</h2>
+          <p className="mt-5 text-lg leading-relaxed text-ink-700">Our published business address is {site.contact.location}, India. We work remotely with teams in {site.internationalTeams.slice(0, -1).join(", ")} and {site.internationalTeams.at(-1)}; project meeting times and working-hour overlap are agreed with your team.</p>
+          <p className="mt-4 text-lg leading-relaxed text-ink-700">You can send an enquiry {site.contact.enquiryHours}. Enquiry hours describe when you can contact us, rather than a guaranteed response time or round-the-clock project staffing. The form below prepares an email draft; send it through your email app to deliver your enquiry.</p>
+          <p className="mt-4 text-lg leading-relaxed text-ink-700"><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${site.contact.location}, India`)}`} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Search our published Surat address on Google Maps</a>. This opens an address search. Call or email before travelling to confirm location details and arrange a meeting.</p>
+        </div>
+      </Section>
 
       <Section compact className="pt-0">
         <div className="container-x">

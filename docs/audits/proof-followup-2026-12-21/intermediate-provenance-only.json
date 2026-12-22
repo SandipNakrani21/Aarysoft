@@ -1,0 +1,331 @@
+{
+  "recordedAt": "2026-12-21T18:31:26.464Z",
+  "branch": "Dev",
+  "beforeBuild": "H7af2FS6PL3CRZryzpzmd",
+  "afterBuild": "NWjb3syt2YW-jJKenh7lG",
+  "pushed": false,
+  "deployed": false,
+  "scope": "Four evidence-based onsite categories across14 approved search URLs; eight service provenance panels and schemas. No SEO vendor scores.",
+  "method": "Same frozen weights and evidence criteria as the preceding accepted audit. All remaining failed criteria depend on owner/independent proof. Source attribution was already credited, so clearer presentation does not receive duplicate points.",
+  "scores": [
+    {
+      "category": "Content / E-E-A-T evidence",
+      "before": 42.5,
+      "after": 42.5
+    },
+    {
+      "category": "AEO readiness",
+      "before": 95,
+      "after": 95
+    },
+    {
+      "category": "GEO readiness",
+      "before": 90,
+      "after": 90
+    },
+    {
+      "category": "Local / International readiness",
+      "before": 85,
+      "after": 85
+    }
+  ],
+  "servicePages": [
+    {
+      "path": "/services/custom-software-development",
+      "author": {
+        "@id": "https://aarysoft.com/#organization"
+      },
+      "dateModified": "2026-12-21",
+      "citation": [
+        {
+          "@type": "CreativeWork",
+          "name": "Microsoft: application architecture fundamentals",
+          "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/"
+        }
+      ]
+    },
+    {
+      "path": "/services/web-development",
+      "author": {
+        "@id": "https://aarysoft.com/#organization"
+      },
+      "dateModified": "2026-12-21",
+      "citation": [
+        {
+          "@type": "CreativeWork",
+          "name": "W3C WAI: accessible forms",
+          "url": "https://www.w3.org/WAI/tutorials/forms/"
+        }
+      ]
+    },
+    {
+      "path": "/services/mobile-app-development",
+      "author": {
+        "@id": "https://aarysoft.com/#organization"
+      },
+      "dateModified": "2026-12-21",
+      "citation": [
+        {
+          "@type": "CreativeWork",
+          "name": "Android Developers: offline-first architecture",
+          "url": "https://developer.android.com/topic/architecture/data-layer/offline-first"
+        }
+      ]
+    },
+    {
+      "path": "/services/ai-and-automation",
+      "author": {
+        "@id": "https://aarysoft.com/#organization"
+      },
+      "dateModified": "2026-12-21",
+      "citation": [
+        {
+          "@type": "CreativeWork",
+          "name": "NIST: AI Risk Management Framework 1.0",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf"
+        }
+      ]
+    },
+    {
+      "path": "/services/ui-ux-design",
+      "author": {
+        "@id": "https://aarysoft.com/#organization"
+      },
+      "dateModified": "2026-12-21",
+      "citation": [
+        {
+          "@type": "CreativeWork",
+          "name": "W3C WAI: involving users in evaluation",
+          "url": "https://www.w3.org/WAI/test-evaluate/involving-users/"
+        }
+      ]
+    },
+    {
+      "path": "/services/cloud-and-devops",
+      "author": {
+        "@id": "https://aarysoft.com/#organization"
+      },
+      "dateModified": "2026-12-21",
+      "citation": [
+        {
+          "@type": "CreativeWork",
+          "name": "AWS: operational excellence",
+          "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/operational-excellence.html"
+        }
+      ]
+    },
+    {
+      "path": "/services/erp-and-crm",
+      "author": {
+        "@id": "https://aarysoft.com/#organization"
+      },
+      "dateModified": "2026-12-21",
+      "citation": [
+        {
+          "@type": "CreativeWork",
+          "name": "Microsoft: data management in implementation projects",
+          "url": "https://learn.microsoft.com/en-us/dynamics365/guidance/implementation-guide/data-management"
+        }
+      ]
+    },
+    {
+      "path": "/services/api-and-system-integration",
+      "author": {
+        "@id": "https://aarysoft.com/#organization"
+      },
+      "dateModified": "2026-12-21",
+      "citation": [
+        {
+          "@type": "CreativeWork",
+          "name": "IETF RFC 9110: idempotent methods",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2"
+        }
+      ]
+    }
+  ],
+  "qa": {
+    "startTime": "2026-12-21T18:27:21.879Z",
+    "duration": 158476.084,
+    "expected": 111,
+    "skipped": 3,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "httpTestsPassed": 13,
+  "unitTestsPassed": 12,
+  "dependencySecurity": {
+    "checkedAt": "2026-12-21T18:31:26.310Z",
+    "lockfileSha256": "78a782acb90620e0f874af7ef8e3369a25cda6c1f04adf7e8d1c5ccdc0031f8d",
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    }
+  },
+  "homepage": {
+    "beforeBuild": "H7af2FS6PL3CRZryzpzmd",
+    "afterBuild": "NWjb3syt2YW-jJKenh7lG",
+    "htmlIdenticalApartFromBuildId": false,
+    "beforeBytes": 92650,
+    "afterBytes": 92650,
+    "scope": "Homepage only. This verifies source/asset parity; it is not a fresh speed measurement.",
+    "mainHtmlIdentical": true,
+    "structuredDataIdentical": true,
+    "initialAssetsByteIdentical": true,
+    "initialAssetCount": 10,
+    "speedRetested": false,
+    "previousMeasuredMobileMedian": 99,
+    "previousMeasuredDesktopMedian": 100
+  },
+  "remaining": {
+    "eeat": [
+      {
+        "name": "Experience",
+        "weight": 20,
+        "score": 10,
+        "gaps": [
+          {
+            "criterion": "First-hand publisher identity tied to actual involvement",
+            "current": false
+          },
+          {
+            "criterion": "Approved specific real client case",
+            "current": false
+          },
+          {
+            "criterion": "Published verifiable before/after outcomes",
+            "current": false
+          }
+        ]
+      },
+      {
+        "name": "Expertise",
+        "weight": 25,
+        "score": 12.5,
+        "gaps": [
+          {
+            "criterion": "Named relevant credentials",
+            "current": false
+          },
+          {
+            "criterion": "Claims supported by sources",
+            "current": 0.5
+          },
+          {
+            "criterion": "Current technical understanding demonstrably evidenced",
+            "current": 0.5
+          },
+          {
+            "criterion": "Named byline with credentials",
+            "current": false
+          }
+        ]
+      },
+      {
+        "name": "Authority",
+        "weight": 25,
+        "score": 0,
+        "gaps": [
+          {
+            "criterion": "Onsite evidence of independent niche recognition",
+            "current": false
+          },
+          {
+            "criterion": "Evidence author is externally recognized",
+            "current": false
+          },
+          {
+            "criterion": "Verifiable authoritative inbound citations displayed",
+            "current": false
+          },
+          {
+            "criterion": "Verified awards/certifications",
+            "current": false
+          },
+          {
+            "criterion": "Established approved topic publication history",
+            "current": false
+          },
+          {
+            "criterion": "Reputable media references",
+            "current": false
+          },
+          {
+            "criterion": "Verifiable professional affiliation",
+            "current": false
+          }
+        ]
+      },
+      {
+        "name": "Trust",
+        "weight": 30,
+        "score": 20,
+        "gaps": [
+          {
+            "criterion": "Substantiation of company outcome/scale figures",
+            "current": false
+          },
+          {
+            "criterion": "Approved real reviews/testimonials",
+            "current": false
+          }
+        ]
+      }
+    ],
+    "aeo": [
+      {
+        "name": "Attributable answer ownership and expertise",
+        "weight": 10,
+        "before": 0.5,
+        "after": 0.5,
+        "evidence": "Organization attribution present, named credentialed reviewer absent"
+      }
+    ],
+    "geo": [
+      {
+        "id": "G16",
+        "name": "Named expert identity with substantiated credentials",
+        "weight": 5,
+        "baseline": 0,
+        "after": 0
+      },
+      {
+        "id": "G17",
+        "name": "Verified external entity profile linkage",
+        "weight": 5,
+        "baseline": 0,
+        "evidence": "sameAs explicitly owner-deferred",
+        "after": 0
+      }
+    ],
+    "local": [
+      {
+        "id": "L4",
+        "name": "Complete verified region and postal address",
+        "weight": 5,
+        "baseline": 0,
+        "after": 0
+      },
+      {
+        "id": "L14",
+        "name": "Authentic attributable office/team location photographs",
+        "weight": 5,
+        "baseline": 0,
+        "after": 0
+      },
+      {
+        "id": "L15",
+        "name": "Verified Google Business Profile link on site",
+        "weight": 5,
+        "baseline": 0,
+        "after": 0
+      }
+    ]
+  },
+  "sameAs": "Owner-deferred; no Person, credential, review, profile, postcode, coordinates or office photograph invented.",
+  "ownerChecklist": "OWNER_PROOF_REQUIRED.md",
+  "actualHostingerScore": null
+}

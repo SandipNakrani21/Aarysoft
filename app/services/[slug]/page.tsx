@@ -4,6 +4,11 @@ import { notFound } from "next/navigation";
 import { ArrowRight, Check } from "lucide-react";
 import { getService, services } from "@/data/services";
 import { contentLinks } from "@/data/content-links";
+import { serviceGuidance } from "@/data/service-guidance";
+import { serviceExamples } from "@/data/service-examples";
+import { serviceSummaries } from "@/data/service-summaries";
+import { contentRevisions } from "@/data/content-revisions";
+import { site } from "@/lib/site-config";
 import { posts } from "@/data/insights";
 import { caseStudies } from "@/data/work";
 import {
@@ -11,6 +16,7 @@ import {
   breadcrumbSchema,
   faqSchema,
   serviceSchema,
+  serviceGuidancePageSchema,
 } from "@/lib/seo";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { splitIntoTwoLines } from "@/lib/utils";
@@ -24,6 +30,7 @@ import { Accordion } from "@/components/ui/Accordion";
 import { ProcessSection } from "@/components/sections/ProcessSection";
 import { CtaSection } from "@/components/sections/CtaSection";
 import styles from "./ServiceContent.module.css";
+import { GuidanceSources } from "@/components/sections/GuidanceSources";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -39,7 +46,7 @@ export async function generateMetadata({ params }: Params) {
 
   return buildMetadata({
     title: service.title,
-    description: service.hero.intro,
+    description: serviceSummaries[slug]?.description ?? service.hero.intro,
     path: `/services/${service.slug}`,
     keywords: [service.title.toLowerCase(), ...service.technology.map((t) => t.toLowerCase())],
   });
@@ -56,6 +63,8 @@ export default async function ServicePage({ params }: Params) {
   const links = contentLinks.find((item) => item.service === slug);
   const guides = posts.filter((post) => links?.articles?.includes(post.slug));
   const demo = caseStudies.find((project) => project.slug === links?.demo);
+  const guidance = serviceGuidance[slug];
+  const example = serviceExamples[slug];
 
   return (
     <>
@@ -63,6 +72,7 @@ export default async function ServicePage({ params }: Params) {
         data={serviceSchema(service.title, service.hero.intro, `/services/${service.slug}`)}
       />
       <JsonLd data={faqSchema(service.faqs)} />
+      {example && <JsonLd data={serviceGuidancePageSchema(service.title, `/services/${slug}`, contentRevisions[`/services/${slug}`], example.reference)} />}
       <JsonLd
         data={breadcrumbSchema([
           { name: "Services", path: "/services" },
@@ -73,12 +83,14 @@ export default async function ServicePage({ params }: Params) {
       <PageHero
         eyebrow="Services"
         lines={splitIntoTwoLines(service.title)}
-        description={`${service.hero.headline} ${service.hero.intro}`}
+        description={serviceSummaries[slug]?.definition ?? `${service.hero.headline} ${service.hero.intro}`}
         breadcrumb={[
           { name: "Services", href: "/services" },
           { name: service.title, href: `/services/${service.slug}` },
         ]}
       >
+        <p className="mt-5 max-w-3xl text-lg leading-relaxed text-ink-300">{service.hero.headline} {service.hero.intro}</p>
+        <p className="mt-5 text-sm text-ink-300">Updated <time dateTime={contentRevisions[`/services/${slug}`]}>{contentRevisions[`/services/${slug}`]}</time> · Planning guidance from <a href="/about#editorial-approach" className="underline underline-offset-4">{site.name}</a>. <a href="#guidance-sources" className="underline underline-offset-4">Sources and scope</a></p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <ButtonLink href="/contact" prefetch={false} variant="onDark" size="lg">
             Start a Project
@@ -89,6 +101,7 @@ export default async function ServicePage({ params }: Params) {
           </ButtonLink>
         </div>
       </PageHero>
+      {example && <GuidanceSources updated={contentRevisions[`/services/${slug}`]} reference={example.reference} />}
 
       {/* Problem / Solution */}
       <Section tone="surface">
@@ -161,7 +174,7 @@ export default async function ServicePage({ params }: Params) {
         <div className="container-x">
           <SectionHeading
             eyebrow="Capabilities"
-            lines={["What This Service", "Actually Covers."]}
+            lines={[`What does ${service.title}`, "include?"]}
             description="The specific work included, so you can see where this service starts and where it hands over."
             className="max-w-3xl"
           />
@@ -193,7 +206,7 @@ export default async function ServicePage({ params }: Params) {
             <div className="md:col-span-4">
               <SectionHeading
                 eyebrow="Technology"
-                lines={["The Tools", "We Use."]}
+                lines={["Which technologies", "can support this service?"]}
                 as="h2"
                 description="Chosen for support horizons and hiring pools, not novelty."
               />
@@ -230,8 +243,8 @@ export default async function ServicePage({ params }: Params) {
         <div className="container-x">
           <SectionHeading
             eyebrow="Benefits"
-            lines={["What You Get", "Out of It."]}
-            description="The outcomes this work is measured against once it is live and people are relying on it."
+            lines={["What should the", "delivery achieve?"]}
+            description="Use these as goals to validate against your requirements, baseline and agreed acceptance checks. They are not guaranteed results or evidence of past client outcomes."
             className="max-w-3xl"
           />
 
@@ -257,6 +270,35 @@ export default async function ServicePage({ params }: Params) {
           </ul>
         </div>
       </Section>
+
+      {guidance && <Section id="project-fit" tone="surface" compact>
+        <div className="container-x max-w-5xl">
+          <h2 className="fluid-h3 text-ink-900">Is {service.title} right for your project?</h2>
+          <dl className="mt-6 grid gap-6 md:grid-cols-2">
+            {[
+              ["A good fit when", guidance.fit],
+              ["Consider an alternative when", guidance.alternative],
+              ["Bring to discovery", guidance.discovery],
+              ["Agree how success will be tested", guidance.acceptance],
+            ].map(([label, text]) => <div key={label} className="border-t border-ink-200 pt-4">
+              <dt className="text-xl font-semibold text-ink-900">{label}</dt>
+              <dd className="mt-3 text-lg leading-relaxed text-ink-700">{text}</dd>
+            </div>)}
+          </dl>
+          <p className="mt-6 text-base leading-relaxed text-ink-500">Planning guidance from {site.name}. Scope, cost and acceptance criteria depend on your requirements; these examples are not measured client outcomes. <Link href="/about#editorial-approach" className="underline underline-offset-4">How we describe our work</Link>.</p>
+          {example && <article className="mt-10 border-t border-ink-200 pt-8" aria-label="Illustrative planning example">
+            <h3 className="text-2xl font-semibold text-ink-900">{example.title}</h3>
+            <p className="mt-3 text-base text-ink-500">Illustrative planning example, not a client case study or a reported outcome.</p>
+            <dl className="mt-6 space-y-5">
+              {[["Starting point", example.context], ["Proposed approach", example.approach], ["Acceptance checks", example.validation], ["Handover", example.handover]].map(([label, text]) => <div key={label}>
+                <dt className="text-lg font-semibold text-ink-900">{label}</dt>
+                <dd className="mt-2 text-lg leading-relaxed text-ink-700">{text}</dd>
+              </div>)}
+            </dl>
+            <p className="mt-6 text-base leading-relaxed text-ink-700">Primary technical reference: <a href={example.reference.href} className="underline underline-offset-4">{example.reference.title}</a>. This reference explains relevant engineering principles; it is not an endorsement of {site.shortName}.</p>
+          </article>}
+        </div>
+      </Section>}
 
       {/* FAQ */}
       <Section tone="surface" id="faq">

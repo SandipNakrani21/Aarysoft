@@ -1,5 +1,36 @@
 import { expect, test } from "@playwright/test";
 
+test("consent is visible before hydration and saved choices never flash", async ({ browser, viewport }) => {
+  for (const saved of [null, "declined", "accepted"]) {
+    const context = await browser.newContext({ viewport, baseURL: process.env.TEST_BASE_URL || "http://localhost:3004" });
+    try {
+      if (saved) await context.addInitScript(value => localStorage.setItem("aarysoft-analytics-consent-v1", value), saved);
+      // Prove the head/SSR behavior without relying on React mounting it later.
+      await context.route("**/_next/static/chunks/**", route => route.abort());
+      const analyticsRequests: string[] = [];
+      await context.route("https://**/*", route => { analyticsRequests.push(route.request().url()); return route.abort(); });
+      const page = await context.newPage();
+      await page.goto("/contact", { waitUntil: "domcontentloaded" });
+      const settings = page.getByRole("button", { name: "Cookie settings" });
+      test.skip(await settings.count() === 0, "This build has no analytics configuration");
+      const notice = page.locator("#cookie-notice");
+      await expect(notice).toHaveCount(1);
+      if (saved) {
+        await expect(notice).toBeHidden();
+      } else {
+        await expect(notice).toBeVisible();
+        await expect(notice).toBeInViewport();
+        await expect(notice.getByRole("button", { name: "Allow analytics" })).toBeDisabled();
+        await expect(notice.getByRole("button", { name: "Decline", exact: true })).toBeDisabled();
+      }
+      await expect(page.locator("#aarysoft-ga4")).toHaveCount(0);
+      expect(analyticsRequests).toEqual([]);
+    } finally {
+      await context.close();
+    }
+  }
+});
+
 test("GA4 loads after opt-in and stops when consent is withdrawn", async ({ page }) => {
   const tagRequests: string[] = [];
   await page.route("https://**/*", async (route) => {
@@ -17,6 +48,8 @@ test("GA4 loads after opt-in and stops when consent is withdrawn", async ({ page
   test.skip(await settings.count() === 0, "This build has no analytics configuration");
   const notice = page.getByRole("region", { name: "Analytics cookies" });
   await expect(notice).toBeVisible();
+  await expect(notice).toBeInViewport();
+  expect(await page.evaluate(() => scrollY)).toBe(0);
   expect(tagRequests).toEqual([]);
 
   await notice.getByRole("button", { name: "Decline" }).click();

@@ -44,11 +44,11 @@ export const services: Service[] = [
       eyebrow: "Custom Software",
       headline: "Software Built Around How Your Business Actually Works.",
       intro:
-        "Off-the-shelf tools force your process into someone else's model. We engineer systems that fit the way your teams already operate, then scale with them.",
+        "An existing product may not fit every workflow. We assess configuration and integration options before proposing a custom system for the requirements that remain.",
     },
     problem: {
       title: "The problem",
-      body: "Growing companies outgrow their tools. Work moves into spreadsheets, manual handoffs multiply, and nobody trusts the numbers.",
+      body: "When existing tools no longer support a workflow, teams may move work into spreadsheets and manual handoffs. Map these exceptions before deciding whether to configure, integrate or build.",
       points: [
         "Critical processes live in spreadsheets and email threads",
         "Disconnected tools create duplicate, conflicting data",
@@ -62,7 +62,7 @@ export const services: Service[] = [
       points: [
         "Discovery workshops that surface the real constraints",
         "A domain model your team recognises and can reason about",
-        "Modular architecture so features ship without regressions",
+        "Modular architecture with automated regression checks",
         "Automated tests and CI from the first sprint, not the last",
       ],
     },
@@ -87,9 +87,9 @@ export const services: Service[] = [
     technology: [".NET", "ASP.NET Core", "Node.js", "TypeScript", "PostgreSQL", "SQL Server", "Docker", "Azure"],
     benefits: [
       { title: "Fits your process", description: "The software adapts to your business, not the reverse." },
-      { title: "Lower long-term cost", description: "Clean architecture keeps the cost of change flat as you grow." },
-      { title: "You own it", description: "Full source code, documentation and handover. No lock-in." },
-      { title: "Built to scale", description: "Designed for the load and team size you expect in three years." },
+      { title: "Understand long-term cost", description: "Document architecture decisions against expected maintenance, licensing and change costs." },
+      { title: "Clear ownership", description: "Agree source-code ownership, third-party licence terms, documentation and handover in the contract." },
+      { title: "Built to scale", description: "Agree expected workloads, growth assumptions and capacity tests before delivery." },
     ],
     faqs: [
       {
@@ -117,13 +117,13 @@ export const services: Service[] = [
     icon: Layers,
     hero: {
       eyebrow: "Web Development",
-      headline: "Web Experiences That Load Fast and Convert Better.",
+      headline: "Web Development for Performance, Accessibility and Search.",
       intro:
         "Performance, accessibility and search visibility are engineering decisions. We treat them that way from the first commit.",
     },
     problem: {
       title: "The problem",
-      body: "Most business websites are slow, hard to update and invisible to search. Every one of those costs revenue.",
+      body: "A business website can be difficult to use when content loads slowly, forms fail or updates are hard to publish. Check the affected user journeys and evidence before deciding which changes matter.",
       points: [
         "Slow pages lose visitors before content renders",
         "Content changes require a developer and a deployment",
@@ -151,8 +151,8 @@ export const services: Service[] = [
     benefits: [
       { title: "Faster pages", description: "Measured against Core Web Vitals, not opinion." },
       { title: "Found in search", description: "Semantic structure and metadata built in from the start." },
-      { title: "Easy to update", description: "Your team edits content without a release cycle." },
-      { title: "Works everywhere", description: "Tested across the full range of real devices." },
+      { title: "Easy to update", description: "Define who can edit which content and whether publication needs a deployment." },
+      { title: "Agreed device coverage", description: "Validate the browser and device matrix agreed for the project." },
     ],
     faqs: [
       {
@@ -182,11 +182,11 @@ export const services: Service[] = [
       eyebrow: "Mobile Apps",
       headline: "Mobile Products People Keep on Their Home Screen.",
       intro:
-        "A good mobile app respects the platform, works offline, and does one job exceptionally well. We build for that standard.",
+        "Choose platform conventions, offline requirements and the app's core task before deciding on a shared or native implementation.",
     },
     problem: {
       title: "The problem",
-      body: "Many business apps are a website in a shell. They feel slow, ignore platform conventions, and get deleted.",
+      body: "A mobile app can frustrate users when navigation is unfamiliar, essential tasks need an unavailable connection or failures are hard to diagnose. Test these scenarios with the intended users and devices.",
       points: [
         "Interfaces that ignore iOS and Android conventions",
         "No offline support for users in the field",
@@ -213,8 +213,8 @@ export const services: Service[] = [
     technology: ["React Native", "TypeScript", "REST APIs", "Node.js", "Azure", "Firebase", "CI/CD"],
     benefits: [
       { title: "Feels native", description: "Respects the conventions of each platform." },
-      { title: "Works offline", description: "Useful even when the connection is not." },
-      { title: "Ships reliably", description: "Automated pipelines remove release-day risk." },
+      { title: "Works offline", description: "Specify which tasks and records remain available offline and test conflict recovery." },
+      { title: "Ships reliably", description: "Use automated checks and a documented release process; allow for store review and operational failures." },
       { title: "Measurable", description: "Usage and stability data from the first release." },
     ],
     faqs: [
@@ -244,11 +244,11 @@ export const services: Service[] = [
       eyebrow: "AI & Automation",
       headline: "Apply AI Where It Changes the Business Number.",
       intro:
-        "The value of AI is not the model. It is the workflow you can remove, the answer you can get in seconds, and the decision you can make with confidence.",
+        "Start with a bounded workflow and a measurable baseline. Assess whether automation or an AI-assisted step can help, then evaluate quality, latency, cost and human oversight.",
     },
     problem: {
       title: "The problem",
-      body: "AI pilots stall because they start with the technology instead of a process that costs real time or money.",
+      body: "An AI pilot can be difficult to evaluate if it lacks an agreed workflow, representative data or a baseline. Define those before choosing a model.",
       points: [
         "Teams spend hours on repetitive, rules-based work",
         "Useful information is trapped in documents and tickets",
@@ -274,8 +274,8 @@ export const services: Service[] = [
     ],
     technology: ["AI APIs", "Machine Learning", "Python", "Node.js", "PostgreSQL", "Vector search", "Automation", "Analytics"],
     benefits: [
-      { title: "Time returned", description: "Hours of repetitive work removed every week." },
-      { title: "Answers in seconds", description: "Institutional knowledge becomes searchable." },
+      { title: "Measure time spent", description: "Compare representative tasks with the baseline, including review, exception handling and rework." },
+      { title: "Test knowledge retrieval", description: "Evaluate whether answers are supported by the documents users are allowed to access." },
       { title: "Kept accountable", description: "Human review on anything that carries risk." },
       { title: "Measured", description: "Accuracy and running cost tracked from day one." },
     ],
@@ -307,11 +307,11 @@ export const services: Service[] = [
       eyebrow: "UI/UX Design",
       headline: "Interfaces That Make Complex Work Feel Simple.",
       intro:
-        "Good design is not decoration. It is the difference between a tool people avoid and one they rely on every day.",
+        "Design starts with the tasks people need to complete. Research, prototypes and accessibility checks help test whether an interface supports those tasks.",
     },
     problem: {
       title: "The problem",
-      body: "Complex products accumulate screens. Without a system, every new feature makes the last one harder to find.",
+      body: "As features accumulate, navigation and interaction patterns can become inconsistent. Test important tasks with intended users rather than assuming the screen structure is clear.",
       points: [
         "Users need training to complete routine tasks",
         "Each screen solves its problem in a different way",
@@ -337,7 +337,7 @@ export const services: Service[] = [
     ],
     technology: ["Figma", "Design tokens", "Prototyping", "WCAG", "Usability testing", "Design systems"],
     benefits: [
-      { title: "Less training", description: "Interfaces people understand without a manual." },
+      { title: "Less training", description: "Check whether intended users can complete priority tasks with agreed support." },
       { title: "Consistent", description: "One system across every screen and platform." },
       { title: "Buildable", description: "Handover that engineers can implement precisely." },
       { title: "Accessible", description: "Usable by keyboard, screen reader and low vision users." },
@@ -370,11 +370,11 @@ export const services: Service[] = [
       eyebrow: "Cloud & DevOps",
       headline: "Infrastructure That Stays Boring Under Pressure.",
       intro:
-        "Releases should be uneventful. We build the pipelines, environments and monitoring that make deployment a non-event.",
+        "Define repeatable deployments, environment configuration and observability around the availability and recovery needs of the application.",
     },
     problem: {
       title: "The problem",
-      body: "Manual deployments and unclear environments turn every release into an incident waiting to happen.",
+      body: "Manual deployments and different environments can make releases harder to reproduce, diagnose or recover. Document failure and rollback cases before automating the process.",
       points: [
         "Releases are manual, slow and scheduled for late evenings",
         "Environments drift, so it works in staging and fails in production",
@@ -384,7 +384,7 @@ export const services: Service[] = [
     },
     solution: {
       title: "How we approach it",
-      body: "We define infrastructure as code, automate the path to production, and instrument the system so you see problems first.",
+      body: "Define infrastructure and release configuration in version control, automate guarded steps and agree observability, alerting and operating ownership.",
       points: [
         "Reproducible environments defined in version control",
         "Automated build, test and deployment pipelines",
@@ -401,7 +401,7 @@ export const services: Service[] = [
     technology: ["Azure", "AWS", "Docker", "Git", "CI/CD", "Infrastructure as code", "Monitoring"],
     benefits: [
       { title: "Ship more often", description: "Deployment becomes routine instead of an event." },
-      { title: "Fewer incidents", description: "Consistent environments remove a whole class of failure." },
+      { title: "Fewer incidents", description: "Check configuration differences and test failure and recovery paths; incidents remain possible." },
       { title: "Recover faster", description: "Automated rollback and clear runbooks." },
       { title: "Controlled cost", description: "Spend that is visible, attributed and reviewed." },
     ],
@@ -437,7 +437,7 @@ export const services: Service[] = [
     },
     problem: {
       title: "The problem",
-      body: "Departments adopt their own tools. The data diverges, reconciliation becomes a job, and reporting becomes an argument.",
+      body: "Separate departmental tools can hold conflicting customer, order or inventory records. Map reconciliation work and reporting dependencies before choosing a migration.",
       points: [
         "The same customer exists three times, with three addresses",
         "Month-end reporting depends on manual reconciliation",
@@ -447,7 +447,7 @@ export const services: Service[] = [
     },
     solution: {
       title: "How we approach it",
-      body: "We model the business properly, migrate data carefully, and roll out in stages so operations never stop.",
+      body: "Agree a shared data model, validate migration records and plan phased cutovers with business owners. Define acceptable downtime and test the fallback rather than promising uninterrupted operations.",
       points: [
         "A shared domain model agreed across departments",
         "Data migration with validation and reconciliation",
@@ -496,11 +496,11 @@ export const services: Service[] = [
       eyebrow: "Integration",
       headline: "Make Your Systems Talk to Each Other. Reliably.",
       intro:
-        "Most operational pain is not inside a system. It is in the gap between two of them, currently bridged by a person and a spreadsheet.",
+        "When teams move information between systems by hand, start by mapping records, owners and failure cases. An integration needs maintainable contracts and clear operating responsibilities.",
     },
     problem: {
       title: "The problem",
-      body: "Point-to-point integrations accumulate quietly until nobody can change anything without breaking something else.",
+      body: "Point-to-point connections can become difficult to maintain when dependencies and failure handling are undocumented. Identify which changes affect consumers before altering a contract.",
       points: [
         "Staff re-key the same data into two systems",
         "Overnight jobs fail silently and are noticed at midday",
@@ -513,8 +513,8 @@ export const services: Service[] = [
       body: "We map the data flows, design contracts that can evolve, and build in retries, monitoring and clear failure handling.",
       points: [
         "Versioned API contracts documented for consumers",
-        "Idempotent operations and automatic retry with backoff",
-        "Dead-letter handling so nothing disappears silently",
+        "Idempotency where supported; retries based on the provider's contract",
+        "Exception queues with reconciliation and documented recovery",
         "Monitoring and alerting on every integration path",
       ],
     },
@@ -527,7 +527,7 @@ export const services: Service[] = [
     technology: ["REST APIs", "Node.js", ".NET", "Webhooks", "Message queues", "Azure", "Docker", "OpenAPI"],
     benefits: [
       { title: "No re-keying", description: "Data moves automatically between systems." },
-      { title: "Fails loudly", description: "Problems alert your team, not your customers." },
+      { title: "Fails loudly", description: "Route failed operations to agreed monitoring or exception handling with a responsible operating role." },
       { title: "Safe to change", description: "Versioned contracts let systems evolve independently." },
       { title: "Visible", description: "Documented flows anyone on the team can follow." },
     ],
