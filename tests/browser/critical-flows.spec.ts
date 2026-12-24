@@ -21,11 +21,28 @@ test('shared card icons load their external geometry on every viewport', async (
     await dialog.getByRole('button', { name: 'Show Services links', exact: true }).click();
     menuIcon = dialog.locator('svg:has(use)').first();
   } else {
-    await page.getByRole('button', { name: 'Show Services menu', exact: true }).click();
-    menuIcon = page.locator('#nav-mega svg:has(use)').first();
+    const trigger = page.getByRole('button', { name: /^(Show|Hide) Services menu$/ });
+    const panel = page.locator('#nav-mega');
+    // Hover opens before a pointer click can toggle closed. Exercise the
+    // keyboard and pointer paths separately, preserving the geometry check.
+    await expect(trigger).toBeEnabled();
+    await trigger.focus();
+    await trigger.press('Enter');
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    await expect(panel).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(panel).toBeHidden();
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    await page.locator('header a[href="/services"]').hover();
+    await expect(panel).toBeVisible();
+    menuIcon = panel.locator('svg:has(use)').first();
   }
   await expect.poll(() => menuIcon.evaluate(el => (el as SVGGraphicsElement).getBBox().width)).toBeGreaterThan(0);
   await expect(menuIcon).toHaveAttribute('aria-hidden', 'true');
+  if ((page.viewportSize()?.width ?? 1920) >= 1024) {
+    await page.getByRole('button', { name: 'Hide Services menu', exact: true }).click();
+    await expect(page.locator('#nav-mega')).toBeHidden();
+  }
 });
 
 test('homepage sections work after leaving and returning through client navigation', async ({ page }) => {

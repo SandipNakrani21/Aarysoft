@@ -59,3 +59,21 @@ test('optional platform omissions are allowed but present optional drift blocks 
   assert.equal(installedDependencyFindings(lock, () => '0.9.0').length, 1);
   assert.equal(installedDependencyFindings(lock, () => { throw Object.assign(new Error('denied'), { code: 'EACCES' }); }).length, 1);
 });
+
+
+test('reported Hono and flatted floors block old versions at every nesting level even with a clean registry audit', () => {
+  assert.deepEqual(auditPolicyFindings(cleanAudit()), []);
+  for (const name of ['hono', 'flatted']) {
+    const old = name === 'hono' ? '4.13.27' : '3.5.0';
+    const safe = name === 'hono' ? '4.13.28' : '3.6.1';
+    for (const path of ['node_modules/' + name, 'node_modules/parent/node_modules/' + name]) {
+      for (const version of [old, safe + '-beta.1']) {
+        const fixture = lock(); fixture.packages[path] = { version };
+        assert.ok(dependencyPolicyFindings(fixture).some(finding => finding.includes(name)), path + '@' + version);
+      }
+      const fixture = lock(); fixture.packages[path] = { version: safe };
+      assert.deepEqual(dependencyPolicyFindings(fixture), []);
+      assert.ok(installedDependencyFindings({ packages: { [path]: { version: safe } } }, () => old, { guardedOnly: true }).length, 'Offline startup must reject installed drift for ' + name);
+    }
+  }
+});

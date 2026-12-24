@@ -1,9 +1,11 @@
-/** Vendor-patched floors rechecked 2026-12-20; npm audit covers later advisories. */
+/** Vendor security release floors verified2026-12-22.
+ * Hono4.13.28 fixes three advisories; flatted3.6.1 fixes its Go port, not JavaScript.
+ * Keep the flatted distribution floor for scanner consistency. Registry audit is additive. */
 export function installedDependencyFindings(lock, readVersion, { guardedOnly = false } = {}) {
   const findings = [];
   for (const [location, pkg] of Object.entries(lock.packages || {})) {
     if (!location || pkg.link) continue;
-    const guarded = ['node_modules/next', 'node_modules/@next/env'].includes(location) || location.endsWith('/semver');
+    const guarded = ['node_modules/next', 'node_modules/@next/env'].includes(location) || ['/semver', '/hono', '/flatted'].some(name => location.endsWith(name));
     if (guardedOnly && !guarded) continue;
     let installed;
     try { installed = readVersion(location); }
@@ -30,6 +32,14 @@ export function dependencyPolicyFindings(lock) {
   }
   if (envVersion !== nextVersion) findings.push('@next/env must match the patched Next.js version.');
   for (const [location, pkg] of Object.entries(lock.packages || {})) {
+    if (location.endsWith('/hono')) {
+      const parts = parse(pkg.version);
+      if (!parts || parts[0] !== 4 || !atLeast(parts, [4, 13, 28])) findings.push(location + '@' + pkg.version + ' must use approved hono4.13.28+ on the4.x line.');
+    }
+    if (location.endsWith('/flatted')) {
+      const parts = parse(pkg.version);
+      if (!parts || parts[0] !== 3 || !atLeast(parts, [3, 6, 1])) findings.push(location + '@' + pkg.version + ' must use flatted3.6.1+ on the3.x line.');
+    }
     if (!location.endsWith('/semver')) continue;
     const parts = parse(pkg.version);
     if (!parts || !((parts[0] === 6 && atLeast(parts, [6, 3, 2])) || (parts[0] === 7 && atLeast(parts, [7, 8, 6])))) {

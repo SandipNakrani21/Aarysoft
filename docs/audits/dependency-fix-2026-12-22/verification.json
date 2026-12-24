@@ -1,0 +1,284 @@
+{
+  "recordedAt": "2026-12-22T17:51:38.877Z",
+  "branch": "Dev",
+  "baseRevision": "b67cbe90ea43b2a57fbabf271b451c7a079cdd93",
+  "buildId": "xuWpz52IMK2gpXmf95Abc",
+  "uncommittedLocalChanges": true,
+  "pushed": false,
+  "deployed": false,
+  "dependencies": [
+    {
+      "path": "node_modules/flatted",
+      "version": "3.6.1"
+    },
+    {
+      "path": "node_modules/hono",
+      "version": "4.13.28"
+    }
+  ],
+  "lockChanges": [
+    {
+      "path": "node_modules/flatted",
+      "before": "3.5.0",
+      "after": "3.6.1"
+    },
+    {
+      "path": "node_modules/hono",
+      "before": "4.13.27",
+      "after": "4.13.28"
+    }
+  ],
+  "vendorEvidence": {
+    "checkedAt": "2026-12-22T17:46:16.682Z",
+    "records": [
+      {
+        "url": "https://registry.npmjs.org/hono/4.13.28",
+        "status": 200,
+        "version": "4.13.28"
+      },
+      {
+        "url": "https://registry.npmjs.org/flatted/3.6.1",
+        "status": 200,
+        "version": "3.6.1"
+      },
+      {
+        "url": "https://api.github.com/repos/honojs/hono/releases/tags/v4.13.28",
+        "status": 200,
+        "body": "## Security fixes\n\nThis release includes fixes for the following security issues:\n\n### `Hono` does not cancel the response body for a HEAD request\n\nAffects: applications that return a streaming body from a `GET` route. Hono answers a `HEAD` request by running the `GET` handler and dropping its body, but it did not cancel the body. The handler kept running after the response was sent, and each `HEAD` request left one more running stream. GHSA-mw99-gmf7-9h45\n\n### `validator()` takes quadratic time on a `Content-Type` with many unclosed quotes\n\nAffects: applications that use `validator('json')` or `validator('form')`. The check for more than one media type, added in 4.13.27, could take a long time on a crafted `Content-Type` header. It now looks only at the media type. GHSA-fp85-3h2p-83r3\n\n### `renderToReadableStream()` in `hono/jsx/dom/server` renders a string from a Promise root unescaped\n\nAffects: applications that pass a Promise that resolves to a string with untrusted input as the root of `renderToReadableStream()` from `hono/jsx/dom/server`. GHSA-c3fr-c59r-vjqg\n\n---\n\nUsers who use the features above are encouraged to upgrade to this version.\n\n**Full Changelog**: https://github.com/honojs/hono/compare/v4.13.27...v4.13.28\n",
+        "html_url": "https://github.com/honojs/hono/releases/tag/v4.13.28"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/WebReflection/flatted/main/README.md",
+        "status": 200,
+        "note": "README excerpt omitted; official security release evidence below supplies the relevant advisory scope."
+      },
+      {
+        "url": "https://api.github.com/repos/WebReflection/flatted/releases/tags/v3.6.1",
+        "status": 200,
+        "html_url": "https://github.com/WebReflection/flatted/releases/tag/v3.6.1",
+        "body": "Go security patch: `Parse()` no longer recurses while resolving long acyclic reference chains, applying a reviver, or wrapping raw literal input. A shallow depth-2 payload with ~1.8M hops can no longer exhaust the goroutine stack.\n\n- Fixed [GHSA-w3xw-5r53-33f3](https://github.com/WebReflection/flatted/security/advisories/GHSA-w3xw-5r53-33f3), patched in 3.6.1.\n- Implemented in [#121](https://github.com/WebReflection/flatted/pull/121).\n- Added a 1.8M-hop regression test with and without a reviver.\n\nGo-only patch release: the JavaScript runtime and published JavaScript entry points are unchanged.\n\n**Full Changelog:** https://github.com/WebReflection/flatted/compare/v3.6.0...v3.6.1"
+      }
+    ],
+    "flattedAdvisoryVerifiedViaOfficialRelease": true
+  },
+  "security": {
+    "checkedAt": "2026-12-22T17:51:38.421Z",
+    "lockfileSha256": "4928d47b3ff918f7c908fe07342d594daf840a9ff7b2f74d414b520a114bdbe3",
+    "audit": {
+      "auditReportVersion": 2,
+      "vulnerabilities": {},
+      "metadata": {
+        "vulnerabilities": {
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "high": 0,
+          "critical": 0,
+          "total": 0
+        },
+        "dependencies": {
+          "prod": 122,
+          "dev": 337,
+          "optional": 66,
+          "peer": 0,
+          "peerOptional": 0,
+          "total": 495
+        }
+      }
+    }
+  },
+  "qa": {
+    "lint": "pass",
+    "typecheck": "pass",
+    "unitPassed": 16,
+    "httpPassed": 15,
+    "browser": {
+      "startTime": "2026-12-22T17:48:42.189Z",
+      "duration": 136615.238,
+      "expected": 111,
+      "skipped": 3,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "productionBuild": "pass",
+    "localReleaseVerification": true
+  },
+  "agentReadiness": {
+    "crawlerRules": "pass-local",
+    "sitemapUrls": [
+      "https://aarysoft.com/",
+      "https://aarysoft.com/about",
+      "https://aarysoft.com/contact",
+      "https://aarysoft.com/industries",
+      "https://aarysoft.com/services",
+      "https://aarysoft.com/solutions",
+      "https://aarysoft.com/services/custom-software-development",
+      "https://aarysoft.com/services/web-development",
+      "https://aarysoft.com/services/mobile-app-development",
+      "https://aarysoft.com/services/ai-and-automation",
+      "https://aarysoft.com/services/ui-ux-design",
+      "https://aarysoft.com/services/cloud-and-devops",
+      "https://aarysoft.com/services/erp-and-crm",
+      "https://aarysoft.com/services/api-and-system-integration"
+    ],
+    "sitemapDirective": true,
+    "lastmodDates": [
+      "2026-12-21",
+      "2026-12-21",
+      "2026-12-20",
+      "2026-12-20",
+      "2026-12-20",
+      "2026-12-20",
+      "2026-12-21",
+      "2026-12-21",
+      "2026-12-21",
+      "2026-12-21",
+      "2026-12-21",
+      "2026-12-21",
+      "2026-12-21",
+      "2026-12-21"
+    ],
+    "sameAs": "Owner-deferred; verified official URLs not supplied",
+    "actualHostingerScore": null
+  },
+  "homepageParity": {
+    "checkedAt": "2026-12-22T17:49:18.546Z",
+    "htmlBytes": 92650,
+    "mainHtmlIdentical": true,
+    "assets": [
+      {
+        "path": "/_next/static/css/2a09abe6f3b45a29.css",
+        "sha256": "0c7db70079264ac4d417cef9ff115ec1aab2ad33b27770b15eade7ee373a2d21",
+        "afterSha256": "0c7db70079264ac4d417cef9ff115ec1aab2ad33b27770b15eade7ee373a2d21",
+        "status": 200,
+        "identical": true
+      },
+      {
+        "path": "/_next/static/chunks/webpack-2f84db32a330857e.js",
+        "sha256": "5410b3afb59a544286c7a36bdf63218144fdb664c391705b6c2a2f693c32177c",
+        "afterSha256": "5410b3afb59a544286c7a36bdf63218144fdb664c391705b6c2a2f693c32177c",
+        "status": 200,
+        "identical": true
+      },
+      {
+        "path": "/_next/static/chunks/4bd1b696-c023c6e3521b1417.js",
+        "sha256": "2c752a401191671d5bbbe7514f5828bbb0a7cc50bfbe77ddaf1b1ccba4412ed2",
+        "afterSha256": "2c752a401191671d5bbbe7514f5828bbb0a7cc50bfbe77ddaf1b1ccba4412ed2",
+        "status": 200,
+        "identical": true
+      },
+      {
+        "path": "/_next/static/chunks/255-7494a9ede854e6b1.js",
+        "sha256": "fb214f2e07d9072d139387475ff41e806916095513f44ee6537a17d0daf61df7",
+        "afterSha256": "fb214f2e07d9072d139387475ff41e806916095513f44ee6537a17d0daf61df7",
+        "status": 200,
+        "identical": true
+      },
+      {
+        "path": "/_next/static/chunks/main-app-d6f1fdfdad646b5b.js",
+        "sha256": "5484e156adadf962b2258903b8193709211c31e39a5e1aaa177305db9ea662ab",
+        "afterSha256": "5484e156adadf962b2258903b8193709211c31e39a5e1aaa177305db9ea662ab",
+        "status": 200,
+        "identical": true
+      },
+      {
+        "path": "/_next/static/chunks/619-ba102abea3e3d0e4.js",
+        "sha256": "9541ff3dd96091ca8bebc305fb72eca68e6015a177e1d3b4aa72859dc52fbdd7",
+        "afterSha256": "9541ff3dd96091ca8bebc305fb72eca68e6015a177e1d3b4aa72859dc52fbdd7",
+        "status": 200,
+        "identical": true
+      },
+      {
+        "path": "/_next/static/chunks/485-96f04730a892f663.js",
+        "sha256": "d50546b5d4cd4a87f7fcec9554a62a721ea43f1ea8be9d65a2661cf7394c1ebc",
+        "afterSha256": "d50546b5d4cd4a87f7fcec9554a62a721ea43f1ea8be9d65a2661cf7394c1ebc",
+        "status": 200,
+        "identical": true
+      },
+      {
+        "path": "/_next/static/chunks/app/layout-03b067e3eb22a1d8.js",
+        "sha256": "b3b22bc3e44bc7153ddef92a8fa62ab11f6b6e86ee6d816a41735d80787bbaaa",
+        "afterSha256": "b3b22bc3e44bc7153ddef92a8fa62ab11f6b6e86ee6d816a41735d80787bbaaa",
+        "status": 200,
+        "identical": true
+      },
+      {
+        "path": "/_next/static/chunks/app/page-35eb66e722e6764e.js",
+        "sha256": "9450acd65155f915a049057196a20ed2792bace27d577f11c3f92b759da80717",
+        "afterSha256": "9450acd65155f915a049057196a20ed2792bace27d577f11c3f92b759da80717",
+        "status": 200,
+        "identical": true
+      },
+      {
+        "path": "/_next/static/chunks/polyfills-42372ed130431b0a.js",
+        "sha256": "0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683",
+        "afterSha256": "0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683",
+        "status": 200,
+        "identical": true
+      }
+    ],
+    "allInitialAssetsIdentical": true,
+    "speedRetested": false
+  },
+  "publicEvidence": [
+    {
+      "path": "/robots.txt",
+      "status": 200,
+      "headers": {
+        "age": "269",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "cache-control": "s-maxage=31536000",
+        "connection": "keep-alive",
+        "content-encoding": "br",
+        "content-security-policy": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; form-action 'self'; frame-src 'none', upgrade-insecure-requests",
+        "content-type": "text/plain; charset=utf-8",
+        "date": "Tue, 22 Dec 2026 17:51:38 GMT",
+        "panel": "hpanel",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=()",
+        "platform": "hostinger",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "server": "hcdn",
+        "transfer-encoding": "chunked",
+        "vary": "Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "x-hcdn-cache-status": "HIT",
+        "x-hcdn-request-id": "efec1293b8d5d10d8731e4869ddf362c-mum-edge16",
+        "x-nextjs-cache": "HIT",
+        "x-robots-tag": "noindex, nofollow"
+      },
+      "body": "User-agent: *\nDisallow: /\nContent-Signal: search=no, ai-train=no\n"
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200,
+      "headers": {
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "cdn-cache-control": "no-store",
+        "connection": "keep-alive",
+        "content-encoding": "br",
+        "content-security-policy": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; form-action 'self'; frame-src 'none', upgrade-insecure-requests",
+        "content-type": "application/xml",
+        "date": "Tue, 22 Dec 2026 17:51:38 GMT",
+        "panel": "hpanel",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=()",
+        "platform": "hostinger",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "server": "hcdn",
+        "transfer-encoding": "chunked",
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch,Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "x-hcdn-cache-status": "DYNAMIC",
+        "x-hcdn-request-id": "199603d03ad9da264fe9544a92a41944-mum-edge16",
+        "x-hcdn-upstream-rt": "0.153",
+        "x-nextjs-cache": "HIT",
+        "x-robots-tag": "noindex, nofollow"
+      },
+      "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n</urlset>\n"
+    }
+  ],
+  "productionDependencyCount": null,
+  "productionSecurity": "Unverified until the patched revision is deployed and scanned in the actual hosting environment."
+}

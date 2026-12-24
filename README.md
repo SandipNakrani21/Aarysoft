@@ -8,7 +8,7 @@ SEO, with native scrolling, readable server content and desktop motion enhanceme
 
 ### Security gate before every push and build
 
-Run `npm ci` and `npm run security:check` before publishing. This checks the exact installed/locked Next.js versions, vendor-confirmed patched floors (Next 15.5.31 / 16.5.2 and semver 6.3.2 / 7.8.6), and all vulnerability severities in the public npm audit. Registry errors, timeouts or any reported vulnerability block the gate. An audit returning zero does not override known vulnerable package floors.
+Run `npm ci` and `npm run security:check` before publishing. This checks the exact installed/locked Next.js versions, vendor-confirmed patched floors (Next 15.5.31 / 16.5.2 and semver 6.3.2 / 7.8.6), Hono4.13.28+ on the approved4.x line, the flatted3.6.1+ distribution floor on3.x, and all vulnerability severities in the public npm audit. Both floors are verified against official release notes. The flatted advisory concerns its Go port; this Node.js site does not execute that port, and the distribution is still upgraded for scanner consistency. Registry errors, timeouts or any reported vulnerability block the gate. An audit returning zero does not override known vulnerable package floors.
 
 `npm run build` and `npm run build:production` run the online gate first. `npm run start` verifies the installed/locked patched versions offline before listening, so service restarts do not depend on registry availability. `npm install` / `npm ci` installs `.githooks/pre-push` via `prepare` for local checkouts; `npm run security:install-hooks` reinstalls it. The hook audits the exact dependency files in each pushed revision and refuses a mismatch with the checked working tree. Do not bypass the hook with `--no-verify`, `--ignore-scripts` or an alternate build/start command.
 
@@ -233,3 +233,21 @@ See WEBSITE_AUDIT_2026-10-08.md for baseline findings and remediation status, an
 To build while development remains running, use NEXT_DIST_DIR=.next-audit for both build and production start. Never run simultaneous builds against the same output directory. Browser checks use TEST_BASE_URL when testing a separately running server.
 
 Font for OG images: Poppins SemiBold from the official Google Fonts repository, bundled with its OFL license in public/fonts.
+
+### Public release and cache verification
+
+Production packaging validates the actual generated14-page sitemap, dates,
+robots directives, canonicals and page indexing metadata before copying the
+standalone bundle. An excluded public production build fails packaging.
+Content HTML revalidates on every shared-cache reuse; homepage, robots, sitemap
+and the release receipt use no-store. Fingerprinted Next.js assets retain
+immutable caching. Existing cached responses still need a hosting/CDN purge.
+
+The standalone bundle exposes /release.json (noindex, no-store) with its build
+ID, source base revision/dirty status, lockfile fingerprint and packaging time.
+This is rollout evidence, not a production dependency security certification.
+After deploying this exact tested bundle, run npm run verify:live. To test the
+local production server first, run npm run verify:live -- http://localhost:3004.
+Any unknown receipt, missing URL/date, noindex or stale cache policy fails.
+An independent hosting rebuild has a different build ID; compare against that
+actual artifact rather than relabelling a local bundle as the deployed one.
