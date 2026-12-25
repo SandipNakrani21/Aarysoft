@@ -2,7 +2,8 @@
 
 Premium marketing site for Aarysoft Technologies, built with Next.js App Router,
 TypeScript and Tailwind CSS v4. Server-rendered and statically prerendered for
-SEO, with native scrolling, readable server content and desktop motion enhancements.
+SEO, with native scrolling, readable server content and a full set of entrance,
+hover and scroll animations.
 
 ## Running it
 
@@ -29,8 +30,9 @@ Then open http://localhost:3000.
 | `npm run typecheck` | TypeScript check, no emit |
 | `npm run lint` | Noninteractive TypeScript/React hook lint checks |
 | `npm test` | Browser regression suite after installing Chromium |
-| `npm run test:unit` | Phone validation tests (Node 24) |
-| `npm run test:http` | Route/security/OG checks against a running production server |
+| `npm run test:unit` | Phone validation, indexing, security-policy and build-output tests (Node 24) |
+| `npm run test:http` | Route, security, share-image and homepage-design checks against a running production server |
+| `npm run verify:live` | Checks a deployment against the locally tested build |
 
 Do not run `npm run build` while `npm run dev` is running — the build replaces
 `.next` underneath the dev server and its chunks start 404ing. Stop the dev
@@ -44,7 +46,7 @@ server first, or build, then restart dev.
 
 Every push to the default branch redeploys production; other branches get preview URLs.
 
-The committed `.env.production` supplies the approved public origin (`https://aarysoft.com`) and enables production indexing for standard Next.js builds. Host environment variables take precedence. Vercel previews stay noindex; staging must explicitly set `SITE_INDEXABLE=false`. Development does not load `.env.production`. HSTS is opt-in using `ENABLE_HSTS=true` after host verification.
+The committed `.env.production` supplies the approved public origin (`https://aarysoft.com`) and enables production indexing for standard Next.js builds. Host environment variables take precedence. Vercel previews stay noindex; staging must explicitly set `SITE_INDEXABLE=false`. Development does not load `.env.production`. It also sets `ENABLE_HSTS=true`; a host variable of `ENABLE_HSTS=false` overrides it and removes the header.
 
 ### Hostinger production deployment
 
@@ -52,7 +54,7 @@ Agent-readiness changes register two public read-only WebMCP tools from `/agent-
 
 The production robots policy explicitly permits public paths for OAI-SearchBot, GPTBot, Claude-SearchBot, ClaudeBot, Claude-User, ChatGPT-User, Google-Extended and PerplexityBot while retaining the private API-path rule and independent training-use signal. Staging remains blocked. The sitemap lists only approved canonical public pages and uses maintained content-revision dates from `data/content-revisions.ts`; update those dates for meaningful changes, not on every build.
 
-The homepage remains prerendered with its complete text/navigation available without JavaScript. A shared hydration boundary avoids duplicating the whole section tree in inline React payloads; decorative node artwork loads after hydration. This reduces raw HTML at the cost of a larger homepage client bundle. The compact `/index.md` and negotiated Markdown alternatives remain available without user-agent content swapping. Test actual Hostinger token thresholds after deploying; a byte reduction is not a guaranteed scanner pass.
+The homepage remains prerendered with its complete text/navigation available without JavaScript. Its sections are server components, and only interactive parts hydrate. The compact `/index.md` and negotiated Markdown alternatives remain available without user-agent content swapping. Test actual Hostinger token thresholds after deploying; a byte reduction is not a guaranteed scanner pass.
 
 Use `npm run build:production` as the build command for the approved Hostinger deployment at `https://aarysoft.com`. It sets the canonical origin and enables indexing before Next.js builds the pages, robots rules, sitemap and response headers. The normal start command is `npm run start`. Use `npm run build` with `SITE_INDEXABLE=false` for staging. Vercel previews stay excluded with the normal build command.
 
@@ -62,7 +64,7 @@ Startup checks that the runtime canonical origin and indexing policy match the b
 
 Hostinger's generic `npm run build` also loads the committed production defaults. Remove any stale host override of `SITE_INDEXABLE=false`, or set `NEXT_PUBLIC_SITE_URL=https://aarysoft.com` and `SITE_INDEXABLE=true` in hPanel. If you change these settings, run a fresh build through Redeploy so Next.js regenerates the HTML, headers and sitemap. Purge the host/CDN cache after deployment if it continues serving the previous robots rules or headers.
 
-`lib/indexing.ts` lists the pages approved for search. Page robots metadata and the XML sitemap use that same policy. Work demonstrations, insights, careers and legal notices remain publicly readable with `noindex, follow` pending publication review. The preview build blocks crawling and publishes an empty sitemap.
+`lib/indexing.ts` lists the pages approved for search. Page robots metadata and the XML sitemap use that same policy. It covers 22 pages: the main pages, the eight services, the insights list and its seven guides. Work demonstrations, careers and legal notices remain publicly readable with `noindex, follow`. When approving another page, add it to `lib/indexing.ts`, `data/content-revisions.ts`, `scripts/validate-production-build.mjs` and the page list in `tests/http.test.mjs`. The preview build blocks crawling and publishes an empty sitemap.
 
 ### Agent discovery
 
@@ -77,40 +79,44 @@ component changes.
 | --- | --- |
 | `lib/site-config.ts` / `data/site.ts` | Company configuration / footer navigation |
 | `data/services.ts` | The eight services and every field of their individual pages |
+| `data/service-summaries.ts` | Search titles, definitions and descriptions for the services |
+| `data/homepage-copy.ts` | Homepage introduction, FAQs and the headings used in its Markdown version |
 | `data/solutions.ts` | Solution cards |
 | `data/company.ts` | Industries, process steps, differentiators, values, statistics, technology stack, testimonials |
-| `data/work.ts` | Delivered platforms and their case-study pages |
+| `data/work.ts` | Demonstration platforms and their pages |
 | `data/insights.ts` | Articles, categories and body copy |
+| `data/insight-notes.ts` / `data/insight-details.ts` | Article summaries, worked examples and references / further sections and FAQs |
 | `data/careers.ts` | Open roles, benefits, culture points |
 
-### Placeholders still to replace
+### Content still needed from the business
 
-- **Contact details** in `lib/site-config.ts` — email, phone and location are placeholders.
-- **Testimonials** in `data/company.ts` — sample quotes with placeholder names.
-- **Insights articles** in `data/insights.ts` — written as sample editorial content.
-- **Open roles** in `data/careers.ts` — illustrative roles; set `openRoles` to `[]` when there are no vacancies.
-- **Client names** in `data/work.ts` — deliberately absent. No numeric business results are claimed anywhere.
+- **Testimonials** in `data/company.ts` — labelled samples. Replace them with approved client quotes.
+- **Projects** in `data/work.ts` — labelled demonstrations. No client names or numeric results are claimed.
+- **Company figures** in `data/company.ts` — shown as company-reported; supporting records have not been published.
+- **Named author or reviewer** for the guides, which currently use an organizational byline.
+- **Full postal address** and official profile URLs.
+
+Vacancies are optional: `openRoles` in `data/careers.ts` is empty, which shows the
+speculative-application message. See `OWNER_PROOF_REQUIRED.md` for the evidence needed.
 
 ## Design system
 
-Brand tokens live at the top of `app/globals.css`. The five base colors are
+Brand tokens live at the top of `app/globals.css`; lavender and gold are set in `lib/brand-gradient.ts`. The five base colors are
 listed below; derived neutral tints and official third-party logo colors are permitted:
 
 | Token | Value |
 | --- | --- |
-| `--color-lavender` | `#C1B8FF` |
-| `--color-gold` | `#FED97B` |
+| `--color-lavender` | `#C5BAF6` |
+| `--color-gold` | `#FBD782` |
 | `--color-black` | `#0D0C15` |
 | `--color-gray` | `#F4F4F4` |
 | `--color-white` | `#FFFFFF` |
 
 Greys are tints of the brand black rather than neutral greys, so the whole
-palette stays in one family. The four approved gradients are defined as
-`--gradient-primary`, `--gradient-dark`, `--gradient-lavender-fade` and
-`--gradient-gold-fade`.
+palette stays in one family. The brand gradient is `--gradient-primary`, set in
+`lib/brand-gradient.ts`.
 
-Type uses Poppins throughout, matching the Aarysoft brand site, with JetBrains
-Mono kept only for code-like details.
+Type uses Poppins throughout, in weights 400 to 700.
 
 The root font size is fluid: 16px up to 1280px wide, rising to 20px by 1920px.
 Because the design is sized in rem, type, padding and gaps all scale with it,
@@ -126,9 +132,8 @@ never left to govern on very wide screens. Change the scale there rather than
 per component.
 
 Gradient-filled text (`.text-gradient`) is only used on the dark ground, where
-it has sufficient contrast. On light surfaces the equivalent emphasis is
-`.text-accent`, which keeps the word in Deep Black and puts the gradient in an
-underline instead.
+it has sufficient contrast. On light surfaces headings stay in Deep Black with a
+gradient rule drawn beneath them.
 
 ### Hover states
 
@@ -136,11 +141,12 @@ One rule, applied by what the element can carry:
 
 | Element | Class | Hover |
 | --- | --- | --- |
-| Buttons and pills | `.btn-gradient` | Gradient fills the background |
-| Light cards and bordered boxes | `.card-box`, `.gradient-border` | Subtle lavender wash and accent border |
+| Buttons | `.btn-cut` | Gradient wipes in behind the split outline |
+| Filter pills | `.btn-gradient` | Gradient fills the background |
+| Light cards | `.card-box` | Subtle lavender wash and accent border |
 | Text-only links | `.link-gradient` | Readable text with lavender underline |
 
-All three are plain CSS in `globals.css` rather than Tailwind `before:`
+All of these are plain CSS in `globals.css` rather than Tailwind `before:`
 variants, because those variants cannot target a hand-authored utility class.
 
 `.card-box` defines the shared light card surface: a small lift, a subtle
@@ -152,32 +158,29 @@ which lets it paint above the card colour but below the content without any
 wrapper markup — growing `background-size` from the bottom is what makes it
 rise.
 
-## Hero background video
+## Hero background
 
-The hero backdrop is layered in `components/visuals/HeroBackground.tsx`:
-the Deep Black ground, the animated node network, then an optional video, then
-a scrim that protects the headline contrast.
+`components/visuals/HeroBackground.tsx` shows the still artwork first. On desktop
+it then loads `AnimatedHeroBackground.tsx`: slow glows, the artwork with breathing
+nodes and travelling signals, drifting points of light, and a vignette that
+protects the headline contrast. Phones and reduced-motion visitors keep the
+still artwork.
 
-To use video, put the file in `public/` and point `heroVideo` in
-`lib/site-config.ts` at it, for example `"/hero-background.mp4"`. It is empty by
-default, which keeps the element unmounted so there is no failed request.
-
-With no video the animated layer carries the section on its own, so the hero
-never looks broken while the file is missing, still loading, or blocked from
-autoplaying. Reduced-motion visitors never get the video element at all.
+An optional video can play over that animated layer. Put the file in `public/`
+and point `heroVideo` in `lib/site-config.ts` at it, for example
+`"/hero-background.mp4"`. It is empty by default, so nothing is requested.
 
 ## Footer wordmark
 
 The oversized "Aarysoft" in the footer is drawn as SVG text rather
 than HTML. `textLength` pins the word to the full viewBox width and the SVG
-scales to its container, so the name always spans the footer exactly at any
-screen size — no clamp per breakpoint, and it can never wrap or be clipped.
+scales to its container, so the name keeps its proportions at any screen size,
+with no clamp per breakpoint, and can never wrap or be clipped.
 
 The font size is chosen so the natural text width already matches the forced
 width, which keeps the glyphs undistorted. If the wording changes, re-check
 that: compare `getComputedTextLength()` with the textLength and adjust the
-font size until they agree. The viewBox also starts above zero so ascenders
-and the descender of the "g" are not cut off by the SVG viewport.
+font size until they agree.
 
 ## Motion
 
@@ -227,8 +230,8 @@ scroll effects are not attached, and looping animations stop.
 
 `lib/seo.ts` builds every page's metadata, so titles, descriptions, canonical
 URLs, Open Graph and Twitter cards stay consistent. It also produces the
-structured data: Organization, WebSite, BreadcrumbList, Service, FAQPage and
-BlogPosting.
+structured data: Organization, WebSite, BreadcrumbList, CollectionPage, Service,
+FAQPage, BlogPosting, and the About, Contact and service WebPage types.
 
 - `app/sitemap.ts` and `app/robots.txt/route.ts` generate `/sitemap.xml` and `/robots.txt` using the configured indexing policy.
 - `public/aarysoft-social-preview.png` is the shared Open Graph and X preview. Older `/api/og` links redirect to the static image.
@@ -245,22 +248,20 @@ that takes focus, and `aria-hidden` on every decorative graphic. Verified: one
 
 - Contact prepares an email draft; visitors must send it from their own email app. Online enquiry delivery is deliberately deferred and no success message claims receipt.
 - Work and testimonials are visibly labelled demonstrations/samples. No sample vacancy is advertised as an actual opening.
-- Unconfigured/generic social profiles are hidden. Current contact defaults require business verification.
-- No optional tracker is installed, so no misleading cookie consent banner is displayed. Add consent gating before introducing optional tracking.
+- Unconfigured/generic social profiles are hidden. Contact defaults use the business-confirmed inboxes and phone number.
+- Google Analytics 4 is configured for production builds only. It loads after a visitor chooses Allow analytics, and the choice can be withdrawn under Cookie settings in the footer.
 - Hover links retain readable text and use lavender underlines. Cards retain white/subtle lavender surfaces and gradient accents; light-surface text uses readable dark tints. Official technology-logo colors are permitted exceptions.
-- Work is a manual horizontal scroller; the technology list wraps. Motion is supplementary, and primary headings/figures stay readable without animation.
+- Homepage projects open as expandable panels, and the technology strip scrolls by itself. Headings and figures stay readable without animation.
 - Navigation and service-choice projections are generated from authoritative data by scripts/generate-content.mjs before dev/build. Do not edit generated files.
-- CSP currently permits inline scripts/styles for static Next hydration; it restricts sources, framing, objects and browser permissions. A stricter nonce/hash policy and production HTTPS/HSTS require deployment verification.
+- CSP currently permits inline scripts/styles for static Next hydration; it restricts sources, framing, objects and browser permissions. A stricter nonce/hash policy requires deployment verification.
 
 See WEBSITE_AUDIT_2026-10-08.md for baseline findings and remediation status, and PENDING_FUNCTIONALITY.md for deliberately deferred work.
 
 To build while development remains running, use NEXT_DIST_DIR=.next-audit for both build and production start. Never run simultaneous builds against the same output directory. Browser checks use TEST_BASE_URL when testing a separately running server.
 
-Font for OG images: Poppins SemiBold from the official Google Fonts repository, bundled with its OFL license in public/fonts.
-
 ### Public release and cache verification
 
-Production packaging validates the actual generated14-page sitemap, dates,
+Production packaging validates the generated 22-page sitemap, dates,
 robots directives, canonicals and page indexing metadata before copying the
 standalone bundle. An excluded public production build fails packaging.
 Content HTML revalidates on every shared-cache reuse; homepage, robots, sitemap
