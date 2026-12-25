@@ -181,23 +181,47 @@ and the descender of the "g" are not cut off by the SVG viewport.
 
 ## Motion
 
-- `components/layout/SmoothScroll.tsx` — momentum scrolling via Lenis, plus eased in-page anchor links.
-- `hooks/useReveal.ts` — the trigger behind every scroll animation.
-- `components/ui/Reveal.tsx` — fade-and-rise entrances, individually or as staggered groups.
-- `components/ui/TextReveal.tsx` — line-by-line masked headline reveals.
-- `components/ui/Counter.tsx` — number count-up for the statistics band.
-- `components/ui/Parallax.tsx` — subtle vertical parallax.
+All effects use CSS and the browser's own animation API. There is no animation
+library: a small spring in `lib/spring.ts` covers pointer and scroll movement.
 
-`useReveal` deliberately does not use framer-motion's `whileInView`. That only
-reacts to a change in intersection state, so an element that moves from below
-the viewport to above it between two frames — during a fast scroll, a jump link
-or a restored scroll position — never fires and stays invisible. Instead every
-pending element is measured against a trigger line on each scroll frame, in one
-rAF-throttled pass, and entries drop out of the set as they reveal.
+Keep the full animated design when optimising. Change how an effect loads, not
+whether it exists. The HTTP and browser tests fail if a homepage section or one
+of its main effects goes missing.
 
-Everything honours `prefers-reduced-motion`: Lenis does not initialise, each
-motion component renders its plain element, and a CSS media query disables the
-remaining keyframe animations.
+**Entrances**
+
+- `components/layout/MotionController.tsx` — plays every scroll entrance and counter from one observer, and eases in each page after the first.
+- `components/ui/Reveal.tsx`, `RevealGroup.tsx` — mark content that fades and rises, alone or as a staggered group.
+- `components/ui/TextReveal.tsx` — line-by-line masked headlines. `TextReveal` plays on page load; `TextRevealOnScroll` plays when it scrolls into view.
+- `components/ui/Counter.tsx` — figures that count up to the total already in the HTML.
+- `components/ui/ScrollScene.tsx`, `ScrollSceneObserver.tsx` — section-level entrances on the homepage.
+
+These components only add `data-rise-*` and `data-count` attributes, so they
+render on the server and need no hydration. The controller holds back only
+content that is still below the screen, using a `data-wait` attribute, and
+releases it when it scrolls into view or receives focus. Without JavaScript the
+attribute is never set, so nothing is hidden.
+
+**Pointer and scroll effects**
+
+- `components/ui/Parallax.tsx` — background drift, and panels that settle to full size as they arrive.
+- `components/ui/Magnetic.tsx` — buttons that lean toward the pointer.
+- `components/layout/DesktopEffects.tsx` — loads the cursor ring on the first mouse movement and the progress bar on the first scroll.
+- `components/visuals/HeroBackground.tsx` — shows the still artwork first, then loads its animated layer once the page has settled or the visitor interacts.
+- `components/sections/WhyAarsoftSystem.tsx` — the capability circle that steps through as the page scrolls.
+
+These run only on desktop with a precise pointer, except the capability circle:
+it depends on screen width and becomes a highlighted list below 1024px.
+
+**Navigation and page sections**
+
+- `hooks/usePresence.ts` — keeps a closing menu on screen long enough to play its exit.
+- `hooks/useGlide.ts` — slides the menu highlight and the active-link underline to their new place.
+- `components/layout/AmbientPause.tsx` — pauses looping animations in sections that are out of view.
+- `components/layout/SmoothScroll.tsx` — eases in-page anchor links. Page scrolling itself is native.
+
+Everything honours `prefers-reduced-motion`: entrances do not run, pointer and
+scroll effects are not attached, and looping animations stop.
 
 ## SEO
 
