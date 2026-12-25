@@ -1,6 +1,6 @@
-# Aarsoft Technologies — Website
+# Aarysoft Technologies — Website
 
-Premium marketing site for Aarsoft Technologies, built with Next.js App Router,
+Premium marketing site for Aarysoft Technologies, built with Next.js App Router,
 TypeScript and Tailwind CSS v4. Server-rendered and statically prerendered for
 SEO, with native scrolling, readable server content and desktop motion enhancements.
 
@@ -109,7 +109,7 @@ palette stays in one family. The four approved gradients are defined as
 `--gradient-primary`, `--gradient-dark`, `--gradient-lavender-fade` and
 `--gradient-gold-fade`.
 
-Type uses Poppins throughout, matching the Aarsoft brand site, with JetBrains
+Type uses Poppins throughout, matching the Aarysoft brand site, with JetBrains
 Mono kept only for code-like details.
 
 The root font size is fluid: 16px up to 1280px wide, rising to 20px by 1920px.
@@ -168,7 +168,7 @@ autoplaying. Reduced-motion visitors never get the video element at all.
 
 ## Footer wordmark
 
-The oversized "Aarsoft Technologies" in the footer is drawn as SVG text rather
+The oversized "Aarysoft" in the footer is drawn as SVG text rather
 than HTML. `textLength` pins the word to the full viewBox width and the SVG
 scales to its container, so the name always spans the footer exactly at any
 screen size — no clamp per breakpoint, and it can never wrap or be clipped.
