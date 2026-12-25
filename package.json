@@ -28,8 +28,6 @@
     "@modelcontextprotocol/sdk": "1.32.2",
     "@next/env": "15.5.31",
     "clsx": "^2.1.1",
-    "framer-motion": "^12.43.0",
-    "lenis": "1.3.11",
     "lucide-react": "0.544.0",
     "next": "15.5.31",
     "react": "19.1.9",
@@ -55,5 +53,11 @@
     "postcss": "8.5.28",
     "flatted": "3.6.1",
     "hono": "4.13.28"
-  }
+  },
+  "browserslist": [
+    "chrome 111",
+    "edge 111",
+    "firefox 111",
+    "safari 16.4"
+  ]
 }

@@ -14,6 +14,7 @@ const brandName = "Aarysoft";
 const address = {
   streetAddress: "2001-2002, IT Park",
   addressLocality: "Surat",
+  addressRegion: "Gujarat",
   addressCountry: "IN",
 } as const;
 

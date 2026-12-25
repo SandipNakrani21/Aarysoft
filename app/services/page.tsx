@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { services } from "@/data/services";
-import { buildMetadata, breadcrumbSchema } from "@/lib/seo";
+import { buildMetadata, breadcrumbSchema, listPageSchema } from "@/lib/seo";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHero } from "@/components/sections/PageHero";
 import { Section, SectionHeading } from "@/components/ui/Section";
@@ -14,7 +14,8 @@ import { CtaSection } from "@/components/sections/CtaSection";
 import { ProjectFitGuide } from "@/components/sections/ProjectFitGuide";
 
 export const metadata = buildMetadata({
-  title: "Software Development Services",
+  title: "Software Development Services in Surat, India | Aarysoft",
+  absoluteTitle: true,
   description:
     "Custom software, web and mobile development, AI and automation, UI/UX design, cloud and DevOps, ERP and CRM, and system integration from Aarysoft Technologies.",
   path: "/services",
@@ -32,6 +33,7 @@ export default function ServicesPage() {
   return (
     <>
       <JsonLd data={breadcrumbSchema([{ name: "Services", path: "/services" }])} />
+      <JsonLd data={listPageSchema("Software development services", "/services", services.map(({ title, slug }) => ({ name: title, path: `/services/${slug}` })))} />
 
       <PageHero
         eyebrow="Services"

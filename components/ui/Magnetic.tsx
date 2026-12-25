@@ -1,10 +1,12 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { useMotionValue, useSpring } from "framer-motion";
-import type { PointerEvent, ReactNode } from "react";
+import { useEffect, useRef, type PointerEvent, type ReactNode } from "react";
 import { useMotionTier } from "@/hooks/useMotionTier";
 import { SPRING_SOFT } from "@/lib/motion";
+import { createSpring } from "@/lib/spring";
+
+type Springs = { x: ReturnType<typeof createSpring>; y: ReturnType<typeof createSpring> };
+const clamp = (value: number) => Math.max(-1, Math.min(1, value));
 
 /**
  * Lets a primary call to action lean a few pixels toward the pointer.
@@ -13,44 +15,41 @@ import { SPRING_SOFT } from "@/lib/motion";
  * the button, so it reads as the control acknowledging you rather than
  * following you. Desktop pointers only; elsewhere it is a plain wrapper.
  */
-type MagneticProps = {
-  children: ReactNode;
-  className?: string;
-  max?: number;
-};
+export function Magnetic({ children, className = "inline-flex", max = 6 }: { children: ReactNode; className?: string; max?: number }) {
+  const enabled = useMotionTier() === "full";
+  const ref = useRef<HTMLSpanElement>(null);
+  const springs = useRef<Springs | null>(null);
 
-function PointerMagnetic({ children, className, max = 6 }: MagneticProps) {
-  const x = useSpring(useMotionValue(0), SPRING_SOFT);
-  const y = useSpring(useMotionValue(0), SPRING_SOFT);
+  useEffect(() => {
+    const element = ref.current;
+    return () => {
+      springs.current?.x.stop();
+      springs.current?.y.stop();
+      springs.current = null;
+      element?.style.removeProperty("transform");
+    };
+  }, [enabled]);
+
+  const start = () => {
+    const lean = { x: 0, y: 0 };
+    const paint = () => { if (ref.current) ref.current.style.transform = `translate3d(${lean.x.toFixed(2)}px, ${lean.y.toFixed(2)}px, 0)`; };
+    return {
+      x: createSpring((value) => { lean.x = value; paint(); }, SPRING_SOFT),
+      y: createSpring((value) => { lean.y = value; paint(); }, SPRING_SOFT),
+    };
+  };
 
   const onMove = (event: PointerEvent<HTMLSpanElement>) => {
     if (event.pointerType !== "mouse") return;
+    springs.current ??= start();
     const box = event.currentTarget.getBoundingClientRect();
-    // -1..1 across each axis, scaled to the cap.
-    const dx = (event.clientX - (box.left + box.width / 2)) / (box.width / 2);
-    const dy = (event.clientY - (box.top + box.height / 2)) / (box.height / 2);
-    x.set(Math.max(-1, Math.min(1, dx)) * max);
-    y.set(Math.max(-1, Math.min(1, dy)) * max * 0.6);
+    springs.current.x.set(clamp((event.clientX - (box.left + box.width / 2)) / (box.width / 2)) * max);
+    springs.current.y.set(clamp((event.clientY - (box.top + box.height / 2)) / (box.height / 2)) * max * 0.6);
   };
-
   const reset = () => {
-    x.set(0);
-    y.set(0);
+    springs.current?.x.set(0);
+    springs.current?.y.set(0);
   };
 
-  return (
-    <motion.span
-      className={className ?? "inline-flex"}
-      style={{ x, y }}
-      onPointerMove={onMove}
-      onPointerLeave={reset}
-    >
-      {children}
-    </motion.span>
-  );
-}
-
-export function Magnetic({ children, className = "inline-flex", max }: MagneticProps) {
-  if (useMotionTier() !== "full") return <span className={className}>{children}</span>;
-  return <PointerMagnetic className={className} max={max}>{children}</PointerMagnetic>;
+  return <span ref={ref} className={className} onPointerMove={enabled ? onMove : undefined} onPointerLeave={enabled ? reset : undefined}>{children}</span>;
 }

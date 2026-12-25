@@ -22,7 +22,7 @@ async function fixture(t, indexable = true) {
 }
 test('generated production output passes only with all approved routes and metadata', async t => {
   const dir = await fixture(t);
-  assert.equal((await validateProductionBuild(dir, true)).urls.length, 14);
+  assert.equal((await validateProductionBuild(dir, true)).urls.length, 22);
   await writeFile(join(dir, 'server/app/services.html'), '<meta name="robots" content="noindex, nofollow"/>');
   await assert.rejects(validateProductionBuild(dir, true));
 });

@@ -1,10 +1,9 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { useMotionValue, useSpring } from "framer-motion";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useMotionTier } from "@/hooks/useMotionTier";
 import { SPRING_SOFT } from "@/lib/motion";
+import { createSpring } from "@/lib/spring";
 
 const INTERACTIVE = "a, button, [role='button'], summary, label, select";
 const TEXT_ENTRY = "input, textarea, [contenteditable='true']";
@@ -24,17 +23,17 @@ const TEXT_ENTRY = "input, textarea, [contenteditable='true']";
  * visitors never mount the listener.
  */
 function FullPointerEffects() {
-  const tier = "full";
-
-  const x = useMotionValue(-100);
-  const y = useMotionValue(-100);
-  const ringX = useSpring(x, { stiffness: 520, damping: 42, mass: 0.4 });
-  const ringY = useSpring(y, { stiffness: 520, damping: 42, mass: 0.4 });
-  const scale = useSpring(1, SPRING_SOFT);
-  const opacity = useSpring(0, { stiffness: 200, damping: 30 });
+  const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (tier !== "full") return;
+    const ring = { x: -100, y: -100, scale: 1 };
+    const paint = () => { if (ref.current) ref.current.style.transform = `translate3d(${ring.x.toFixed(1)}px, ${ring.y.toFixed(1)}px, 0) scale(${ring.scale.toFixed(3)})`; };
+    const follow = { stiffness: 520, damping: 42, mass: 0.4 };
+    const x = createSpring((value) => { ring.x = value; paint(); }, follow);
+    const y = createSpring((value) => { ring.y = value; paint(); }, follow);
+    const scale = createSpring((value) => { ring.scale = value; paint(); }, { ...SPRING_SOFT, initial: 1, rest: 0.002 });
+    const show = (visible: boolean) => { if (ref.current) ref.current.style.opacity = visible ? "1" : "0"; };
+    let placed = false;
 
     let frame = 0;
     let last: PointerEvent | null = null;
@@ -45,15 +44,15 @@ function FullPointerEffects() {
       const event = last;
       if (!event) return;
 
-      x.set(event.clientX);
-      y.set(event.clientY);
+      if (placed) { x.set(event.clientX); y.set(event.clientY); }
+      else { x.jump(event.clientX); y.jump(event.clientY); placed = true; }
 
       const target = event.target as Element | null;
       if (target?.closest?.(TEXT_ENTRY)) {
-        opacity.set(0);
+        show(false);
         return;
       }
-      opacity.set(1);
+      show(true);
 
       const card = target?.closest?.(".card-box") as HTMLElement | null;
       scale.set(target?.closest?.(INTERACTIVE) ? 1.65 : card ? 1.25 : 1);
@@ -70,24 +69,23 @@ function FullPointerEffects() {
       last = event;
       if (!frame) frame = requestAnimationFrame(apply);
     };
-    const onLeave = () => opacity.set(0);
+    const onLeave = () => show(false);
 
     window.addEventListener("pointermove", onMove, { passive: true });
     document.documentElement.addEventListener("pointerleave", onLeave);
     return () => {
       if (frame) cancelAnimationFrame(frame);
+      x.stop(); y.stop(); scale.stop();
       window.removeEventListener("pointermove", onMove);
       document.documentElement.removeEventListener("pointerleave", onLeave);
     };
-  }, [tier, x, y, scale, opacity]);
-
-  if (tier !== "full") return null;
+  }, []);
 
   return (
-    <motion.div
+    <div
+      ref={ref}
       aria-hidden="true"
-      className="pointer-events-none fixed left-0 top-0 z-[70] -ml-4 -mt-4 h-8 w-8 rounded-full border border-[rgba(193,184,255,0.75)]"
-      style={{ x: ringX, y: ringY, scale, opacity }}
+      className="pointer-events-none fixed left-0 top-0 z-[70] -ml-4 -mt-4 h-8 w-8 rounded-full border border-[rgba(193,184,255,0.75)] opacity-0 transition-opacity duration-200"
     />
   );
 }

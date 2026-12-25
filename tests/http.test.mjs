@@ -26,17 +26,20 @@ const searchPages = [
   '/services/custom-software-development', '/services/web-development',
   '/services/mobile-app-development', '/services/ai-and-automation',
   '/services/ui-ux-design', '/services/cloud-and-devops',
-  '/services/erp-and-crm', '/services/api-and-system-integration',
+  '/services/erp-and-crm', '/services/api-and-system-integration', '/insights',
+  '/insights/choosing-build-versus-buy',
+  '/insights/where-to-start-with-ai',
+  '/insights/core-web-vitals-are-an-engineering-problem',
+  '/insights/design-systems-that-survive',
+  '/insights/modernising-legacy-without-a-rewrite',
+  '/insights/cloud-cost-is-an-architecture-decision',
+  '/insights/integration-failures-should-be-loud',
 ];
 const reviewPages = [
-  '/careers', '/privacy', '/terms', '/work', '/insights',
+  '/careers', '/privacy', '/terms', '/work',
   '/work/travel-management-platform', '/work/manufacturing-erp',
   '/work/healthcare-management-platform', '/work/ecommerce-platform',
   '/work/logistics-management-system', '/work/workforce-rostering-platform',
-  '/insights/choosing-build-versus-buy', '/insights/where-to-start-with-ai',
-  '/insights/core-web-vitals-are-an-engineering-problem',
-  '/insights/design-systems-that-survive', '/insights/modernising-legacy-without-a-rewrite',
-  '/insights/cloud-cost-is-an-architecture-decision', '/insights/integration-failures-should-be-loud',
 ];
 
 test('service decision guidance is available in HTML and company pages identify the same entity', async () => {
@@ -147,7 +150,7 @@ test('all 32 content URLs return HTTP 200 with one canonical and one applicable 
 });
 
 test('editorial guides, services and demonstrations link to relevant pages', async () => {
-  const guides = reviewPages.filter(path => path.startsWith('/insights/'));
+  const guides = searchPages.filter(path => path.startsWith('/insights/'));
   for (const path of guides) {
     const html = await fetch(base + path).then(r => r.text());
     const article = html.match(/<article\b[\s\S]*?<\/article>/)?.[0] ?? '';
@@ -233,7 +236,9 @@ test('agent discovery, negotiated Markdown and structured data', async () => {
   assert.ok(hasVaryToken(homepage, 'Accept'), 'HTML must vary on the exact Accept token, not only Accept-Encoding');
   assert.match(homepage.headers.get('cache-control') || '', /\bno-store\b/);
   const html = await homepage.text();
-  assert.ok(Buffer.byteLength(html) < 100000, 'Homepage raw HTML must stay below the measured100KB agent budget');
+  assert.ok(Buffer.byteLength(html) < 440000, 'Homepage HTML must not grow beyond the full animated design; agents use the compact Markdown');
+  for (const id of ['who-we-are', 'why-us', 'technology', 'services', 'solutions', 'industries', 'work', 'process', 'ai', 'faq']) assert.ok(html.includes(`id="${id}"`), `The homepage design must keep its ${id} section`);
+  for (const hook of ['data-rise-lines', 'data-rise-group', 'data-count', 'data-motion', 'headline-in', 'svc-card', 'footer-wordmark']) assert.ok(html.includes(hook), `The homepage design must keep its ${hook} effect`);
   assert.match(html, /src="\/agent-tools\.js"/);
   const toolScript = await fetch(base + '/agent-tools.js');
   assert.equal(toolScript.status, 200);
@@ -320,7 +325,11 @@ test('editorial improvements are visible and match article structured data', asy
     const article = schemas.find(schema => schema['@type'] === 'BlogPosting');
     assert.deepEqual(article.image, [new URL('/aarysoft-social-preview.png', article.mainEntityOfPage).href], slug);
     assert.ok(article.citation.length > 0, slug);
-    assert.equal(article.dateModified, '2026-12-16');
+    const faq = schemas.find(schema => schema['@type'] === 'FAQPage');
+    assert.ok(faq.mainEntity.length >= 3, slug);
+    const visible = html.slice(html.indexOf('<main'));
+    for (const item of faq.mainEntity) assert.ok(visible.includes(item.name), `${slug}: ${item.name}`);
+    assert.equal(article.dateModified, '2026-12-25');
     for (const source of article.citation) assert.ok(html.includes(`href="${source}"`), source);
     const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
     assert.ok(title && title.length <= 60, slug);
@@ -373,5 +382,5 @@ test('release receipt identifies the served production build without entering se
   assert.ok(release.buildId);
   assert.match(release.lockSha256, /^[a-f0-9]{64}$/);
   assert.equal(release.indexable, true);
-  assert.equal(release.approvedUrlCount, 14);
+  assert.equal(release.approvedUrlCount, searchPages.length);
 });

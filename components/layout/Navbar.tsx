@@ -12,9 +12,11 @@ import { MegaMenu } from "./MegaMenu";
 import { Logo } from "@/components/ui/Logo";
 import { cn } from "@/lib/utils";
 import { ReadyButton } from "@/components/ui/ReadyButton";
+import { useGlide } from "@/hooks/useGlide";
+import { usePresence } from "@/hooks/usePresence";
 
-/* Layers that can sit over the page without being its ground: the bar, loaders, the cookie notice. */
-const OVERLAYS = "header, .intro-loader, .route-loader, [aria-labelledby='cookie-title']";
+/* Layers that can sit over the page without being its ground: the bar and the cookie notice. */
+const OVERLAYS = "header, [aria-labelledby='cookie-title']";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -39,7 +41,7 @@ export function Navbar() {
    * whether it reads light or dark. An IntersectionObserver watches every
    * `.dark-section` against a one-pixel line through the middle of the bar:
    * intersection results determine the palette without reading layout during hydration or scrolling.
-   * Loaders and the cookie notice are not sections, so they are never
+   * The cookie notice is not a section, so it is never
    * mistaken for the ground.
    */
   useEffect(() => {
@@ -186,7 +188,17 @@ export function Navbar() {
   }, [cancelClose]);
   useEffect(() => cancelClose, [cancelClose]);
 
-  const activeMenu = mainNav.find((item) => item.label === menu && item.menu);
+  /* The last open menu stays rendered while its panel folds away. */
+  const [shownMenu, setShownMenu] = useState(menu);
+  if (menu && menu !== shownMenu) setShownMenu(menu);
+  const mega = usePresence(menu !== null);
+  const drawer = usePresence(open);
+  const activeMenu = mega.mounted ? mainNav.find((item) => item.label === (menu ?? shownMenu) && item.menu) : undefined;
+
+  /* The underline slides to the new page's link. */
+  const linksRef = useRef<HTMLUListElement>(null);
+  const underlineRef = useRef<HTMLSpanElement>(null);
+  useGlide(underlineRef, linksRef, pathname);
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
@@ -231,7 +243,7 @@ export function Navbar() {
                 : "border border-transparent bg-transparent",
             )}
           >
-            <div className="shrink-0">
+            <div className="nav-in shrink-0">
               {/* Full lockup; a touch taller so "TECHNOLOGIES" stays legible. */}
               {/* The open mobile menu is white, so it always takes the black word. */}
               <Logo
@@ -242,14 +254,15 @@ export function Navbar() {
               />
             </div>
 
-          <ul className="hidden items-center lg:flex xl:gap-1">
-            {mainNav.map((item) => {
+          <ul ref={linksRef} className="hidden items-center lg:flex xl:gap-1">
+            {mainNav.map((item, i) => {
               const hasMenu = Boolean(item.menu);
               const expanded = menu === item.label;
               return (
                 <li
                   key={item.href}
-                  className="relative flex items-center"
+                  className="nav-in relative flex items-center"
+                  style={{ animationDelay: `${0.1 + i * 0.04}s` }}
                   onMouseEnter={hasMenu ? () => openMenu(item.label) : closeMenuSoon}
                   onMouseLeave={hasMenu ? closeMenuSoon : undefined}
                 >
@@ -269,6 +282,7 @@ export function Navbar() {
                     {item.label}
                     {isActive(item.href) && (
                       <span
+                        ref={underlineRef}
                         aria-hidden="true"
                         className={cn(
                           "bg-gradient-primary absolute -bottom-0.5 h-[2px] rounded-full",
@@ -305,7 +319,7 @@ export function Navbar() {
             })}
           </ul>
 
-          <div className="flex items-center gap-2">
+          <div className="nav-in flex items-center gap-2" style={{ animationDelay: "0.35s" }}>
             {/* Wrapper handles the breakpoint: `hidden` on the button itself
                 would lose to the `inline-flex` in the button base styles. */}
             <span className="hidden sm:block">
@@ -347,7 +361,8 @@ export function Navbar() {
                     if (!e.currentTarget.contains(e.relatedTarget as Node)) closeMenuSoon();
                   }}
                   onFocus={cancelClose}
-                  className="absolute inset-x-0 top-full hidden pt-3 lg:block"
+                  data-closing={mega.closing || undefined}
+                  className="nav-unfold absolute inset-x-0 top-full hidden pt-3 lg:block"
                 >
                   <MegaMenu
                     label={activeMenu.label}
@@ -363,9 +378,10 @@ export function Navbar() {
       </header>
 
 
-        {open && (
+        {drawer.mounted && (
           <div
             id="mobile-menu"
+            data-closing={drawer.closing || undefined}
             ref={dialogRef}
             role="dialog"
             aria-modal="true"
@@ -373,7 +389,7 @@ export function Navbar() {
             onClick={(event) => {
               if ((event.target as HTMLElement).closest("a")) setOpen(false);
             }}
-            className="fixed inset-0 z-[60] flex flex-col bg-white pt-[var(--nav-h)] lg:hidden"
+            className="drawer-in fixed inset-0 z-[60] flex flex-col bg-white pt-[var(--nav-h)] lg:hidden"
           >
             <button type="button" onClick={() => setOpen(false)} aria-label="Close menu" className="absolute right-4 top-4 z-10 flex h-12 w-12 items-center justify-center rounded-md border border-ink-200 text-ink-900"><X aria-hidden="true" className="h-5 w-5" /></button>
             <div className="absolute left-5 top-4 z-10">
@@ -388,7 +404,8 @@ export function Navbar() {
                   return (
                     <li
                       key={item.href}
-                      className="border-b border-ink-200"
+                      className="nav-settle border-b border-ink-200"
+                      style={{ animationDelay: `${0.06 + i * 0.045}s` }}
                     >
                       <div className="flex items-center justify-between gap-4">
                         <Link
@@ -423,11 +440,8 @@ export function Navbar() {
                       </div>
 
 
-                        {item.menu && groupOpen && (
-                          <div
-                            id={`mobile-group-${i}`}
-                            className="overflow-hidden"
-                          >
+                        {item.menu && (
+                          <div id={`mobile-group-${i}`} inert={!groupOpen} data-open={groupOpen || undefined} className="mobile-group">
                             <ul className="grid gap-0.5 pb-4">
                               {item.menu.items.map((sub) => {
                                 const Icon = navigationIcon(sub.icon);

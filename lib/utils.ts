@@ -3,22 +3,6 @@ export function cn(...classes: (string | false | null | undefined)[]): string {
 }
 
 /**
- * Splits a headline into balanced lines for the masked text reveal, so a
- * long heading breaks at word boundaries instead of wherever the box ends.
- */
-export function splitHeadline(text: string, maxChars = 24): string[] {
-  return text.split(" ").reduce<string[]>((lines, word) => {
-    const last = lines[lines.length - 1];
-    if (last && `${last} ${word}`.length <= maxChars) {
-      lines[lines.length - 1] = `${last} ${word}`;
-    } else {
-      lines.push(word);
-    }
-    return lines;
-  }, []);
-}
-
-/**
  * Splits a headline into exactly two balanced lines, breaking at the word
  * boundary closest to the halfway point. Used for titles that come from data
  * and so cannot be hand-split.

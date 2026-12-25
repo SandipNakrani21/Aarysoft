@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { site } from "@/data/site";
 import { brandLogo } from "@/lib/brand-logo";
+import { serviceNames } from "@/data/service-options";
 import { canonicalUrl, isIndexablePath } from "@/lib/indexing";
 
 const organizationId = `${site.url}/#organization`;
@@ -101,6 +102,7 @@ export function organizationSchema() {
     email: site.contact.email,
     telephone: site.contact.phoneHref,
     areaServed: deliveryAreas,
+    knowsAbout: serviceNames,
     publishingPrinciples: `${canonicalUrl("/about")}#editorial-approach`,
     contactPoint: {
       "@type": "ContactPoint",
@@ -146,6 +148,25 @@ export function organizationPageSchema(type: "AboutPage" | "ContactPage", name: 
     inLanguage: "en",
     mainEntity: { "@id": organizationId },
     isPartOf: { "@id": websiteId },
+  };
+}
+
+/** A directory page and the pages it lists, in their visible order. */
+export function listPageSchema(name: string, path: string, items: { name: string; path: string }[]) {
+  const url = canonicalUrl(path);
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${url}#webpage`,
+    name,
+    url,
+    inLanguage: "en",
+    isPartOf: { "@id": websiteId },
+    publisher: { "@id": organizationId },
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: items.map((item, i) => ({ "@type": "ListItem", position: i + 1, name: item.name, url: canonicalUrl(item.path) })),
+    },
   };
 }
 
@@ -214,6 +235,8 @@ export function articleSchema(post: {
   date: string;
   author: string;
   slug: string;
+  category: string;
+  wordCount: number;
   references?: { label: string; href: string }[];
   updated?: string;
 }) {
@@ -226,9 +249,12 @@ export function articleSchema(post: {
     ...(post.updated ? { dateModified: post.updated } : {}),
     image: [shareImage],
     inLanguage: "en",
-    author: { "@type": "Organization", name: post.author, url: `${site.url}/about` },
+    articleSection: post.category,
+    wordCount: post.wordCount,
+    author: { "@type": "Organization", name: post.author, url: `${site.url}/about#editorial-approach`, parentOrganization: { "@id": organizationId } },
     publisher: { "@id": organizationId },
     mainEntityOfPage: `${site.url}/insights/${post.slug}`,
+    isPartOf: { "@id": websiteId },
     ...(post.references?.length ? { citation: post.references.map(reference => reference.href) } : {}),
   };
 }

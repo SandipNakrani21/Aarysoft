@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useGlide } from "@/hooks/useGlide";
 import type { NavLink } from "@/data/navigation";
 import { navigationIcon } from "@/components/ui/NavigationIcon";
 import { cn } from "@/lib/utils";
@@ -18,8 +19,8 @@ type Menu = NonNullable<NavLink["menu"]>;
  *  - a dark preview card that follows that same highlight, showing the
  *    item's icon, full description and a link through.
  *
- * Panels mount immediately so links are ready with their controls. Hover
- * and focus update the preview using CSS color/transform transitions.
+ * The contents settle in on a short stagger, and the panel eases to its new
+ * height when switching between menus. Reduced motion skips all of it.
  */
 export function MegaMenu({
   label,
@@ -39,8 +40,25 @@ export function MegaMenu({
   const current = menu.items[Math.min(focus, menu.items.length - 1)];
   const CurrentIcon = navigationIcon(current.icon);
 
+  const listRef = useRef<HTMLUListElement>(null);
+  const markerRef = useRef<HTMLSpanElement>(null);
+  useGlide(markerRef, listRef, `${label}-${focus}`, 320);
+
+  const panelRef = useRef<HTMLDivElement>(null);
+  const height = useRef(0);
+  useLayoutEffect(() => {
+    const panel = panelRef.current;
+    if (!panel) return;
+    const next = panel.offsetHeight;
+    if (height.current && height.current !== next && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      panel.animate([{ height: `${height.current}px` }, { height: `${next}px` }], { duration: 400, easing: "cubic-bezier(0.16, 1, 0.3, 1)" });
+    }
+    height.current = next;
+  }, [label]);
+
   return (
     <div
+      ref={panelRef}
       className="overflow-hidden rounded-[0_var(--card-r)_0_var(--card-r)] border border-ink-200/70 bg-white shadow-[0_30px_70px_-24px_rgba(13,12,21,0.4)]"
     >
 
@@ -50,7 +68,7 @@ export function MegaMenu({
         >
           {/* Intro */}
           <div
-            className="col-span-3 flex flex-col rounded-[0_16px_0_16px] bg-lavender-faint p-6"
+            className="nav-settle col-span-3 flex flex-col rounded-[0_16px_0_16px] bg-lavender-faint p-6"
           >
             <span className="inline-flex items-center gap-2.5 text-[0.75rem] font-medium uppercase tracking-[0.18em] text-ink-500">
               <span aria-hidden="true" className="h-px w-6 bg-gradient-primary" />
@@ -74,15 +92,17 @@ export function MegaMenu({
 
           {/* Links, with a highlight that glides between them */}
           <ul
+            ref={listRef}
             className="col-span-6 grid content-start grid-cols-2 gap-1 py-1"
           >
             {menu.items.map((sub, i) => {
               const Icon = navigationIcon(sub.icon);
               const on = i === focus;
               return (
-                <li key={sub.href} className="relative">
+                <li key={sub.href} className="nav-settle relative" style={{ animationDelay: `${0.08 + (i + 1) * 0.03}s` }}>
                   {on && (
                     <span
+                      ref={markerRef}
                       aria-hidden="true"
                       className="absolute inset-0 rounded-[0_14px_0_14px] bg-lavender-faint"
                     />
@@ -118,7 +138,7 @@ export function MegaMenu({
 
           {/* Preview of the highlighted item */}
           <div
-            className="dark-section relative col-span-3 flex min-h-[15rem] flex-col overflow-hidden rounded-[0_16px_0_16px] bg-ink-900 p-6 text-white"
+            className="nav-settle dark-section relative col-span-3 flex min-h-[15rem] flex-col overflow-hidden rounded-[0_16px_0_16px] bg-ink-900 p-6 text-white"
             style={{ backgroundColor: "var(--color-black)" }}
           >
             <span
@@ -129,12 +149,12 @@ export function MegaMenu({
 
               <div
                 key={current.href}
-                className="relative flex flex-1 flex-col"
+                className="nav-settle relative flex flex-1 flex-col"
               >
                 <span className="flex h-12 w-12 items-center justify-center rounded-[0_14px_0_14px] bg-gradient-primary text-ink-900">
                   <CurrentIcon className="h-6 w-6" strokeWidth={1.6} aria-hidden="true" />
                 </span>
-                <p className="mt-5 w-fit text-lg font-semibold leading-snug text-ink-900">{current.label}</p>
+                <p className="text-gradient mt-5 w-fit text-lg font-semibold leading-snug">{current.label}</p>
                 {current.description && (
                   <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-300">{current.description}</p>
                 )}
@@ -156,7 +176,7 @@ export function MegaMenu({
 
           {/* Footer strip */}
           <div
-            className="col-span-12 flex items-center justify-between rounded-[0_14px_0_14px] border-t border-ink-100 px-3 pb-1 pt-3 text-[0.9375rem]"
+            className="nav-settle col-span-12 flex items-center justify-between rounded-[0_14px_0_14px] border-t border-ink-100 px-3 pb-1 pt-3 text-[0.9375rem]"
           >
             <span className="text-ink-500">Not sure where to start?</span>
             <Link

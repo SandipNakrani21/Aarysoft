@@ -1,17 +1,30 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Search, X } from "lucide-react";
 import type { ArticleSummary, Category } from "@/data/article-types";
 import { formatDate, cn } from "@/lib/utils";
+
+const TIMING = { duration: 400, easing: "cubic-bezier(0.16, 1, 0.3, 1)" } as const;
+type Snapshot = { pill?: DOMRect; list: DOMRect; cards: Map<string, { box: DOMRect; node: HTMLElement }> };
 
 /** Category filtering and text search over the article list. */
 export function InsightsBrowser({ posts, categories }: { posts: ArticleSummary[]; categories: readonly Category[] }) {
   const [active, setActive] = useState<Category | "All">("All");
   const [query, setQuery] = useState("");
-  const reduced = useReducedMotion();
+  const pillRef = useRef<HTMLSpanElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+  const before = useRef<Snapshot | null>(null);
+
+  /* Positions just before a filter change, so the move can be animated. */
+  const capture = () => {
+    const root = listRef.current;
+    if (!root || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const cards: Snapshot["cards"] = new Map();
+    for (const node of root.querySelectorAll<HTMLElement>("[data-card]")) cards.set(node.dataset.card!, { box: node.getBoundingClientRect(), node });
+    before.current = { pill: pillRef.current?.getBoundingClientRect(), list: root.getBoundingClientRect(), cards };
+  };
   useEffect(() => {
     const restore = () => {
       const params = new URLSearchParams(window.location.search);
@@ -24,6 +37,7 @@ export function InsightsBrowser({ posts, categories }: { posts: ArticleSummary[]
     return () => window.removeEventListener("popstate", restore);
   }, [categories]);
   const update = (nextQuery: string, nextCategory: Category | "All", push = false) => {
+    capture();
     setQuery(nextQuery);
     setActive(nextCategory);
     const url = new URL(window.location.href);
@@ -44,6 +58,45 @@ export function InsightsBrowser({ posts, categories }: { posts: ArticleSummary[]
       return matchesCategory && matchesQuery;
     });
   }, [active, query, posts]);
+
+  /* The pill slides to its new category, remaining cards glide to their new
+     places, and removed cards fade out where they were. */
+  useLayoutEffect(() => {
+    const previous = before.current;
+    const root = listRef.current;
+    before.current = null;
+    if (!previous || !root) return;
+    const pill = pillRef.current;
+    if (pill && previous.pill) {
+      const box = pill.getBoundingClientRect();
+      if (box.left !== previous.pill.left || box.width !== previous.pill.width) {
+        pill.animate([{ transformOrigin: "0 0", transform: `translateX(${previous.pill.left - box.left}px) scaleX(${previous.pill.width / box.width})` }, { transformOrigin: "0 0", transform: "none" }], TIMING);
+      }
+    }
+    const top = root.getBoundingClientRect();
+    const remaining = new Set<string>();
+    for (const node of root.querySelectorAll<HTMLElement>("[data-card]")) {
+      const slug = node.dataset.card!;
+      remaining.add(slug);
+      const old = previous.cards.get(slug)?.box;
+      if (!old) continue;
+      const box = node.getBoundingClientRect();
+      const x = old.left - box.left;
+      const y = old.top - previous.list.top - (box.top - top.top);
+      if (x || y) node.animate([{ transform: `translate(${x}px, ${y}px)` }, { transform: "none" }], TIMING);
+    }
+    for (const [slug, { box, node }] of previous.cards) {
+      if (remaining.has(slug)) continue;
+      const ghost = document.createElement("div");
+      ghost.append(...[...node.childNodes].map((child) => child.cloneNode(true)));
+      ghost.setAttribute("aria-hidden", "true");
+      ghost.inert = true;
+      Object.assign(ghost.style, { position: "absolute", pointerEvents: "none", left: `${box.left - previous.list.left}px`, top: `${box.top - previous.list.top}px`, width: `${box.width}px`, height: `${box.height}px` });
+      root.append(ghost);
+      const fade = ghost.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(0.97)" }], { ...TIMING, fill: "forwards" });
+      fade.onfinish = fade.oncancel = () => ghost.remove();
+    }
+  }, [filtered]);
 
   return (
     <div>
@@ -68,12 +121,7 @@ export function InsightsBrowser({ posts, categories }: { posts: ArticleSummary[]
                   )}
                 >
                   {isActive && (
-                    <motion.span
-                      layoutId={reduced ? undefined : "insight-pill"}
-                      aria-hidden="true"
-                      className="absolute inset-0 rounded-full bg-ink-900"
-                      transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                    />
+                    <span ref={pillRef} aria-hidden="true" className="absolute inset-0 rounded-full bg-ink-900" />
                   )}
                   <span className="relative">{category}</span>
                 </button>
@@ -118,6 +166,7 @@ export function InsightsBrowser({ posts, categories }: { posts: ArticleSummary[]
         {query && ` matching “${query}”`}
       </p>
 
+      <div ref={listRef} className="relative">
       {filtered.length === 0 ? (
         <div className="hairline mt-8 rounded-[var(--radius-lg)] p-12 text-center">
           <p className="font-display text-2xl text-ink-900">No articles found.</p>
@@ -136,17 +185,8 @@ export function InsightsBrowser({ posts, categories }: { posts: ArticleSummary[]
         </div>
       ) : (
         <ul className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          <AnimatePresence mode="popLayout" initial={false}>
             {filtered.map((post) => (
-              <motion.li
-                key={post.slug}
-                layout={!reduced}
-                initial={false}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.97 }}
-                transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                className=""
-              >
+              <li key={post.slug} data-card={post.slug}>
                 <Link
                   href={`/insights/${post.slug}`}
                   className="card-box group flex h-full flex-col p-7"
@@ -171,11 +211,11 @@ export function InsightsBrowser({ posts, categories }: { posts: ArticleSummary[]
                     <span>{post.readingTime} min read</span>
                   </span>
                 </Link>
-              </motion.li>
+              </li>
             ))}
-          </AnimatePresence>
         </ul>
       )}
+      </div>
     </div>
   );
 }

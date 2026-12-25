@@ -1,7 +1,6 @@
 "use client";
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import type Lenis from "lenis";
 function focusTarget(target: HTMLElement, smooth: boolean) {
   if (!target.matches("a, button, input, select, textarea, [tabindex]")) target.tabIndex = -1;
   target.focus({ preventScroll: true });
@@ -70,4 +69,3 @@ export function SmoothScroll() {
   }, [pathname]);
   return null;
 }
-declare global { interface Window { __lenis?: Lenis; } }

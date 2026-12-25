@@ -1,18 +1,258 @@
-import { footerDirectoryHtml } from "@/data/footer-directory";
-import { site } from "@/lib/site-config";
+import Link from "next/link";
+import type { ComponentType } from "react";
+import { Facebook, Instagram, Linkedin } from "lucide-react";
+import { WhatsAppIcon, XIcon } from "@/components/ui/BrandIcons";
+import { footerNav, legalNav, site } from "@/data/site";
 import { Logo } from "@/components/ui/Logo";
-import { CookieConsent } from "./CookieConsent";
+import { ArrowIcon } from "@/components/ui/Button";
+import { Reveal } from "@/components/ui/Reveal";
+import { RevealGroup, RevealItem } from "@/components/ui/RevealGroup";
+import { CookieConsent } from "@/components/layout/CookieConsent";
 
-/** A server-rendered directory; only the consent control needs hydration. */
+/**
+ * Social platforms are stored as keys in the data file, resolved here.
+ * WhatsApp and X are drawn locally because Lucide ships neither mark.
+ */
+const socialIcons: Record<
+  string,
+  ComponentType<{ className?: string; strokeWidth?: number }>
+> = {
+  linkedin: Linkedin,
+  instagram: Instagram,
+  facebook: Facebook,
+  whatsapp: WhatsAppIcon,
+  twitter: XIcon,
+};
+
 export function Footer() {
-  return <footer className="home-band home-dark dark-section">
-    <div className="container-x">
-      <div className="home-grid">
-        <div><Logo imageClassName="h-14" /><p className="mt-5 max-w-sm">Software development from {site.headquarters}, with remote delivery for international teams.</p></div>
-        <div className="contents" dangerouslySetInnerHTML={{ __html: footerDirectoryHtml }} />
-        <div><h2 className="text-xl font-semibold">Contact</h2><address className="mt-4 break-words not-italic"><a className="home-link" href={`mailto:${site.contact.email}`}>{site.contact.email}</a><br /><a className="home-link" href={`tel:${site.contact.phoneHref}`}>{site.contact.phone}</a><p className="mt-3">{site.contact.location}</p></address><p className="mt-3">Enquiries {site.contact.enquiryHours}</p><ul className="home-index">{site.social.map(item => <li key={item.label}><a className="home-link" href={item.href} rel="noopener noreferrer" target="_blank">{item.label}</a></li>)}</ul></div>
+  const year = new Date().getFullYear();
+
+  return (
+    <footer
+      className="dark-section relative overflow-hidden text-white"
+      style={{ backgroundColor: "var(--color-black)" }}
+    >
+      {/* Brand rule and glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px"
+        style={{
+          background: "var(--gradient-primary)",
+          opacity: 0.5,
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="brand-grid-dark pointer-events-none absolute inset-0 opacity-50"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-40 -top-40 h-[420px] w-[420px] rounded-full opacity-[0.13] soft-glow"
+        style={{ background: "var(--gradient-primary)" }}
+      />
+
+      <div className="container-x relative">
+        {/* Columns settle in left to right as the footer comes into view. */}
+        <RevealGroup
+          stagger={0.08}
+          className="grid gap-8 pb-4 pt-8 md:grid-cols-2 md:pb-5 md:pt-9 lg:flex lg:justify-between lg:gap-6 xl:gap-8"
+        >
+          {/* Brand column */}
+          <RevealItem className="md:col-span-2 lg:min-w-0 lg:flex-[0_1_20rem]">
+            {/* Full lockup, tagline included. In the single row it scales to the
+                column width rather than holding a fixed height. */}
+            <Logo
+              variant="full"
+              className="lg:w-full lg:max-w-[18rem]"
+              imageClassName="h-16 lg:h-auto lg:w-full"
+            />
+
+            <p className="mt-[0.65rem] max-w-[40ch] text-[1rem] leading-relaxed text-ink-300 lg:text-[0.9375rem] xl:text-[0.9375rem]">
+              A digital engineering and product development partner helping startups,
+              businesses and agencies build software that drives real business impact.
+            </p>
+
+          </RevealItem>
+
+          {/* Link columns keep their natural width; the row spreads the spare
+              space into equal gaps. From xl each label holds one line and only the
+              brand column gives way; below that, long labels wrap to fit. */}
+          {footerNav.map((group) => (
+            <RevealItem key={group.title} className="lg:flex-[0_1_auto] xl:flex-none">
+            <nav aria-label={group.title}>
+              <h2 className="text-[0.875rem] font-semibold uppercase tracking-[0.16em] text-lavender lg:text-[0.75rem] lg:tracking-[0.12em] xl:text-[0.8125rem] xl:tracking-[0.16em]">
+                {group.title}
+              </h2>
+              <ul className="mt-4 space-y-2.5">
+                {group.links.map((link) => {
+                  const FooterLink = link.href.includes("#") ? "a" : Link;
+                  return (
+                    <li key={`${group.title}-${link.label}`}>
+                      <FooterLink
+                        href={link.href}
+                        className="link-rise link-rise-flat text-[1rem] text-ink-300 lg:text-[0.9375rem] xl:whitespace-nowrap xl:text-[0.9375rem] transition-colors duration-200 hover:text-white"
+                      >
+                        {link.label}
+                      </FooterLink>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+            </RevealItem>
+          ))}
+
+          {/* Contact column */}
+          <RevealItem className="min-w-0 md:col-span-2 lg:flex-[0_1_17rem]">
+            <h2 className="text-[0.875rem] font-semibold uppercase tracking-[0.16em] text-lavender lg:text-[0.75rem] lg:tracking-[0.12em] xl:text-[0.8125rem] xl:tracking-[0.16em]">
+              Contact
+            </h2>
+            <ul className="mt-4 space-y-2.5 text-[1rem] text-ink-300 lg:text-[0.9375rem] xl:text-[0.9375rem]">
+              <li>
+                <a
+                  href={`mailto:${site.contact.email}`}
+                  className="link-rise link-rise-flat break-words transition-colors duration-200 hover:text-white"
+                >
+                  {site.contact.email}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`tel:${site.contact.phoneHref}`}
+                  className="link-rise link-rise-flat transition-colors duration-200 hover:text-white"
+                >
+                  {site.contact.phone}
+                </a>
+              </li>
+              <li className="max-w-[28ch]">{site.contact.location}</li>
+              <li>Enquiries {site.contact.enquiryHours}</li>
+            </ul>
+
+            {/* Social icons sit with the rest of the ways to reach us: three across, five in two rows. */}
+            <ul className="mt-5 grid w-max grid-cols-3 gap-3">
+              {site.social.map((item) => {
+                const Icon = socialIcons[item.icon];
+                if (!Icon) return null;
+                return (
+                  <li key={item.label}>
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={item.label}
+                      title={item.label}
+                      className="btn-cut relative isolate flex h-14 w-14 items-center justify-center btn-shape text-white [--btn-line:rgba(193,184,255,0.5)] [--cut-w:0.875rem] transition-[color,translate] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:text-ink-900 focus-visible:text-ink-900"
+                    >
+                      <Icon className="h-6 w-6" strokeWidth={1.7} aria-hidden="true" />
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+
+            {/* Matches the social buttons: a bordered pill that fills with the gradient */}
+            <Link
+              href="/contact"
+              className="btn-cut group/btn relative isolate mt-6 inline-flex h-14 items-center gap-2.5 btn-shape px-7 text-[1.0625rem] font-medium text-white [--btn-line:rgba(193,184,255,0.5)] transition-colors duration-300 hover:text-ink-900"
+            >
+              Start a project
+              <ArrowIcon />
+            </Link>
+          </RevealItem>
+        </RevealGroup>
+
+        {/*
+         * Oversized wordmark drawn as SVG rather than text.
+         *
+         * `textLength` pins the word to the full viewBox width and the SVG
+         * scales to its container, so the name always spans the footer
+         * exactly — the size follows the screen instead of needing a clamp
+         * per breakpoint, and it can never be clipped or wrap.
+         *
+         * A vertical mask fades the wordmark while its fill follows the shared
+         * horizontal brand gradient. Hover brings up the fill's opacity.
+         *
+         * It rises in slowly, last, as the page's closing gesture.
+         */}
+        <Reveal distance={40} duration={1.3} delay={0.15}>
+        <div
+          aria-hidden="true"
+          className="group mx-auto w-[70%] select-none md:w-[50%]"
+          style={{
+            WebkitMaskImage:
+              "linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.62) 42%, rgba(0,0,0,0.22) 72%, rgba(0,0,0,0.15) 100%)",
+            maskImage:
+              "linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.62) 42%, rgba(0,0,0,0.22) 72%, rgba(0,0,0,0.15) 100%)",
+          }}
+        >
+          {/*
+           * The viewBox frames the capital letters with room for the rounded
+           * glyphs. The natural word width stays close to 1000 units.
+           */}
+          <svg
+            viewBox="0 0 1000 146"
+            width="100%"
+            preserveAspectRatio="xMidYMid meet"
+            className="block"
+            role="presentation"
+          >
+            <defs>
+              <linearGradient id="footer-wordmark" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="var(--color-lavender)" />
+                <stop offset="100%" stopColor="var(--color-gold)" />
+              </linearGradient>
+            </defs>
+
+            <text
+              x="500"
+              y="134"
+              textAnchor="middle"
+              textLength="1000"
+              lengthAdjust="spacingAndGlyphs"
+              fill="url(#footer-wordmark)"
+              className="opacity-[0.62] transition-opacity duration-[900ms] ease-[cubic-bezier(0.55,0,1,0.45)] group-hover:opacity-100"
+              style={{
+                fontFamily: "var(--font-body), sans-serif",
+                fontSize: "179px",
+                fontWeight: 600,
+                letterSpacing: "0.05em",
+              }}
+            >
+              {site.shortName.toUpperCase()}
+            </text>
+          </svg>
+        </div>
+        </Reveal>
+
+        {/*
+         * Three columns rather than a flex row: the empty first column is
+         * what keeps the copyright centred on the footer itself while the
+         * legal links sit right. A two-item flex would centre it between
+         * the two instead.
+         */}
+        <div className="grid gap-3 border-t border-[rgba(193,184,255,0.14)] py-4 text-center text-[1.0625rem] text-ink-500 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:items-center">
+          <span aria-hidden="true" className="hidden lg:block" />
+          <p className="whitespace-nowrap [font-size:clamp(0.5625rem,3.3vw,1.0625rem)]">
+            © {year} {site.name}. All rights reserved.
+          </p>
+          <ul className="flex flex-wrap items-center justify-center gap-6 lg:justify-end">
+            {legalNav.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  data-text={item.label}
+                  className="link-gradient transition-colors duration-200 hover:text-white"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+            {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID && (
+              <li><CookieConsent measurementId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID} /></li>
+            )}
+          </ul>
+        </div>
       </div>
-      <div className="home-actions border-t border-white/20 pt-6 text-sm"><p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p><a className="home-link" href="/privacy">Privacy Policy</a><a className="home-link" href="/terms">Terms of Use</a>{process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID && <CookieConsent measurementId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID} />}</div>
-    </div>
-  </footer>;
+    </footer>
+  );
 }

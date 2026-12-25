@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { productionOrigin } from '../config/production-origin.mjs';
 
-export const approvedSearchPaths = ['/', '/about', '/contact', '/industries', '/services', '/solutions', ...['custom-software-development', 'web-development', 'mobile-app-development', 'ai-and-automation', 'ui-ux-design', 'cloud-and-devops', 'erp-and-crm', 'api-and-system-integration'].map(slug => '/services/' + slug)];
+export const approvedSearchPaths = ['/', '/about', '/contact', '/industries', '/services', '/solutions', '/insights', ...['custom-software-development', 'web-development', 'mobile-app-development', 'ai-and-automation', 'ui-ux-design', 'cloud-and-devops', 'erp-and-crm', 'api-and-system-integration'].map(slug => '/services/' + slug), ...['choosing-build-versus-buy', 'where-to-start-with-ai', 'core-web-vitals-are-an-engineering-problem', 'design-systems-that-survive', 'modernising-legacy-without-a-rewrite', 'cloud-cost-is-an-architecture-decision', 'integration-failures-should-be-loud'].map(slug => '/insights/' + slug)];
 
 // Inspect generated output, not only source configuration. This runs before
 // the deployable standalone bundle is packaged.
@@ -20,7 +20,7 @@ export async function validateProductionBuild(distDir, requireIndexing = false) 
   const sitemap = await readFile(join(distDir, 'server/app/sitemap.xml.body'), 'utf8');
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
   const dates = [...sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(match => match[1]);
-  assert.equal(urls.length, 14, 'All approved search pages must be in the generated sitemap.');
+  assert.equal(urls.length, approvedSearchPaths.length, 'All approved search pages must be in the generated sitemap.');
   assert.deepEqual([...urls].sort(), approvedSearchPaths.map(path => new URL(path, productionOrigin).href).sort(), 'Sitemap must match the approved routes, not merely its URL count.');
   assert.equal(dates.length, urls.length);
   for (const date of dates) assert.ok(Number.isFinite(Date.parse(date)) && Date.parse(date.length === 10 ? `${date}T00:00:00+05:30` : date) <= Date.now(), `Invalid lastmod: ${date}`);

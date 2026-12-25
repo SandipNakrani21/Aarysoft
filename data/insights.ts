@@ -1,11 +1,9 @@
 import { articleNotes, type ArticleNotes } from './insight-notes';
+import { articleDetails, type ArticleDetails } from './insight-details';
 
-/**
- * Sample editorial content. Replace `posts` with real articles — the page
- * derives categories, the featured item and reading time from this array.
- */
+/** Published guides. Reading time, word count and the featured item are derived below. */
 
-export type Post = ArticleNotes & {
+export type Post = ArticleNotes & Pick<ArticleDetails, "faqs"> & {
   slug: string;
   title: string;
   excerpt: string;
@@ -15,6 +13,7 @@ export type Post = ArticleNotes & {
   date: string;
   updated?: string;
   readingTime: number;
+  wordCount: number;
   featured?: boolean;
   /** Body paragraphs. Headings start with "## ". */
   body: string[];
@@ -39,7 +38,7 @@ export const categories: Category[] = [
   "Engineering",
 ];
 
-const drafts: Omit<Post, keyof ArticleNotes>[] = [
+const drafts: Omit<Post, keyof ArticleNotes | "faqs" | "readingTime" | "wordCount">[] = [
   {
     slug: "choosing-build-versus-buy",
     title: "Build or Buy: The Question Behind the Question",
@@ -49,7 +48,6 @@ const drafts: Omit<Post, keyof ArticleNotes>[] = [
     author: "Aarysoft Editorial",
     authorRole: "Engineering team",
     date: "2026-08-18",
-    readingTime: 7,
     featured: true,
     body: [
       "Every few years a business hits the same fork. The tool that got you here is straining, and someone asks whether to configure a platform or build something of your own.",
@@ -73,7 +71,6 @@ const drafts: Omit<Post, keyof ArticleNotes>[] = [
     author: "Aarysoft Editorial",
     authorRole: "Engineering team",
     date: "2026-07-30",
-    readingTime: 6,
     body: [
       "The pattern is familiar. A team runs an AI pilot, the demo impresses everyone, and eighteen months later nothing is in production.",
       "The failure is almost never the model. It is that the pilot was never attached to a process with a measurable cost.",
@@ -97,7 +94,6 @@ const drafts: Omit<Post, keyof ArticleNotes>[] = [
     author: "Aarysoft Editorial",
     authorRole: "Engineering team",
     date: "2026-07-11",
-    readingTime: 5,
     body: [
       "Performance work usually arrives late, as a ticket with a Lighthouse screenshot attached. By then the expensive decisions have already been made.",
       "## Rendering strategy is the first decision",
@@ -119,7 +115,6 @@ const drafts: Omit<Post, keyof ArticleNotes>[] = [
     author: "Aarysoft Editorial",
     authorRole: "Design team",
     date: "2026-06-24",
-    readingTime: 6,
     body: [
       "Design systems fail quietly. Six months after launch, half the screens use components that exist nowhere in the library.",
       "## Tokens before components",
@@ -141,7 +136,6 @@ const drafts: Omit<Post, keyof ArticleNotes>[] = [
     author: "Aarysoft Editorial",
     authorRole: "Engineering team",
     date: "2026-06-05",
-    readingTime: 7,
     body: [
       "Every ageing system eventually produces the same proposal: replace it entirely, in one project, over eighteen months.",
       "The appeal is obvious. So is the risk, because the old system keeps running the business while the new one is late.",
@@ -164,7 +158,6 @@ const drafts: Omit<Post, keyof ArticleNotes>[] = [
     author: "Aarysoft Editorial",
     authorRole: "Platform team",
     date: "2026-05-19",
-    readingTime: 5,
     body: [
       "Cloud spend rarely spikes. It drifts upward, a resource at a time, until it appears on a finance review.",
       "## Attribute everything",
@@ -186,7 +179,6 @@ const drafts: Omit<Post, keyof ArticleNotes>[] = [
     author: "Aarysoft Editorial",
     authorRole: "Engineering team",
     date: "2026-05-02",
-    readingTime: 5,
     body: [
       "An overnight job fails at two in the morning. Nothing alerts. At midday a customer asks why their order has not shipped.",
       "## Idempotency first",
@@ -204,8 +196,13 @@ const drafts: Omit<Post, keyof ArticleNotes>[] = [
 export const posts: Post[] = drafts.map(post => {
   const notes = articleNotes[post.slug];
   if (!notes) throw new Error(`Missing editorial notes for ${post.slug}`);
-  const text = [notes.summary, ...notes.takeaways, ...post.body, notes.example.context, ...notes.example.steps, notes.example.check].join(' ');
-  return { ...post, ...notes, updated: '2026-12-16', readingTime: Math.max(1, Math.ceil(text.trim().split(/\s+/).length / 200)) };
+  const details = articleDetails[post.slug];
+  if (!details) throw new Error(`Missing reference sections for ${post.slug}`);
+  const body = [...post.body, ...details.sections];
+  const answers = details.faqs.flatMap(faq => [faq.question, faq.answer]);
+  const text = [notes.summary, ...notes.takeaways, ...body, ...answers, notes.example.context, ...notes.example.steps, notes.example.check].join(' ');
+  const wordCount = text.trim().split(/\s+/).length;
+  return { ...post, ...notes, body, faqs: details.faqs, updated: '2026-12-25', wordCount, readingTime: Math.max(1, Math.ceil(wordCount / 200)) };
 });
 
 export const getPost = (slug: string) => posts.find((p) => p.slug === slug);

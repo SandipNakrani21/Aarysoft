@@ -4,7 +4,8 @@ import { ArrowRight } from "lucide-react";
 import { getPost, posts } from "@/data/insights";
 import { contentLinks } from "@/data/content-links";
 import { getService } from "@/data/services";
-import { articleSchema, breadcrumbSchema, buildMetadata } from "@/lib/seo";
+import { articleSchema, breadcrumbSchema, buildMetadata, faqSchema } from "@/lib/seo";
+import { Accordion } from "@/components/ui/Accordion";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHero } from "@/components/sections/PageHero";
 import { Section } from "@/components/ui/Section";
@@ -48,6 +49,7 @@ export default async function ArticlePage({ params }: Params) {
   return (
     <>
       <JsonLd data={articleSchema(post)} />
+      <JsonLd data={faqSchema(post.faqs)} />
       <JsonLd
         data={breadcrumbSchema([
           { name: "Insights", path: "/insights" },
@@ -115,6 +117,10 @@ export default async function ArticlePage({ params }: Params) {
               </ol>
               <h3 className="mt-7 text-xl font-semibold text-ink-900">How to check the result</h3>
               <p className="mt-3 text-lg leading-relaxed text-ink-700">{post.example.check}</p>
+            </section>
+            <section aria-labelledby="article-faq" className="mt-12 border-t border-ink-200 pt-8">
+              <h2 id="article-faq" className="fluid-h3 mb-6 text-ink-900">Common questions</h2>
+              <Accordion items={post.faqs} />
             </section>
             <section aria-labelledby="article-references" className="mt-12 border-t border-ink-200 pt-8">
               <h2 id="article-references" className="fluid-h3 text-ink-900">References and further reading</h2>

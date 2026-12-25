@@ -47,13 +47,14 @@ test('shared card icons load their external geometry on every viewport', async (
 
 test('homepage sections work after leaving and returning through client navigation', async ({ page }) => {
   await page.goto('/');
-  const initialProject = page.locator('#work details').nth(1);
-  await initialProject.locator('summary').scrollIntoViewIfNeeded();
-  await initialProject.locator('summary').focus();
+  const project = page.locator('#work h3 button').nth(1);
+  await project.scrollIntoViewIfNeeded();
+  await expect(project).toBeEnabled();
+  await project.focus();
   await page.keyboard.press('Enter');
-  await expect(initialProject).toHaveAttribute('open', '');
+  await expect(project).toHaveAttribute('aria-expanded', 'true');
   await page.evaluate(() => { (window as Window & { navigationAudit?: string }).navigationAudit = 'kept'; });
-  await page.getByRole('link', { name: /^discuss your project$/i }).click();
+  await page.getByRole('link', { name: /^contact us — response/i }).click();
   await expect(page).toHaveURL('/contact');
   expect(await page.evaluate(() => (window as Window & { navigationAudit?: string }).navigationAudit)).toBe('kept');
   await page.getByRole('banner').getByRole('link', { name: 'Aarysoft Technologies — home' }).click();
@@ -62,9 +63,9 @@ test('homepage sections work after leaving and returning through client navigati
   const technology = page.locator('#technology');
   await technology.getByRole('heading', { level: 2 }).scrollIntoViewIfNeeded();
   await expect(technology.getByText('React', { exact: true })).toBeVisible();
-  const project = page.locator('#work details').nth(1);
-  await project.locator('summary').click();
-  await expect(project).toHaveAttribute('open', '');
+  await expect(project).toBeEnabled();
+  await project.click();
+  await expect(project).toHaveAttribute('aria-expanded', 'true');
 });
 
 test('service decision guidance remains readable on each viewport', async ({ page }) => {
@@ -188,10 +189,8 @@ test('server content survives blocked JavaScript and IDs are unique', async ({ b
     await expect(heading).toBeVisible();
     await expect(heading).toBeInViewport();
   }
-  const example = page.locator('main #work details').first();
-  await example.locator('summary').click();
-  await expect(example).toHaveAttribute('open', '');
-  await expect(example.getByRole('link')).toBeVisible();
+  await expect(page.locator('main #services .svc-card')).toHaveCount(8);
+  await expect(page.locator('[data-wait]')).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBeTruthy();
   const ids = await page.locator('[id]').evaluateAll(nodes => nodes.map(el => el.id));
   expect(new Set(ids).size).toBe(ids.length);

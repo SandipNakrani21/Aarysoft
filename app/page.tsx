@@ -1,11 +1,12 @@
 import { HomeContent } from "@/components/sections/HomeContent";
 import { JsonLd } from "@/components/ui/JsonLd";
-import { buildMetadata } from "@/lib/seo";
+import { buildMetadata, faqSchema } from "@/lib/seo";
+import { homepageContent } from "@/data/homepage-content";
 import { site } from "@/lib/site-config";
 import { services } from "@/data/services";
 
 export const metadata = buildMetadata({
-  title: `${site.name} | Custom Software Development`,
+  title: `Software Development Company in Surat, India | ${site.shortName}`,
   description: site.description,
   path: "/",
   absoluteTitle: true,
@@ -30,6 +31,7 @@ export default function HomePage() {
         })),
       },
     }} />
+    <JsonLd data={faqSchema(homepageContent.faqs)} />
     <HomeContent />
   </>;
 }

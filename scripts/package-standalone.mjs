@@ -29,6 +29,6 @@ await Promise.all([
   cp('public', join(standalone, 'public'), { recursive: true }),
   cp(join(distDir, 'static'), join(standalone, distDir, 'static'), { recursive: true }),
 ]);
-await writeFile(join(standalone, 'public/release.json'), JSON.stringify(release, null, 2) + '\n');
+await writeFile(join(standalone, 'release.json'), JSON.stringify(release, null, 2) + '\n');
 console.log(`Generated indexing policy verified; ${policy.urls.length} approved URLs.`);
 console.log(`Standalone deployment ready at ${standalone}.`);

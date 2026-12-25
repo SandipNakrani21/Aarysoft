@@ -55,7 +55,7 @@ const sections = [
   {
     heading: "Contact",
     body: [
-      `Questions about these terms can be sent to ${site.contact.email}. This address is a placeholder until confirmed.`,
+      `Questions about these terms can be sent to ${site.contact.email}.`,
     ],
   },
 ];

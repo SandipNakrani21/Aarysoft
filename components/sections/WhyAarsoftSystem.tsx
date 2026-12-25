@@ -1,13 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
-import {
-  AnimatePresence,
-  useMotionValueEvent,
-  useScroll,
-  useTransform,
-} from "framer-motion";
 import {
   useEffect,
   useRef,
@@ -17,7 +10,6 @@ import {
 } from "react";
 import { differentiators } from "@/data/company";
 import { useMotionTier } from "@/hooks/useMotionTier";
-import { EASE_OUT } from "@/lib/motion";
 import { site } from "@/lib/site-config";
 import { brandLogo } from "@/lib/brand-logo";
 import { cn } from "@/lib/utils";
@@ -41,6 +33,7 @@ import { cn } from "@/lib/utils";
  */
 
 const COUNT = differentiators.length;
+const EASE = "cubic-bezier(0.16, 1, 0.3, 1)";
 /** Share of the scroll range spent stepping through; the rest shows all six lit. */
 const STEP_END = 0.88;
 
@@ -126,6 +119,8 @@ type Emphasis = "idle" | "active" | "dim" | "on";
 export function WhyAarsoftSystem() {
   const tier = useMotionTier();
   const trackRef = useRef<HTMLDivElement>(null);
+  const circleRef = useRef<HTMLDivElement>(null);
+  const glowRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
 
   const [radial, setRadial] = useState(false);
@@ -141,19 +136,44 @@ export function WhyAarsoftSystem() {
     return () => query.removeEventListener("change", update);
   }, []);
 
-  // Starts once the circle is well in view and ends where the hold releases.
-  const { scrollYProgress } = useScroll({
-    target: trackRef,
-    offset: ["start 0.35", "end end"],
-  });
-  const glowY = useTransform(scrollYProgress, [0, 1], [30, -30]);
+  // Desktop: the lit segment follows scroll position, forwards and back. It
+  // starts once the circle is well in view and ends where the hold releases.
+  useEffect(() => {
+    const track = trackRef.current;
+    if (tier === "none" || !radial || !track) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const { top, height } = track.getBoundingClientRect();
+      const view = window.innerHeight;
+      const p = Math.max(0, Math.min(1, (view * 0.35 - top) / Math.max(1, height - view * 0.65)));
+      setComplete(p >= STEP_END);
+      setActive(p <= 0 ? -1 : Math.min(COUNT - 1, Math.floor((p / STEP_END) * COUNT)));
+      if (tier === "full" && glowRef.current) glowRef.current.style.transform = `translate3d(0, ${(30 - 60 * p).toFixed(1)}px, 0)`;
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    const near = new IntersectionObserver(([entry]) => {
+      window.removeEventListener("scroll", schedule);
+      if (!entry.isIntersecting) return;
+      window.addEventListener("scroll", schedule, { passive: true });
+      schedule();
+    }, { rootMargin: "200px 0px" });
+    near.observe(track);
+    return () => { near.disconnect(); window.removeEventListener("scroll", schedule); cancelAnimationFrame(frame); };
+  }, [tier, radial]);
 
-  // Desktop: the lit segment follows scroll position, forwards and back.
-  useMotionValueEvent(scrollYProgress, "change", (p) => {
-    if (tier === "none" || !radial) return;
-    setComplete(p >= STEP_END);
-    setActive(p <= 0 ? -1 : Math.min(COUNT - 1, Math.floor((p / STEP_END) * COUNT)));
-  });
+  // The circle builds once, when it comes into view.
+  useEffect(() => {
+    const circle = circleRef.current;
+    if (!radial || !circle) return;
+    const seen = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      circle.dataset.shown = "";
+      seen.disconnect();
+    }, { rootMargin: "0px 0px -15% 0px" });
+    seen.observe(circle);
+    return () => seen.disconnect();
+  }, [radial]);
 
   // Stacked layout: whichever item crosses the middle band takes the highlight.
   useEffect(() => {
@@ -192,26 +212,19 @@ export function WhyAarsoftSystem() {
   };
 
   // Entrance: the core first, the ring builds out from it, then badges, then labels.
-  const enter = (delay: number) =>
-    still
-      ? {}
-      : {
-          initial: { opacity: 0, scale: 0.85 },
-          whileInView: { opacity: 1, scale: 1 },
-          viewport: { once: true, margin: "0px 0px -15% 0px" },
-          transition: { duration: 0.8, delay, ease: EASE_OUT },
-        };
+  const enter = (delay: number, origin?: CSSProperties) => ({ className: "why-enter", style: { ...origin, animationDelay: `${delay}s` } });
+  const eased = (seconds: number, style: CSSProperties) => ({ transition: `transform ${seconds}s ${EASE}, opacity ${seconds}s ${EASE}`, ...style });
 
   return (
     <div ref={trackRef} className="why-track mt-10 lg:mt-6">
       <div className="why-stage lg:py-12">
-        <div className="relative mx-auto w-full max-w-[1100px] lg:aspect-[1200/720]">
+        <div ref={circleRef} className="why-circle relative mx-auto w-full max-w-[1100px] lg:aspect-[1200/720]">
           {radial && <>
           {/* Soft light behind the circle, drifting slower than the page. */}
-          <motion.div
+          <div
+            ref={glowRef}
             aria-hidden="true"
             className="why-backdrop pointer-events-none absolute inset-0 -z-10 hidden lg:block"
-            style={tier === "full" ? { y: glowY } : undefined}
           />
 
           <svg
@@ -227,16 +240,15 @@ export function WhyAarsoftSystem() {
             </defs>
 
             {rules.map((d, i) => (
-              <motion.path
+              <path
                 key={d}
                 d={d}
+                pathLength={1}
+                className="why-rule"
+                style={{ animationDelay: `${0.5 + i * 0.05}s` }}
                 stroke="rgba(193,184,255,0.2)"
                 strokeWidth={1}
                 fill="none"
-                initial={still ? false : { pathLength: 0 }}
-                whileInView={{ pathLength: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.9, delay: 0.5 + i * 0.05, ease: EASE_OUT }}
               />
             ))}
 
@@ -244,27 +256,16 @@ export function WhyAarsoftSystem() {
             {segments.map((seg, i) => {
               const state = emphasis(i);
               return (
-                <motion.g key={seg.d} {...enter(0.15 + i * 0.07)} style={originAt(CX, CY)}>
-                  <motion.g
-                    animate={{
-                      scale: state === "active" ? 1.045 : 1,
-                      opacity: state === "dim" ? 0.55 : 1,
-                    }}
-                    transition={{ duration: 0.55, ease: EASE_OUT }}
-                    style={originAt(CX, CY)}
+                <g key={seg.d} {...enter(0.15 + i * 0.07, originAt(CX, CY))}>
+                  <g
+                    style={eased(0.55, { ...originAt(CX, CY), transform: state === "active" ? "scale(1.045)" : "scale(1)", opacity: state === "dim" ? 0.55 : 1 })}
                     onPointerEnter={hoverTo(i)}
                     onPointerLeave={hoverTo(null)}
                   >
                     <path d={seg.d} fill={i % 2 === 0 ? "var(--color-lavender)" : "#E3DEFF"} />
-                    <motion.path
-                      d={seg.d}
-                      fill="url(#why-gradient)"
-                      initial={false}
-                      animate={{ opacity: state === "active" ? 1 : 0 }}
-                      transition={{ duration: 0.45, ease: EASE_OUT }}
-                    />
-                  </motion.g>
-                </motion.g>
+                    <path d={seg.d} fill="url(#why-gradient)" style={eased(0.45, { opacity: state === "active" ? 1 : 0 })} />
+                  </g>
+                </g>
               );
             })}
 
@@ -273,16 +274,8 @@ export function WhyAarsoftSystem() {
               const Icon = differentiators[i].icon;
               const state = emphasis(i);
               return (
-                <motion.g
-                  key={`badge-${seg.d}`}
-                  {...enter(0.55 + i * 0.07)}
-                  style={originAt(seg.badge.x, seg.badge.y)}
-                >
-                  <motion.g
-                    animate={{ scale: state === "active" ? 1.15 : 1 }}
-                    transition={{ duration: 0.5, ease: EASE_OUT }}
-                    style={originAt(seg.badge.x, seg.badge.y)}
-                  >
+                <g key={`badge-${seg.d}`} {...enter(0.55 + i * 0.07, originAt(seg.badge.x, seg.badge.y))}>
+                  <g style={eased(0.5, { ...originAt(seg.badge.x, seg.badge.y), transform: state === "active" ? "scale(1.15)" : "scale(1)" })}>
                     <circle cx={seg.badge.x} cy={seg.badge.y} r={31} fill="var(--color-ink-900)" />
                     <circle
                       cx={seg.badge.x}
@@ -301,13 +294,13 @@ export function WhyAarsoftSystem() {
                       color="#FFFFFF"
                       strokeWidth={1.6}
                     />
-                  </motion.g>
-                </motion.g>
+                  </g>
+                </g>
               );
             })}
 
             {/* The core: a dark disk with a thin inner ring that fills as capabilities come online. */}
-            <motion.g {...enter(0)} style={originAt(CX, CY)}>
+            <g {...enter(0, originAt(CX, CY))}>
               <circle cx={CX} cy={CY} r={R_CORE - 4} fill="var(--color-ink-900)" />
               <circle
                 cx={CX}
@@ -317,7 +310,7 @@ export function WhyAarsoftSystem() {
                 stroke="rgba(193,184,255,0.18)"
                 strokeWidth={2}
               />
-              <motion.circle
+              <circle
                 cx={CX}
                 cy={CY}
                 r={R_CORE - 16}
@@ -326,21 +319,17 @@ export function WhyAarsoftSystem() {
                 strokeWidth={2.5}
                 strokeLinecap="round"
                 transform={`rotate(-90 ${CX} ${CY})`}
-                initial={still ? false : { pathLength: 0 }}
-                animate={{ pathLength: lit / COUNT }}
-                transition={{ duration: 0.6, ease: EASE_OUT }}
+                pathLength={1}
+                strokeDasharray="1 1"
+                style={{ strokeDashoffset: 1 - lit / COUNT, opacity: lit ? 1 : 0, transition: `stroke-dashoffset 0.6s ${EASE}` }}
               />
-            </motion.g>
+            </g>
           </svg>
 
           {/* Core content, as HTML so the mark and type stay crisp. */}
-          <motion.div
+          <div
             aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 flex-col items-center lg:flex"
-            initial={still ? false : { opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.3, ease: EASE_OUT }}
+            className="why-fade pointer-events-none absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 flex-col items-center lg:flex"
           >
             <Image
               src={brandLogo.mark}
@@ -353,20 +342,9 @@ export function WhyAarsoftSystem() {
               Why {site.shortName}
             </span>
             <span className="relative mt-1 block h-5 overflow-hidden text-[0.8125rem] font-medium tracking-[0.08em] text-white">
-              <AnimatePresence mode="popLayout" initial={false}>
-                <motion.span
-                  key={lit}
-                  className="block"
-                  initial={{ y: 12, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  exit={{ y: -12, opacity: 0 }}
-                  transition={{ duration: 0.35, ease: EASE_OUT }}
-                >
-                  {pad(lit)} / {pad(COUNT)}
-                </motion.span>
-              </AnimatePresence>
+              <span key={lit} className="why-tick block">{pad(lit)} / {pad(COUNT)}</span>
             </span>
-          </motion.div>
+          </div>
 
           </>}
 
@@ -377,17 +355,16 @@ export function WhyAarsoftSystem() {
               const Icon = item.icon;
               const state = emphasis(i);
               return (
-                <motion.li
+                <li
                   key={item.title}
                   data-index={i}
                   className="why-item flex gap-5"
                   style={segments[i].labelStyle}
                   onPointerEnter={hoverTo(i)}
                   onPointerLeave={hoverTo(null)}
-                  initial={still ? false : { opacity: 0, y: 14 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-                  transition={{ duration: 0.7, delay: radial ? 0.8 + i * 0.08 : 0, ease: EASE_OUT }}
+                  data-rise="up"
+                  data-rise-distance={14}
+                  data-rise-delay={radial ? 0.3 + i * 0.08 : 0}
                 >
                   {/* Rail badge, stacked layout only. */}
                   <span
@@ -416,7 +393,7 @@ export function WhyAarsoftSystem() {
                       {item.description}
                     </p>
                   </div>
-                </motion.li>
+                </li>
               );
             })}
           </ul>

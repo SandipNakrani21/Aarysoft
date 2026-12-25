@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { featuredPost, posts, categories } from "@/data/insights";
-import { buildMetadata, breadcrumbSchema } from "@/lib/seo";
+import { buildMetadata, breadcrumbSchema, listPageSchema } from "@/lib/seo";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHero } from "@/components/sections/PageHero";
 import { Section } from "@/components/ui/Section";
@@ -22,6 +22,7 @@ export default function InsightsPage() {
   return (
     <>
       <JsonLd data={breadcrumbSchema([{ name: "Insights", path: "/insights" }])} />
+      <JsonLd data={listPageSchema("Software engineering insights", "/insights", posts.map(({ title, slug }) => ({ name: title, path: `/insights/${slug}` })))} />
 
       <PageHero
         eyebrow="Insights"

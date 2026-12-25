@@ -1,22 +1,16 @@
 /*
  * What this browser remembers about the visitor, kept in localStorage.
  *
- *  - `VISITED_KEY`  set once the first-visit intro has played. From then on
- *                   refreshes get the lighter route loader instead.
  *  - `CONSENT_KEY`  the visitor's cookie choice, so the notice is asked once.
  *
  * Storage can be unavailable (private mode, blocked site data), so every read
  * and write is guarded; without it the site simply behaves as a first visit.
  */
 
-export const VISITED_KEY = "aarsoft-visited";
 export const CONSENT_KEY = "aarysoft-analytics-consent-v1";
 export const CONSENT_NOTICE_ATTR = "data-consent-notice";
 // Only controls the notice's initial visibility. It never enables analytics.
 export const consentScript = `try{var c=localStorage.getItem("${CONSENT_KEY}");if(c!=="accepted"&&c!=="declined")document.documentElement.setAttribute("${CONSENT_NOTICE_ATTR}","")}catch(e){document.documentElement.setAttribute("${CONSENT_NOTICE_ATTR}","")}`;
-
-/** Set on <html> before first paint by the inline script in the root layout. */
-export const VISITED_ATTR = "data-visited";
 
 export type Consent = "accepted" | "declined";
 
@@ -35,14 +29,3 @@ export function writeStorage(key: string, value: string) {
     // Nothing to do: the choice just won't persist past this page view.
   }
 }
-
-/** True when this browser has seen the intro before (decided before first paint). */
-export function isReturningVisit(): boolean {
-  return document.documentElement.hasAttribute(VISITED_ATTR);
-}
-
-/**
- * Runs in <head> before anything paints, so a returning visitor never sees
- * even one frame of the first-visit intro. Kept tiny and dependency-free.
- */
-export const visitedScript = `try{if(localStorage.getItem("${VISITED_KEY}"))document.documentElement.setAttribute("${VISITED_ATTR}","")}catch(e){}`;

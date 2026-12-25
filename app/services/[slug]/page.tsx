@@ -45,7 +45,8 @@ export async function generateMetadata({ params }: Params) {
   if (!service) notFound();
 
   return buildMetadata({
-    title: service.title,
+    title: serviceSummaries[slug]?.title ?? service.title,
+    absoluteTitle: Boolean(serviceSummaries[slug]?.title),
     description: serviceSummaries[slug]?.description ?? service.hero.intro,
     path: `/services/${service.slug}`,
     keywords: [service.title.toLowerCase(), ...service.technology.map((t) => t.toLowerCase())],

@@ -2,17 +2,11 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
-import {
-  useMotionValue,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-  useTransform,
-} from "framer-motion";
 import { site } from "@/lib/site-config";
 
+import { useMotionTier } from "@/hooks/useMotionTier";
 import { SPRING_SOFT } from "@/lib/motion";
+import { createSpring } from "@/lib/spring";
 
 /*
  * Everything that moves over the artwork is placed in the image's own pixel
@@ -92,43 +86,49 @@ const particles = [
  * sweep and the pointer depth; reduced motion stops all of it.
  */
 export default function AnimatedHeroBackground({ src = site.heroVideo }: { src?: string }) {
-  const reduced = useReducedMotion();
+  const reduced = useMotionTier() === "none";
+  const artRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [videoReady, setVideoReady] = useState(false);
-  const depth = true;
 
   /*
-   * Scroll depth: the artwork drifts down more slowly than the page scrolls.
-   * It is oversized vertically by the same margin, so no edge can open up.
+   * Depth: the artwork drifts down more slowly than the page scrolls, and
+   * the stage leans a few pixels away from the pointer. The artwork is
+   * oversized by the same margins, so no edge can open up.
    */
-  const { scrollY } = useScroll();
-  const artY = useTransform(scrollY, [0, 900], [0, 110], { clamp: true });
-
-  /* Pointer depth: the stage leans a few pixels away from the pointer. */
-  const pointerX = useSpring(useMotionValue(0), SPRING_SOFT);
-  const pointerY = useSpring(useMotionValue(0), SPRING_SOFT);
-
   useEffect(() => {
-    if (!depth) return;
+    const lean = { x: 0, y: 0 };
+    const paint = () => { if (stageRef.current) stageRef.current.style.transform = `translate3d(${lean.x.toFixed(2)}px, ${lean.y.toFixed(2)}px, 0)`; };
+    const x = createSpring((value) => { lean.x = value; paint(); }, SPRING_SOFT);
+    const y = createSpring((value) => { lean.y = value; paint(); }, SPRING_SOFT);
     let frame = 0;
     let last: PointerEvent | null = null;
     const apply = () => {
       frame = 0;
+      if (window.scrollY <= 1100 && artRef.current) artRef.current.style.transform = `translate3d(0, ${Math.min(110, window.scrollY * (110 / 900)).toFixed(1)}px, 0)`;
       if (!last) return;
-      pointerX.set((last.clientX / window.innerWidth - 0.5) * -24);
-      pointerY.set((last.clientY / window.innerHeight - 0.5) * -16);
+      x.set((last.clientX / window.innerWidth - 0.5) * -24);
+      y.set((last.clientY / window.innerHeight - 0.5) * -16);
+      last = null;
     };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(apply); };
     const onMove = (event: PointerEvent) => {
-      if (event.pointerType !== "mouse") return;
+      if (event.pointerType !== "mouse" || window.scrollY > window.innerHeight) return;
       last = event;
-      if (!frame) frame = requestAnimationFrame(apply);
+      schedule();
     };
+    schedule();
     window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("scroll", schedule, { passive: true });
     return () => {
-      if (frame) cancelAnimationFrame(frame);
+      cancelAnimationFrame(frame);
+      x.stop();
+      y.stop();
       window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("scroll", schedule);
     };
-  }, [depth, pointerX, pointerY]);
+  }, []);
 
   useEffect(() => {
     if (reduced) return;
@@ -155,14 +155,14 @@ export default function AnimatedHeroBackground({ src = site.heroVideo }: { src?:
       />
 
       {/* Artwork, with scroll depth */}
-      <motion.div
+      <div
+        ref={artRef}
         className="animate-backdrop-in absolute inset-x-0 -top-[4%] -bottom-[14%] [container-type:size]"
-        style={depth ? { y: artY } : undefined}
       >
         {/* The stage, with pointer depth */}
-        <motion.div
+        <div
+          ref={stageRef}
           className="hero-stage absolute"
-          style={depth ? { x: pointerX, y: pointerY } : undefined}
         >
           {/* Slow zoom-and-pan over the whole artwork and its overlay */}
           <div className="hero-drift absolute inset-0">
@@ -228,14 +228,13 @@ export default function AnimatedHeroBackground({ src = site.heroVideo }: { src?:
               ))}
             </svg>
           </div>
-        </motion.div>
-      </motion.div>
+        </div>
+      </div>
 
       {/* A soft band of light sweeping across now and then */}
       <div className="hero-sweep absolute inset-y-0 -left-1/2 w-1/2" />
 
       {/* Slow points of light — desktop only, never under reduced motion */}
-      {depth && (
         <div className="absolute inset-0">
           {particles.map((p) => (
             <span
@@ -252,7 +251,6 @@ export default function AnimatedHeroBackground({ src = site.heroVideo }: { src?:
             />
           ))}
         </div>
-      )}
 
       {/* Optional video — only mounted when a source is configured */}
       {!reduced && src && (

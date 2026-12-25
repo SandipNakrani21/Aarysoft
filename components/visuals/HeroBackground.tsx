@@ -8,7 +8,8 @@ import { useMotionTier } from "@/hooks/useMotionTier";
 
 const AnimatedBackdrop = dynamic(() => import("./AnimatedHeroBackground"), { ssr: false });
 
-/** The complete static artwork paints first; decoration loads when used. */
+/** The static artwork paints first. Its animated layer follows once the page
+ * has settled, or straight away if the visitor moves, scrolls or types. */
 export function HeroBackground({ src = site.heroVideo }: { src?: string }) {
   const tier = useMotionTier();
   const [active, setActive] = useState(false);
@@ -17,11 +18,14 @@ export function HeroBackground({ src = site.heroVideo }: { src?: string }) {
     const activate = () => setActive(true);
     const events = ["pointermove", "scroll", "keydown"] as const;
     for (const event of events) window.addEventListener(event, activate, { once: true, passive: true });
-    return () => { for (const event of events) window.removeEventListener(event, activate); };
+    let timer = 0;
+    const settle = () => { timer = window.setTimeout(activate, 2500); };
+    if (document.readyState === "complete") settle(); else window.addEventListener("load", settle, { once: true });
+    return () => { window.clearTimeout(timer); window.removeEventListener("load", settle); for (const event of events) window.removeEventListener(event, activate); };
   }, [tier, active]);
   return <>
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden bg-ink-900">
-      <img {...staticImages.hero} className="hidden object-cover md:block" />
+      <img {...staticImages.hero} loading="eager" className="object-cover" />
       <div className="absolute inset-0 bg-ink-900/50" />
     </div>
     {tier === "full" && active && <AnimatedBackdrop src={src} />}

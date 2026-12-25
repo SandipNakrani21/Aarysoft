@@ -15,7 +15,7 @@ async function get(path) {
   return result;
 }
 try {
-  const expected = JSON.parse(await readFile(resolve(process.env.NEXT_DIST_DIR || '.next', 'standalone/public/release.json'), 'utf8'));
+  const expected = JSON.parse(await readFile(resolve(process.env.NEXT_DIST_DIR || '.next', 'standalone/release.json'), 'utf8'));
   const release = await get('/release.json');
   let actual;
   try { actual = JSON.parse(release.body); } catch { /* failed release check below */ }
@@ -25,7 +25,7 @@ try {
   const sitemap = await get('/sitemap.xml');
   const urls = [...sitemap.body.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
   const dates = [...sitemap.body.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(match => match[1]);
-  check('Sitemap contains the 14 approved pages and dates', sitemap.status === 200 && urls.length === 14 && new Set(urls).size === 14 && approvedSearchPaths.every(path => urls.includes(new URL(path, productionOrigin).href)) && dates.length === 14 && dates.every(date => Number.isFinite(Date.parse(date)) && Date.parse(date.length === 10 ? `${date}T00:00:00+05:30` : date) <= Date.now()));
+  check('Sitemap contains every approved page and date', sitemap.status === 200 && urls.length === approvedSearchPaths.length && new Set(urls).size === urls.length && approvedSearchPaths.every(path => urls.includes(new URL(path, productionOrigin).href)) && dates.length === urls.length && dates.every(date => Number.isFinite(Date.parse(date)) && Date.parse(date.length === 10 ? `${date}T00:00:00+05:30` : date) <= Date.now()));
   // Audit the known approved paths even when a broken sitemap lists nothing.
   const paths = approvedSearchPaths;
   for (const path of paths) {

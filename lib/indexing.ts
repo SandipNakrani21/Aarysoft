@@ -1,10 +1,8 @@
 import { site } from "@/lib/site-config";
 
-export const indexableStaticPaths = ["/", "/about", "/contact", "/industries", "/services", "/solutions"] as const;
-
 // Add a route here after its content is approved for public search.
-const indexablePaths = new Set<string>([
-  ...indexableStaticPaths,
+export const indexablePaths = [
+  "/", "/about", "/contact", "/industries", "/services", "/solutions", "/insights",
   "/services/custom-software-development",
   "/services/web-development",
   "/services/mobile-app-development",
@@ -13,10 +11,18 @@ const indexablePaths = new Set<string>([
   "/services/cloud-and-devops",
   "/services/erp-and-crm",
   "/services/api-and-system-integration",
-]);
+  "/insights/choosing-build-versus-buy",
+  "/insights/where-to-start-with-ai",
+  "/insights/core-web-vitals-are-an-engineering-problem",
+  "/insights/design-systems-that-survive",
+  "/insights/modernising-legacy-without-a-rewrite",
+  "/insights/cloud-cost-is-an-architecture-decision",
+  "/insights/integration-failures-should-be-loud",
+];
+const indexable = new Set(indexablePaths);
 
 export function isIndexablePath(path: string) {
-  return site.indexable && indexablePaths.has(path);
+  return site.indexable && indexable.has(path);
 }
 
 export function canonicalUrl(path: string) {
