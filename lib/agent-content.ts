@@ -1,5 +1,6 @@
 import { site } from "@/lib/site-config";
 import { services } from "@/data/services";
+import { serviceSummaries } from "@/data/service-summaries";
 import { posts } from "@/data/insights";
 import { homepageContent as home } from "@/data/homepage-content";
 
@@ -67,5 +68,37 @@ export function homepageMarkdown() {
 }
 
 export function llmsText() {
-  return [`# ${site.name}`, "", `> ${site.description}`, "", "## Key pages", ...agentPages.map(([name, path, description]) => `- [${name}](${site.url}${path}): ${description}`), "", "## Services", ...agentServices().map(s => `- [${s.title}](${s.url}): ${s.description}`), "", "## Guides", ...posts.map(post => `- [${post.seoTitle}](${site.url}/insights/${post.slug}): ${post.summary}`), "", "## Company facts", `- Location: ${site.contact.location}, Gujarat, India`, `- Building software since: ${site.founded}`, `- Remote delivery: ${site.internationalTeams.join(", ")}`, `- Enquiries: ${site.contact.email}, ${site.contact.phone}`, "", "## Machine-readable resources", `- [Homepage Markdown](${site.url}/index.md)`, `- [MCP server card](${site.url}/.well-known/mcp/server-card.json)`, ""].join("\n");
+  return [`# ${site.name}`, "", `> ${site.description}`, "", "## Key pages", ...agentPages.map(([name, path, description]) => `- [${name}](${site.url}${path}): ${description}`), "", "## Services", ...agentServices().map(s => `- [${s.title}](${s.url}): ${s.description}`), "", "## Guides", ...posts.map(post => `- [${post.seoTitle}](${site.url}/insights/${post.slug}): ${post.summary}`), "", "## Company facts", `- Location: ${site.contact.location}, Gujarat, India`, `- Building software since: ${site.founded}`, `- Remote delivery: ${site.internationalTeams.join(", ")}`, `- Enquiries: ${site.contact.email}, ${site.contact.phone}`, "", "## Machine-readable resources", `- [Homepage Markdown](${site.url}/index.md)`, `- [Full service and guide text](${site.url}/llms-full.txt): Service definitions, capabilities and FAQs, plus full guide text`, `- [MCP server card](${site.url}/.well-known/mcp/server-card.json)`, ""].join("\n");
+}
+
+const faqLines = (faqs: readonly { question: string; answer: string }[]) =>
+  faqs.flatMap(faq => [`**${faq.question}**`, "", faq.answer, ""]);
+
+/** Full quotable text of the services, guides and homepage FAQs, built from the page data. */
+export function llmsFullText() {
+  const company = companyInfo();
+  return [
+    `# ${company.name}`, "", `> ${company.description}`, "",
+    "Company figures are company-reported, and the projects shown on this website are demonstrations.", "",
+    "## Company and contact", "",
+    `- Website: ${company.website}`, `- Location: ${site.contact.location}, Gujarat, India`,
+    `- Business: ${company.contact.email}`, `- Careers: ${company.contact.careersEmail}`,
+    `- Phone: ${site.contact.phone}`, `- WhatsApp: ${company.contact.whatsapp}`,
+    `- Enquiry hours: ${company.contact.enquiryHours}`, `- Contact page: ${company.contact.page}`, "",
+    ...services.flatMap(service => [
+      `## Service: ${service.title}`, "", `URL: ${site.url}/services/${service.slug}`, "",
+      serviceSummaries[service.slug]?.definition ?? service.excerpt, "",
+      "### Capabilities", "", ...service.capabilities.map(item => `- **${item.title}:** ${item.description}`), "",
+      "### Frequently asked questions", "", ...faqLines(service.faqs),
+    ]),
+    ...posts.flatMap(post => [
+      `## Guide: ${post.title}`, "", `URL: ${site.url}/insights/${post.slug}`, `Updated: ${post.updated ?? post.date}`, "",
+      post.summary, "",
+      "### Key takeaways", "", ...post.takeaways.map(item => `- ${item}`), "",
+      ...post.body.flatMap(block => [block.startsWith("## ") ? `#${block}` : block, ""]),
+      "### Frequently asked questions", "", ...faqLines(post.faqs),
+      "### References", "", ...post.references.map(item => `- [${item.label}](${item.href})`), "",
+    ]),
+    "## Frequently asked questions about Aarysoft", "", ...faqLines(home.faqs),
+  ].join("\n");
 }

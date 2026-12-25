@@ -18,7 +18,11 @@ export default function HomePage() {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
       name: `${site.name} - Services`,
+      "@id": `${site.url}/#webpage`,
       url: site.url,
+      inLanguage: "en",
+      isPartOf: { "@id": `${site.url}/#website` },
+      about: { "@id": `${site.url}/#organization` },
       mainEntity: {
         "@type": "ItemList",
         // Detail pages carry the full Service description and delivery scope.

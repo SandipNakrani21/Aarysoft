@@ -1,17 +1,17 @@
 # Pending functionality — after the bug fixes
 
-Updated 8 October 2026. These items are deliberately deferred at the user's request. The form currently prepares an email draft and clearly explains that visitors must send it themselves. It does not claim online delivery.
+Updated 25 December 2026. These items are deliberately deferred at the user's request. The form currently prepares an email draft and clearly explains that visitors must send it themselves. It does not claim online delivery.
 
 ## Business details supplied and implemented
 
-- All enquiry, careers and privacy email links use `sandipnakrani21@gmail.com`.
-- Phone and WhatsApp use the confirmed existing number, `+91 78787 82189`; WhatsApp links to `https://wa.me/917878782189`.
+- Business enquiries use `biz@aarysoft.com`; careers use `career@aarysoft.com`.
+- Phone and WhatsApp use the confirmed existing number, `+91 94294 28200`; WhatsApp links to `https://wa.me/919429428200`.
 - Business address: 2001–2002, IT Park, Surat. Company location text now uses Surat.
-- Working hours: 09:00 AM–05:00 PM, India Standard Time. Working days have not been specified.
+- Enquiries are accepted 24/7.
 - No current vacancies; the no-openings state remains.
 - Enquiries must be saved in a CRM. CRM product or private-dashboard choice is awaiting the business's answer. No CRM storage is currently active.
-- No email delivery service is configured. A receiving Gmail address alone does not enable automatic server delivery; authenticated service setup is still needed.
-- Automatic acknowledgements, domain and hosting are explicitly on hold.
+- No email delivery service is configured. A receiving email address alone does not enable automatic server delivery; authenticated service setup is still needed.
+- Automatic acknowledgements are explicitly on hold. Since 25 December 2026 the live site is indexable with 22 sitemap pages, and the sitemap is submitted to Google Search Console and Bing.
 - Contact destinations are confirmed by the business; actual message delivery and phone/WhatsApp operation still need verification.
 
 | Priority | Pending work | Location / dependencies | Completion criteria |
@@ -22,9 +22,9 @@ Updated 8 October 2026. These items are deliberately deferred at the user's requ
 | P1 | Approved real testimonials and work | `data/company.ts`, `data/work.ts` | Replace clearly labelled samples/demonstrations only with approved factual material and permissions |
 | P2 | Verified social profiles | Public URL settings in `.env.example` | Approved company-profile URLs supplied; unspecified/generic links remain hidden |
 | P2 | Actual career vacancies | `data/careers.ts` | Publish confirmed roles; current no-openings state remains until then. Email is the current application route |
-| P2 | Production domain and hosting verification | `.env.example`, `next.config.mjs` | Set approved HTTPS `NEXT_PUBLIC_SITE_URL`; enable indexing only for production; verify deployment headers, HTTPS and optional HSTS |
+| P2 | Production hosting verification | `.env.example`, `next.config.mjs` | The production domain is live and indexable; keep indexing enabled only for production; verify deployment headers, HTTPS and optional HSTS |
 | P2 | Privacy provider and retention details | `/privacy`, enquiry provider/business process | Business approves actual hosting/mail processors and retention schedule before online submission launches |
-| P2, only if tracking is introduced | Analytics and consent preferences | New tracking integration; currently no optional tracking or consent banner | Define actual analytics need; block optional tracking until consent; add reopen/withdrawal and accurate policy before activation |
+| Implemented | Analytics and consent preferences | GA4 loads only after consent through the consent banner | Keep optional tracking blocked until consent and keep the privacy policy accurate |
 | P3 / optional | Editorial publishing/CMS | `data/insights.ts`, content projections | Approve existing editorial copy; agree ownership and cadence. Add CMS only if a non-developer publishing interface is required |
 | Optional | ATS/upload, CRM, acknowledgements, hero video | Business/provider choices | Implement only after requirements and approved assets/providers are supplied |
 

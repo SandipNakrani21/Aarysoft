@@ -182,7 +182,7 @@ test('Googlebot and Bingbot receive the public HTML in production', async () => 
 
 test('technical representations are excluded from indexing and private-looking routes do not resolve', async () => {
   for (const [path, status] of [
-    ['/llms.txt', 200], ['/index.md', 200],
+    ['/llms.txt', 200], ['/llms-full.txt', 200], ['/index.md', 200],
     ['/.well-known/mcp/server-card.json', 200], ['/mcp', 405],
   ]) {
     const response = await fetch(base + path);
@@ -383,4 +383,37 @@ test('release receipt identifies the served production build without entering se
   assert.match(release.lockSha256, /^[a-f0-9]{64}$/);
   assert.equal(release.indexable, true);
   assert.equal(release.approvedUrlCount, searchPages.length);
+});
+
+test('every guide is linked from other guides, and descriptions fit search results', async () => {
+  const guides = searchPages.filter(path => path.startsWith('/insights/'));
+  const inbound = new Map(guides.map(path => [path, 0]));
+  for (const path of guides) {
+    const html = await fetch(base + path).then(r => r.text());
+    const description = html.match(/<meta name="description" content="([^"]+)"/)[1].replace(/&[^;]+;/g, "'");
+    assert.ok(description.length >= 120 && description.length <= 160, `${path}: ${description.length}`);
+    const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+    for (const other of guides) if (other !== path && main.includes(`href="${other}"`)) inbound.set(other, inbound.get(other) + 1);
+  }
+  for (const [path, links] of inbound) assert.ok(links >= 3, `${path}: ${links} links from other guides`);
+  for (const path of searchPages.filter(page => page.startsWith('/services/'))) {
+    const html = await fetch(base + path).then(r => r.text());
+    const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+    for (const target of ['/solutions', '/industries']) assert.ok(main.includes(`href="${target}"`), `${path} -> ${target}`);
+  }
+});
+
+test('directory pages list what they show and the full AI text covers every service and guide', async () => {
+  for (const path of ['/solutions', '/industries', '/services', '/insights']) {
+    const html = await fetch(base + path).then(r => r.text());
+    const entities = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
+    const items = entities.find(entity => entity['@type'] === 'CollectionPage')?.mainEntity.itemListElement;
+    assert.ok(items?.length >= 6, path);
+    for (const item of items) {
+      const hash = new URL(item.url).hash.slice(1);
+      if (hash) assert.ok(html.includes(`id="${hash}"`), `${path}#${hash}`);
+    }
+  }
+  const text = await fetch(base + '/llms-full.txt').then(r => r.text());
+  for (const path of searchPages.filter(page => /^\/(services|insights)\/./.test(page))) assert.ok(text.includes(productionOrigin + path), path);
 });

@@ -1,5 +1,6 @@
 export type ArticleNotes = {
   seoTitle: string;
+  metaDescription: string;
   summary: string;
   takeaways: string[];
   example: { title: string; context: string; steps: string[]; workflow: [string, string, string]; check: string };
@@ -9,6 +10,7 @@ export type ArticleNotes = {
 /** Editorial examples, not measurements or descriptions of client engagements. */
 export const articleNotes: Record<string, ArticleNotes> = {
   'choosing-build-versus-buy': {
+    metaDescription: 'Build or buy software? Learn how to compare licence, integration, manual work and maintenance costs, and test your hardest workflow before you commit.',
     seoTitle: 'Build or Buy Software? A Decision Guide',
     summary: 'Buy software for processes that fit a standard product. Consider a custom build when a specific workflow differentiates the business and the cost of workarounds exceeds the cost of owning and maintaining that capability.',
     takeaways: ['Compare configuration, migration, support and ongoing manual work alongside licence costs.', 'Test the hardest real workflow before committing to a platform.', 'Keep a named owner for maintenance and a plan for exporting your data.'],
@@ -22,6 +24,7 @@ export const articleNotes: Record<string, ArticleNotes> = {
     references: [{ label: 'Microsoft: application design principles and trade-offs', href: 'https://learn.microsoft.com/en-us/azure/architecture/guide/design-principles/' }],
   },
   'where-to-start-with-ai': {
+    metaDescription: 'Where to start with AI: choose one measurable workflow, build a fair test set, keep a human review step and track errors and cost before you expand.',
     seoTitle: 'Where to Start With AI in Your Business',
     summary: 'Start an AI project with a bounded, measurable workflow, a representative test set and a human escalation path. Evaluate incorrect answers and running cost before expanding the workflow or allowing the system to take consequential actions.',
     takeaways: ['Define the task and acceptable errors before choosing a model.', 'Keep evaluation cases separate from examples used to tune the system.', 'Track task-level accuracy, escalation and cost rather than demo impressions.'],
@@ -35,6 +38,7 @@ export const articleNotes: Record<string, ArticleNotes> = {
     references: [{ label: 'OpenAI: representative cases, expected outcomes and evaluation workflows', href: 'https://developers.openai.com/api/docs/guides/evals' }],
   },
   'core-web-vitals-are-an-engineering-problem': {
+    metaDescription: 'Core Web Vitals explained for engineers: what LCP, INP and CLS measure, how to find the real bottleneck, and when to use lab or field data.',
     seoTitle: 'Core Web Vitals: An Engineering Guide',
     summary: 'Core Web Vitals describe loading, responsiveness and layout stability through LCP, INP and CLS. Use lab tests to diagnose a change and real-user field data to assess the experience; one Lighthouse run does not establish a field pass.',
     takeaways: ['Identify the actual largest content element before optimizing unrelated assets.', 'Reserve layout space for late-loading content and reduce unnecessary main-thread work.', 'Compare field and lab evidence separately, especially on mobile.'],
@@ -48,6 +52,7 @@ export const articleNotes: Record<string, ArticleNotes> = {
     references: [{ label: 'Google web.dev: Web Vitals definitions and measurement', href: 'https://web.dev/articles/vitals' }],
   },
   'design-systems-that-survive': {
+    metaDescription: 'Design systems that last: how to combine shared tokens, reusable components, usage guidance and accessibility testing that teams can maintain.',
     seoTitle: 'Design Systems That Teams Can Maintain',
     summary: 'A maintainable design system combines shared tokens, reusable components, documented usage decisions and tested accessibility behavior. Its value is whether teams can ship consistent interfaces through the supported components as the product changes.',
     takeaways: ['Document when to use a component as well as its properties.', 'Build keyboard and focus behavior into the component contract.', 'Treat changes to tokens and interaction behavior as reviewed releases.'],
@@ -61,6 +66,7 @@ export const articleNotes: Record<string, ArticleNotes> = {
     references: [{ label: 'W3C WAI: ARIA Authoring Practices patterns', href: 'https://www.w3.org/WAI/ARIA/apg/patterns/' }],
   },
   'modernising-legacy-without-a-rewrite': {
+    metaDescription: 'Modernise legacy software in stages: put a stable interface around one capability, compare results, plan data ownership and keep a rollback route.',
     seoTitle: 'Modernise Legacy Software Incrementally',
     summary: 'Incremental modernization places a stable interface around a legacy capability, replaces bounded behavior in stages and validates results before switching traffic. Plan reconciliation, rollback and ownership of data during the transition.',
     takeaways: ['Choose a bounded capability with an observable result.', 'Define which system owns writes during migration.', 'Reconcile data and rehearse rollback before switching traffic.'],
@@ -74,6 +80,7 @@ export const articleNotes: Record<string, ArticleNotes> = {
     references: [{ label: 'AWS Prescriptive Guidance: the strangler fig pattern', href: 'https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/strangler-fig.html' }],
   },
   'cloud-cost-is-an-architecture-decision': {
+    metaDescription: 'Cloud costs start with ownership: learn how to allocate spend to services, check real usage and test savings without harming reliability or delivery.',
     seoTitle: 'Cloud Costs: Architecture and Ownership',
     summary: 'Cloud cost control starts with allocation and ownership. Connect spend to services and environments, inspect utilization and data movement, then test changes against workload and reliability requirements rather than reducing resources blindly.',
     takeaways: ['Allocate costs to an accountable team and service.', 'Use observed demand before changing capacity.', 'Measure the bill and service behavior after a change.'],
@@ -87,6 +94,7 @@ export const articleNotes: Record<string, ArticleNotes> = {
     references: [{ label: 'FinOps Foundation: allocation and cost ownership', href: 'https://www.finops.org/framework/capabilities/allocation/' }],
   },
   'integration-failures-should-be-loud': {
+    metaDescription: 'Reliable integrations need safe retries and clear alerts. Learn how to prevent duplicate effects, handle failed messages and replay work safely.',
     seoTitle: 'Reliable Integrations: Retries and Alerts',
     summary: 'Reliable integrations need safe retries, bounded recovery and an accountable exception queue. Use a stable operation identifier to prevent duplicate effects, retry transient failures and alert on missing business outcomes rather than silently losing work.',
     takeaways: ['Treat duplicate delivery as an expected condition.', 'Distinguish transient errors from permanent validation failures.', 'Give failed messages an owner and a safe replay process.'],

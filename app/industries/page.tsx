@@ -1,4 +1,6 @@
-import { buildMetadata, breadcrumbSchema } from "@/lib/seo";
+import { buildMetadata, breadcrumbSchema, listPageSchema } from "@/lib/seo";
+import { slugify } from "@/lib/utils";
+import { industries } from "@/data/company";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHero } from "@/components/sections/PageHero";
 import { IndustriesSection } from "@/components/sections/IndustriesSection";
@@ -41,6 +43,7 @@ export default function IndustriesPage() {
   return (
     <>
       <JsonLd data={breadcrumbSchema([{ name: "Industries", path: "/industries" }])} />
+      <JsonLd data={listPageSchema("Software Solutions by Industry", "/industries", industries.map(({ name }) => ({ name, path: `/industries#industry-${slugify(name)}` })))} />
 
       <PageHero
         eyebrow="Industries"

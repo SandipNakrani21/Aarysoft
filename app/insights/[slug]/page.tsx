@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Params) {
   return buildMetadata({
     title: `${post.seoTitle} | Aarysoft`,
     absoluteTitle: true,
-    description: post.excerpt,
+    description: post.metaDescription,
     path: `/insights/${post.slug}`,
     type: "article",
     publishedTime: post.date,
@@ -42,7 +42,8 @@ export default async function ArticlePage({ params }: Params) {
   const post = getPost(slug);
   if (!post) notFound();
 
-  const related = posts.filter((p) => p.slug !== post.slug).slice(0, 3);
+  const index = posts.findIndex((p) => p.slug === post.slug);
+  const related = [1, 2, 3].map((offset) => posts[(index + offset) % posts.length]);
   const link = contentLinks.find((item) => item.articles?.includes(post.slug));
   const service = link && getService(link.service);
 

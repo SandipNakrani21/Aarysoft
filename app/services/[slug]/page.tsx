@@ -327,21 +327,21 @@ export default async function ServicePage({ params }: Params) {
         </div>
       </Section>
 
-      {(guides.length > 0 || demo) && (
-        <Section compact>
-          <div className="container-x">
-            <h2 className="fluid-h3 text-ink-900">Guides and demonstrations</h2>
-            <ul className="mt-5 list-disc space-y-3 pl-5 text-lg text-ink-700">
-              {guides.map((guide) => (
-                <li key={guide.slug}><Link className="underline underline-offset-4" href={`/insights/${guide.slug}`}>{guide.title}</Link></li>
-              ))}
-              {demo && (
-                <li><Link className="underline underline-offset-4" href={`/work/${demo.slug}`}>{demo.title} demonstration</Link></li>
-              )}
-            </ul>
-          </div>
-        </Section>
-      )}
+      <Section compact>
+        <div className="container-x">
+          <h2 className="fluid-h3 text-ink-900">Guides and demonstrations</h2>
+          <ul className="mt-5 list-disc space-y-3 pl-5 text-lg text-ink-700">
+            {guides.map((guide) => (
+              <li key={guide.slug}><Link className="underline underline-offset-4" href={`/insights/${guide.slug}`}>{guide.title}</Link></li>
+            ))}
+            {demo && (
+              <li><Link className="underline underline-offset-4" href={`/work/${demo.slug}`}>{demo.title} demonstration</Link></li>
+            )}
+            <li><Link className="underline underline-offset-4" href="/solutions">Business software solutions</Link></li>
+            <li><Link className="underline underline-offset-4" href="/industries">Software by industry</Link></li>
+          </ul>
+        </div>
+      </Section>
 
       {/* Next service */}
       <Section compact>

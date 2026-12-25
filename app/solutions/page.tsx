@@ -1,4 +1,6 @@
-import { buildMetadata, breadcrumbSchema } from "@/lib/seo";
+import { buildMetadata, breadcrumbSchema, listPageSchema } from "@/lib/seo";
+import { slugify } from "@/lib/utils";
+import { solutions } from "@/data/solutions";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHero } from "@/components/sections/PageHero";
 import { SolutionsSection } from "@/components/sections/SolutionsSection";
@@ -25,6 +27,7 @@ export default function SolutionsPage() {
   return (
     <>
       <JsonLd data={breadcrumbSchema([{ name: "Solutions", path: "/solutions" }])} />
+      <JsonLd data={listPageSchema("Business Software Solutions", "/solutions", solutions.map(({ title }) => ({ name: title, path: `/solutions#solution-${slugify(title)}` })))} />
 
       <PageHero
         eyebrow="Solutions"

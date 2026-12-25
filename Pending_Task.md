@@ -38,9 +38,9 @@ Latest focused SEO comparison: [content, AEO, GEO and local evidence follow-up](
 - Current local QA: buildBdWMB1Na27EzqaVPqN6MP; guarded production build, lint/types,12 unit tests,13 HTTP tests and111 browser cases pass (3not applicable), including visible/schema source consistency, source-anchor navigation, consent, no-JavaScript visibility, responsive images and navigation sprites across six widths. Fresh dependency audit:0 at every severity; timestamp and lock fingerprint are in the latest evidence report. This does not certify the deployed revision.
 - **Remaining four-category targets require proof:** Content / E-E-A-T44.58 (previous42.5), AEO95, GEO90, Local85.37 unbounded/unsupported service statements were corrected; the modest Content uplift is the disclosed qualitative technical-understanding reassessment. Clearer attribution earns no duplicate points. First batch: P1 responsible technical author/reviewer, P2 approved real project evidence, P3 complete public address and P4 genuine photographs. Then P5 company-figure records, P6 approved testimonials, P7 available independent recognition and P8 verified Google Business listing. See the owner checklist for exact fields and publication permissions. sameAs stays deferred.
 
-## Live audit release blockers — updated 21 December 2026
+## Live audit release status — updated 25 December 2026
 
-- Public `aarysoft.com` still sends `noindex, nofollow`; robots blocks `/` and the live sitemap has no URLs. The tested Dev production build allows the approved 14 pages. Publish with `npm run build:production`, `npm run start`, `NEXT_PUBLIC_SITE_URL=https://aarysoft.com`, and `SITE_INDEXABLE=true` at both build and runtime. Check for a Hostinger environment override set to `false` and clear stale CDN output after deployment.
+- **Indexing resolved:** Since 25 December 2026 the live site is indexable with 22 sitemap pages, and the sitemap is submitted to Google Search Console and Bing. For later releases, publish with `npm run build:production`, `npm run start`, `NEXT_PUBLIC_SITE_URL=https://aarysoft.com`, and `SITE_INDEXABLE=true` at both build and runtime. Check for a Hostinger environment override set to `false` and clear stale CDN output after deployment.
 - The owner excluded Hostinger access from this work. No sign-in request is pending. Actual hPanel AI Readiness, deployed dependency scan/revision, deployment settings and post-deployment mobile/desktop results remain unverified. Do not report the live site as patched or 99-rated based on local checks.
 - **Resolved locally:** compact homepage HTML is below the explicit 100 KB raw-HTML budget, down from 234,855 bytes. Full shared Markdown preserves meaningful homepage content; the production HTTP suite enforces both budget and parity. Exact final bytes are in `docs/audits/full-local-2026-12-20/FULL-AUDIT-REPORT.md`.
 - The requested all-category 99 target remains open. The latest follow-up records final local speed runs per device, medians, build ID and the frozen seven-category rubrics; it also preserves every valid intermediate trial. Machine CPU benchmarks vary substantially; a separate static control also recorded low throughput. The owner confirmed an idle machine is unavailable and requested current measured results. Do not substitute the control score or a best run for site medians. Remeasure production separately after deployment.
@@ -52,7 +52,7 @@ Latest focused SEO comparison: [content, AEO, GEO and local evidence follow-up](
 
 - **Official profiles / Organization `sameAs`: deferred at the user's request.** Supply verified Aarysoft LinkedIn, social or directory-profile URLs before adding them. The existing environment-variable integration is ready; do not use namesakes, invented URLs, WhatsApp messaging URLs or the site's own domain simply to satisfy a scanner.
 - **Hostinger AI Readiness target: above 95.** Unmeasured and excluded from this local follow-up at the owner's request. After a future deployment, the owner can rerun the actual hPanel scan and record its findings. A local test score is not the Hostinger score; the deferred sameAs finding remains.
-- After approved deployment, verify the live robots directives, sitemap and crawler access at the production domain. Use hosting or provider logs when checking real AI crawler visits.
+- After approved deployment, recheck the live robots directives, sitemap and crawler access at the production domain. Use hosting or provider logs when checking real AI crawler visits.
 
 ## Owner inputs for SEO and credibility
 
@@ -71,7 +71,7 @@ The tasks below are recorded for future implementation. Listing them does not ac
    - Current form prepares an email draft; it has no submission backend. A client-only CAPTCHA must not be presented as verified backend protection.
 
 2. **Google Analytics**
-   - GA4 measurement ID and opt-in analytics are configured in the production build. After approved deployment, verify a consented visit in GA4 Realtime.
+   - GA4 is configured and loads only after consent through the consent banner. Verify a consented visit in GA4 Realtime.
    - Confirm which enquiry actions to measure before adding custom lead events. The current form prepares an email draft and cannot verify delivery.
 
 3. **Social Media Links**
@@ -94,8 +94,8 @@ The tasks below are recorded for future implementation. Listing them does not ac
 
 ## Current Contact Form Behaviour
 
-- Recipient: **sandipnakrani21@gmail.com**.
-- Subject: **Aarsoft Website Enquiry | [Selected Service]**.
+- Recipient: **biz@aarysoft.com**.
+- Subject: **Aarysoft Website Enquiry | [Selected Service]**.
 - Email draft includes name, email, company, phone, service, budget and project details, with readable labels and spacing.
 - Visitors must send the prepared message through their email app. The website does not automatically deliver or save the enquiry.
 - Automatic acknowledgements remain on hold.
@@ -107,19 +107,21 @@ The social preview uses a static image. Existing `/api/og` links redirect to it.
 
 ## Production rollout follow-up —22 December2026
 
+**Update:** Since 25 December 2026 the live site is indexable with 22 sitemap pages, and the sitemap is submitted to Google Search Console and Bing. The indexing findings below are the 22 December record.
+
 - A new content rollout was observed during the22December audit:13/14 approved pages match the current Dev visible text (Contact differs in phone spacing), but all14 remain noindex, robots blocks crawling and the sitemap is empty. Publish the tested indexable production bundle, remove stale hosting indexing overrides, restart and purge Hostinger/CDN output. New release.json and npm run verify:live provide explicit tested-build/indexing/cache checks after publication.
 - Hosting access is currently blocked: the computer-use tool refused access to the open Opera Hostinger window. The owner subsequently chose local fixes/report only. No hosting environment or CDN mutation has been made. Public dependency inventory and actual hPanel AI Readiness remain unverified.
 - Code changes cannot supply the remaining owner-proof E-E-A-T/AEO/GEO/Local evidence. All existing P1–P8 tasks and deferred Organization sameAs remain pending unchanged.
 
 - Latest22December local/live retest: mobile97/98/98(local) and98/98/98(live), both medians98; desktop100/100/100 on both. Local/live mobile TBT medians164/171ms. Mobile99 remains open; previous accepted99 is historical, not a fresh result. All10 initial homepage JS/CSS assets and main HTML are unchanged by the new server/cache safeguards.
-- Full current live/local comparison and security/QA receipts: [22December cache/indexing follow-up](docs/audits/cache-indexing-2026-12-22/REPORT.md). Current live content rollout is visible, but indexing remains blocked; no push or deployment was performed in this local-only follow-up.
+- Full current live/local comparison and security/QA receipts: [22December cache/indexing follow-up](docs/audits/cache-indexing-2026-12-22/REPORT.md). Indexing was still blocked at that time; no push or deployment was performed in this local-only follow-up.
 
 
 ## Four reported dependency findings —22December2026
 
 - Local Dev now pins Hono4.13.28 and flatted3.6.1; every installed/locked occurrence was checked. Vendor releases confirm the three Hono fixes and the flatted Go-port patch (JavaScript entry points unchanged). New policy floors prevent downgrade even if npm audit reports zero.
 - Fresh local security gate,16 unit tests,15 HTTP tests, guarded production build and111 responsive browser cases pass (3not applicable). All10 homepage initial JS/CSS assets remain unchanged.
-- Public robots still blocks crawling and its sitemap is empty. Production installation/indexing configuration and a real Hostinger rescan remain pending; no push/deployment occurred. sameAs and all P1–P8 owner-proof tasks remain deferred.
+- The robots block and empty sitemap recorded here were resolved on 25 December 2026. Verification of the production dependency installation and a real Hostinger rescan remain pending. sameAs and all P1–P8 owner-proof tasks remain deferred.
 - [Patch and agent-readiness receipt](docs/audits/dependency-fix-2026-12-22/REPORT.md).
 
 

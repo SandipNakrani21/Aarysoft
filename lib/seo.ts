@@ -98,11 +98,17 @@ export function organizationSchema() {
     slogan: site.tagline,
     description: site.description,
     foundingDate: String(site.founded),
-    logo: `${site.url}${brandLogo.mark}`,
+    logo: { "@type": "ImageObject", url: `${site.url}${brandLogo.mark}`, width: 512, height: 512 },
+    image: shareImage,
     email: site.contact.email,
     telephone: site.contact.phoneHref,
     areaServed: deliveryAreas,
     knowsAbout: serviceNames,
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Software development services",
+      itemListElement: serviceNames.map(name => ({ "@type": "Offer", itemOffered: { "@type": "Service", name } })),
+    },
     publishingPrinciples: `${canonicalUrl("/about")}#editorial-approach`,
     contactPoint: {
       "@type": "ContactPoint",
@@ -237,12 +243,14 @@ export function articleSchema(post: {
   slug: string;
   category: string;
   wordCount: number;
+  readingTime: number;
   references?: { label: string; href: string }[];
   updated?: string;
 }) {
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
+    "@id": `${site.url}/insights/${post.slug}#article`,
     headline: post.title,
     description: post.excerpt,
     datePublished: post.date,
@@ -250,8 +258,10 @@ export function articleSchema(post: {
     image: [shareImage],
     inLanguage: "en",
     articleSection: post.category,
+    keywords: [post.category],
     wordCount: post.wordCount,
-    author: { "@type": "Organization", name: post.author, url: `${site.url}/about#editorial-approach`, parentOrganization: { "@id": organizationId } },
+    timeRequired: `PT${post.readingTime}M`,
+    author: { "@type": "Organization", "@id": `${site.url}/#editorial`, name: post.author, url: `${site.url}/about#editorial-approach`, parentOrganization: { "@id": organizationId } },
     publisher: { "@id": organizationId },
     mainEntityOfPage: `${site.url}/insights/${post.slug}`,
     isPartOf: { "@id": websiteId },
