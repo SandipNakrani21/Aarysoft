@@ -3,7 +3,7 @@ import { caseStudies } from "@/data/work";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { ArrowIcon, ButtonLink } from "@/components/ui/Button";
-import { ProjectVisual } from "@/components/visuals/ProjectVisual";
+import { ProjectPhoto } from "@/components/visuals/ProjectPhoto";
 
 export function WorkSection({ limit }: { limit?: number }) {
   const list = limit ? caseStudies.slice(0, limit) : caseStudies;
@@ -49,10 +49,10 @@ export function WorkSection({ limit }: { limit?: number }) {
                 aria-label={`View case study: ${project.title}`}
               >
                 <div className="overflow-hidden card-shape">
-                  <ProjectVisual
-                    variant={project.visual}
-                    accent={project.accent}
+                  <ProjectPhoto
+                    slug={project.slug}
                     className={i % 3 === 0 ? "lg:aspect-[21/9]" : undefined}
+                    sizes={i % 3 === 0 ? "95vw" : undefined}
                   />
                 </div>
 

@@ -188,7 +188,7 @@ test('portfolio pages separate client work from demonstrations and make only sup
   }
   for (const slug of ['vrinda-fabrics', 'jackconstructions']) {
     const html = await fetch(`${base}/work/${slug}`).then(r => r.text());
-    assert.match(html, /An illustration, not a screenshot/);
+    assert.match(html, /Concept screen with sample data, not the client/);
     assert.doesNotMatch(html, /Visit Website/);
   }
 });

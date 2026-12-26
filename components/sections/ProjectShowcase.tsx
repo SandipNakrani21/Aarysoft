@@ -89,7 +89,7 @@ export function ProjectShowcase() {
                           {project.group} · {project.category}
                         </p>
                         <p className="mt-3 text-base leading-relaxed text-ink-900 md:text-lg">{project.summary}</p>
-                        {project.image === "graphic" && <p className="mt-3 text-sm text-ink-700">Private system. The image is an illustration.</p>}
+                        {project.image === "concept" && <p className="mt-3 text-sm text-ink-700">Private system. Concept screen with sample data.</p>}
                         <ButtonLink href={project.detail ? `/work/${project.slug}` : project.url!} variant="secondary" className="mt-5 self-start" aria-label={project.detail ? `View case study: ${project.client}` : `Visit website: ${project.client} (opens in a new tab)`}>
                           {project.detail ? "View case study" : "Visit website"}
                           <ArrowIcon />

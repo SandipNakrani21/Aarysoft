@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useLayoutEffect, useRef, useState } from "react";
-import { portfolio, portfolioGroups, portfolioImage, type PortfolioGroup } from "@/data/portfolio";
+import { portfolio, portfolioGroups, portfolioImage, portfolioImageAlt, type PortfolioGroup } from "@/data/portfolio";
 import { ArrowIcon, ButtonLink } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
@@ -52,7 +52,7 @@ export function PortfolioBrowser() {
               <div className="relative aspect-[16/10] overflow-hidden border-b border-ink-200">
                 <Image
                   src={portfolioImage(project.slug)}
-                  alt={project.image === "screenshot" ? `Home page of the ${project.client} website` : ""}
+                  alt={portfolioImageAlt(project)}
                   fill
                   sizes="(min-width: 1600px) 700px, (min-width: 768px) 46vw, 95vw"
                   className="object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
@@ -71,8 +71,8 @@ export function PortfolioBrowser() {
                     <li key={feature} className="hairline rounded-full px-2.5 py-1 text-[0.8125rem] text-ink-700">{feature}</li>
                   ))}
                 </ul>
-                {project.image === "graphic" && (
-                  <p className="mt-4 text-[0.875rem] text-ink-500">Private system. The image is an illustration, not a screenshot.</p>
+                {project.image === "concept" && (
+                  <p className="mt-4 text-[0.875rem] text-ink-500">Private system. Concept screen with sample data, not the client&apos;s actual screen.</p>
                 )}
                 <div className="mt-auto flex flex-wrap gap-3 pt-6">
                   {project.detail && (

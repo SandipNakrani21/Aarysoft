@@ -20,8 +20,8 @@ export type PortfolioProject = {
   /** Public website, checked on `checkedOn`. Private systems have none. */
   url?: string;
   checkedOn?: string;
-  /** `graphic` is an illustration, never a picture of the delivered system. */
-  image: "screenshot" | "graphic";
+  /** `concept` is a designed screen with sample data, never the delivered system. */
+  image: "screenshot" | "concept";
   /** Present only where there is enough confirmed information for a page. */
   detail?: {
     metaTitle: string;
@@ -67,7 +67,7 @@ export const portfolio: PortfolioProject[] = [
     category: "Textiles",
     summary: "A private business system covering customer relationship management and inventory management for a fabrics company.",
     features: ["CRM", "Inventory management"],
-    image: "graphic",
+    image: "concept",
     detail: {
       metaTitle: "Vrinda Fabrics: CRM and Inventory System",
       description: "Aarysoft's CRM and inventory management project for Vrinda Fabrics: the confirmed scope, what each area covers and why the system itself is not shown.",
@@ -113,7 +113,7 @@ export const portfolio: PortfolioProject[] = [
     category: "Construction",
     summary: "A private business system bringing inventory management and human resource management into one project for a construction company.",
     features: ["Inventory management", "HRMS"],
-    image: "graphic",
+    image: "concept",
     detail: {
       metaTitle: "Jackconstructions: Inventory and HR System",
       description: "Aarysoft's inventory management and HRMS project for Jackconstructions: the confirmed scope, what each area covers and why the system itself is not shown.",
@@ -192,4 +192,7 @@ export const portfolio: PortfolioProject[] = [
 /** Shown on the homepage: two websites, two stores and two business systems. */
 export const featuredPortfolio = portfolio.slice(0, 6);
 export const portfolioImage = (slug: string) => `/work/portfolio/${slug}.webp`;
+export const portfolioImageAlt = (project: PortfolioProject) => project.image === "screenshot"
+  ? `Home page of the ${project.client} website`
+  : `Concept screen with sample data for ${project.features.join(" and ")}`;
 export const getPortfolioProject = (slug: string) => portfolio.find((project) => project.slug === slug && project.detail);

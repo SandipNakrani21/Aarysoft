@@ -12,7 +12,7 @@ Base revision: `63c2b41` (Dev and main were identical).
 ## Evidence rules applied
 
 - Each public site was opened on 26 December 2026. Features listed are ones visible that day.
-- Private systems state only the scope the owner confirmed, with an illustration labelled as such.
+- Private systems state only the scope the owner confirmed, with a designed concept screen, labelled as sample data and not the client's system. It shows only the confirmed areas.
 - No results, technologies, ratings, reviews or credentials were added. No Review or AggregateRating markup.
 - Client URLs are portfolio links, not Organization `sameAs`.
 - Homepage screenshots were approved by the owner.

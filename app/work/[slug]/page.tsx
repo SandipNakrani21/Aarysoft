@@ -12,7 +12,7 @@ import { PageHero } from "@/components/sections/PageHero";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { RevealGroup, RevealItem } from "@/components/ui/RevealGroup";
-import { ProjectVisual } from "@/components/visuals/ProjectVisual";
+import { ProjectPhoto } from "@/components/visuals/ProjectPhoto";
 import { CtaSection } from "@/components/sections/CtaSection";
 import { splitIntoTwoLines } from "@/lib/utils";
 
@@ -72,10 +72,10 @@ export default async function CaseStudyPage({ params }: Params) {
         <div className="container-x">
           <Reveal>
             <div className="group">
-              <ProjectVisual
-                variant={project.visual}
-                accent={project.accent}
+              <ProjectPhoto
+                slug={project.slug}
                 className="md:aspect-[21/9]"
+                sizes="95vw"
               />
             </div>
           </Reveal>
@@ -227,7 +227,7 @@ export default async function CaseStudyPage({ params }: Params) {
               className="group grid items-center gap-8 card-shape border border-ink-200 bg-white p-6 transition-all duration-500 hover:-translate-y-1 hover:border-ink-900 hover:shadow-lg md:grid-cols-12 md:p-8"
             >
               <div className="md:col-span-4">
-                <ProjectVisual variant={next.visual} accent={next.accent} />
+                <ProjectPhoto slug={next.slug} sizes="(min-width: 768px) 30vw, 90vw" />
               </div>
               <div className="md:col-span-7">
                 <span className="text-[0.8125rem] uppercase tracking-[0.16em] text-ink-500">

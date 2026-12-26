@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
-import { portfolio, portfolioImage, type PortfolioProject } from "@/data/portfolio";
+import { portfolio, portfolioImage, portfolioImageAlt, type PortfolioProject } from "@/data/portfolio";
 import { getService } from "@/data/services";
 import { breadcrumbSchema, projectSchema } from "@/lib/seo";
 import { formatDate, splitIntoTwoLines } from "@/lib/utils";
@@ -52,7 +52,7 @@ export function PortfolioDetail({ project }: { project: PortfolioProject & { det
               <div className="relative aspect-[16/10] overflow-hidden border border-ink-200 card-shape md:aspect-[21/9]">
                 <Image
                   src={portfolioImage(project.slug)}
-                  alt={isPublic ? `Home page of the ${project.client} website` : ""}
+                  alt={portfolioImageAlt(project)}
                   fill
                   priority
                   sizes="(min-width: 1600px) 1420px, 95vw"
@@ -62,7 +62,7 @@ export function PortfolioDetail({ project }: { project: PortfolioProject & { det
               <figcaption className="mt-4 text-[1rem] text-ink-500">
                 {isPublic && project.checkedOn
                   ? <>The public home page, captured on <time dateTime={project.checkedOn}>{formatDate(project.checkedOn)}</time>.</>
-                  : "An illustration, not a screenshot. This is a private system, so the client's screens and data are not shown."}
+                  : "Concept screen with sample data, not the client's actual screen. This is a private system, so its real screens and data are not shown."}
               </figcaption>
             </figure>
           </Reveal>
