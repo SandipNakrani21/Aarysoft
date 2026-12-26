@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { productionOrigin } from "../../config/production-origin.mjs";
 
 test("consent is visible before hydration and saved choices never flash", async ({ browser, viewport }) => {
   for (const saved of [null, "declined", "accepted"]) {
@@ -33,8 +34,15 @@ test("consent is visible before hydration and saved choices never flash", async 
 
 test("GA4 loads after opt-in and stops when consent is withdrawn", async ({ page }) => {
   const tagRequests: string[] = [];
+  const base = process.env.TEST_BASE_URL || "http://localhost:3004";
   await page.route("https://**/*", async (route) => {
     const url = new URL(route.request().url());
+    // Analytics runs only on the public origin, so serve this build from it.
+    if (url.origin === productionOrigin) {
+      if (new URL(base).origin === productionOrigin) await route.continue();
+      else await route.fulfill({ response: await route.fetch({ url: base + url.pathname + url.search }) });
+      return;
+    }
     if (url.origin !== "https://www.googletagmanager.com" || url.pathname !== "/gtag/js") {
       await route.abort();
       return;
@@ -43,7 +51,7 @@ test("GA4 loads after opt-in and stops when consent is withdrawn", async ({ page
     await route.fulfill({ contentType: "text/javascript", body: "window.__analyticsTestLoaded = true;" });
   });
 
-  await page.goto("/contact");
+  await page.goto(productionOrigin + "/contact");
   const settings = page.getByRole("button", { name: "Cookie settings" });
   test.skip(await settings.count() === 0, "This build has no analytics configuration");
   const notice = page.getByRole("region", { name: "Analytics cookies" });
@@ -77,4 +85,23 @@ test("GA4 loads after opt-in and stops when consent is withdrawn", async ({ page
   await page.reload();
   await expect(page.locator("#aarysoft-ga4")).toHaveCount(0);
   expect(tagRequests).toEqual([measurementId]);
+  // Background page files may still be loading through the route.
+  await page.unrouteAll({ behavior: "ignoreErrors" });
+});
+
+test("accepting analytics away from the public site sends nothing to Google", async ({ page, baseURL }) => {
+  test.skip(new URL(baseURL!).origin === productionOrigin, "This is the public site");
+  const external: string[] = [];
+  await page.route("https://**/*", route => { external.push(route.request().url()); return route.abort(); });
+  await page.goto("/contact");
+  const settings = page.getByRole("button", { name: "Cookie settings" });
+  test.skip(await settings.count() === 0, "This build has no analytics configuration");
+  const notice = page.getByRole("region", { name: "Analytics cookies" });
+  await notice.getByRole("button", { name: "Allow analytics" }).click();
+  await expect(notice).toHaveCount(0);
+  await page.reload();
+  await expect(settings).toBeEnabled();
+  await expect(page.locator("#aarysoft-ga4")).toHaveCount(0);
+  expect(await page.evaluate(() => window.dataLayer)).toBeUndefined();
+  expect(external).toEqual([]);
 });

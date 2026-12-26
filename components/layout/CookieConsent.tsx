@@ -28,6 +28,9 @@ function applyChoice(measurementId: string, choice: Consent) {
     return;
   }
 
+  // Count real visits only: a production build opened on localhost or any
+  // other host keeps the choice but never contacts Google.
+  if (window.location.origin !== process.env.NEXT_PUBLIC_SITE_URL) return;
   if (document.getElementById("aarysoft-ga4")) return;
   const queue = (window.dataLayer ??= []);
   function gtag(..._args: unknown[]) {
