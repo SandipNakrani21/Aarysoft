@@ -40,7 +40,7 @@ const company = data('company');
 const { industries } = company;
 const { homepageCopy } = data('homepage-copy');
 const { serviceSummaries } = data('service-summaries');
-const { caseStudies } = data('work');
+const { featuredPortfolio } = data('portfolio');
 const homepageContent = {
   ...homepageCopy,
   stats: company.stats.map(({ label, value }) => ({ label, value })),
@@ -50,7 +50,7 @@ const homepageContent = {
   solutions: solutions.map(({ title, value }) => ({ title, description: value })),
   industries: industries.filter(item => !item.directoryOnly).map(({ name, description }) => ({ name, description })),
   process: company.processSteps.map(({ title, description, detail }) => ({ title, description, detail })),
-  projects: caseStudies.slice(0, 2).map(({ title, slug, description }) => ({ title, slug, description })),
+  projects: featuredPortfolio.map(({ title, slug, summary, detail, url }) => ({ title, url: detail ? `https://aarysoft.com/work/${slug}` : url, description: summary })),
 };
 fs.writeFileSync('data/homepage-content.ts', `// Generated lightweight copy; edit source content, not this file.\nexport const homepageContent = ${JSON.stringify(homepageContent, null, 2)};\n`);
 const slug = value => value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

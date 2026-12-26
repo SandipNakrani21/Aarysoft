@@ -11,6 +11,7 @@ import { contentRevisions } from "@/data/content-revisions";
 import { site } from "@/lib/site-config";
 import { posts } from "@/data/insights";
 import { caseStudies } from "@/data/work";
+import { portfolio } from "@/data/portfolio";
 import {
   buildMetadata,
   breadcrumbSchema,
@@ -64,6 +65,7 @@ export default async function ServicePage({ params }: Params) {
   const links = contentLinks.find((item) => item.service === slug);
   const guides = posts.filter((post) => links?.articles?.includes(post.slug));
   const demo = caseStudies.find((project) => project.slug === links?.demo);
+  const projects = portfolio.filter((project) => project.detail?.service === slug);
   const guidance = serviceGuidance[slug];
   const example = serviceExamples[slug];
 
@@ -329,8 +331,11 @@ export default async function ServicePage({ params }: Params) {
 
       <Section compact>
         <div className="container-x">
-          <h2 className="fluid-h3 text-ink-900">Guides and demonstrations</h2>
+          <h2 className="fluid-h3 text-ink-900">{projects.length > 0 ? "Client work, guides and demonstrations" : "Guides and demonstrations"}</h2>
           <ul className="mt-5 list-disc space-y-3 pl-5 text-lg text-ink-700">
+            {projects.map((project) => (
+              <li key={project.slug}><Link className="underline underline-offset-4" href={`/work/${project.slug}`}>{project.title}</Link></li>
+            ))}
             {guides.map((guide) => (
               <li key={guide.slug}><Link className="underline underline-offset-4" href={`/insights/${guide.slug}`}>{guide.title}</Link></li>
             ))}

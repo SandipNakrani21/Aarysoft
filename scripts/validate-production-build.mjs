@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { productionOrigin } from '../config/production-origin.mjs';
 
-export const approvedSearchPaths = ['/', '/about', '/contact', '/industries', '/services', '/solutions', '/insights', ...['custom-software-development', 'web-development', 'mobile-app-development', 'ai-and-automation', 'ui-ux-design', 'cloud-and-devops', 'erp-and-crm', 'api-and-system-integration'].map(slug => '/services/' + slug), ...['choosing-build-versus-buy', 'where-to-start-with-ai', 'core-web-vitals-are-an-engineering-problem', 'design-systems-that-survive', 'modernising-legacy-without-a-rewrite', 'cloud-cost-is-an-architecture-decision', 'integration-failures-should-be-loud'].map(slug => '/insights/' + slug)];
+export const approvedSearchPaths = ['/', '/about', '/contact', '/industries', '/services', '/solutions', '/insights', ...['custom-software-development', 'web-development', 'mobile-app-development', 'ai-and-automation', 'ui-ux-design', 'cloud-and-devops', 'erp-and-crm', 'api-and-system-integration'].map(slug => '/services/' + slug), ...['choosing-build-versus-buy', 'where-to-start-with-ai', 'core-web-vitals-are-an-engineering-problem', 'design-systems-that-survive', 'modernising-legacy-without-a-rewrite', 'cloud-cost-is-an-architecture-decision', 'integration-failures-should-be-loud'].map(slug => '/insights/' + slug), '/work', ...['vaegi-nutra', '92five-jewels', 'earthvya'].map(slug => '/work/' + slug)];
 
 // Inspect generated output, not only source configuration. This runs before
 // the deployable standalone bundle is packaged.

@@ -1,5 +1,16 @@
 # Pending Tasks
 
+## Client portfolio: held items (26 December 2026)
+
+Published in `data/portfolio.ts`: Vaegi Nutra, Vrinda Fabrics, 92Five Jewels, Jackconstructions, Earthvya, Shaswat, ABDesign Jewellery and Jasfira.
+
+- [ ] Confirm Aarysoft's contribution before publishing: Keshav Groups, Ciyaza Chains, Orphic Immigration, Viora Silver, Siroi Jewels and Indian Cattle Show.
+- [ ] Public site unavailable or not verified, so held: Experteeth Care, Tekton Construction, Lunnabella and The Imperium Gems. Publish after the site is confirmed working or an archival image is approved.
+- [ ] Contribution detail (design, development, integration, SEO, support), dates and verified results for each published project.
+- [ ] Case study pages for Shaswat, ABDesign Jewellery and Jasfira, once their scope is confirmed.
+- [ ] Approved, anonymised screenshots for Vrinda Fabrics and Jackconstructions. Their pages stay `noindex` until there is more substance.
+- [ ] Five client testimonials await each person's own wording, attribution and permission. No draft wording is stored in this public repository.
+
 ## Owner-deferred proof work — do after the owner supplies evidence
 
 The owner has confirmed that proof/details will be supplied later. These tasks are deferred; no proof request or hosting-login request is blocking the authorized Dev push. Organization `sameAs` stays pending. Current fixed-checklist scores remain Content / E-E-A-T44.58, AEO95, GEO90 and Local85; they must not be relabelled99 without the required evidence.

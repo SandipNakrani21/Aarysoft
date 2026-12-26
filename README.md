@@ -64,7 +64,7 @@ Startup checks that the runtime canonical origin and indexing policy match the b
 
 Hostinger's generic `npm run build` also loads the committed production defaults. Remove any stale host override of `SITE_INDEXABLE=false`, or set `NEXT_PUBLIC_SITE_URL=https://aarysoft.com` and `SITE_INDEXABLE=true` in hPanel. If you change these settings, run a fresh build through Redeploy so Next.js regenerates the HTML, headers and sitemap. Purge the host/CDN cache after deployment if it continues serving the previous robots rules or headers.
 
-`lib/indexing.ts` lists the pages approved for search. Page robots metadata and the XML sitemap use that same policy. It covers 22 pages: the main pages, the eight services, the insights list and its seven guides. Work demonstrations, careers and legal notices remain publicly readable with `noindex, follow`. When approving another page, add it to `lib/indexing.ts`, `data/content-revisions.ts`, `scripts/validate-production-build.mjs` and the page list in `tests/http.test.mjs`. The preview build blocks crawling and publishes an empty sitemap.
+`lib/indexing.ts` lists the pages approved for search. Page robots metadata and the XML sitemap use that same policy. It covers 26 pages: the main pages, the eight services, the insights list and its seven guides, and the Work page with three client projects. The two private-system projects, work demonstrations, careers and legal notices remain publicly readable with `noindex, follow`. When approving another page, add it to `lib/indexing.ts`, `data/content-revisions.ts`, `scripts/validate-production-build.mjs` and the page list in `tests/http.test.mjs`. The preview build blocks crawling and publishes an empty sitemap.
 
 ### Agent discovery
 
@@ -83,6 +83,7 @@ component changes.
 | `data/homepage-copy.ts` | Homepage introduction, FAQs and the headings used in its Markdown version |
 | `data/solutions.ts` | Solution cards |
 | `data/company.ts` | Industries, process steps, differentiators, values, statistics, technology stack, testimonials |
+| `data/portfolio.ts` | Client projects, their pages and the six shown on the homepage |
 | `data/work.ts` | Demonstration platforms and their pages |
 | `data/insights.ts` | Articles, categories and body copy |
 | `data/insight-notes.ts` / `data/insight-details.ts` | Article summaries, worked examples and references / further sections and FAQs |
@@ -91,7 +92,8 @@ component changes.
 ### Content still needed from the business
 
 - **Testimonials** in `data/company.ts` — labelled samples. Replace them with approved client quotes.
-- **Projects** in `data/work.ts` — labelled demonstrations. No client names or numeric results are claimed.
+- **Client projects** in `data/portfolio.ts` — only visible features or confirmed scope. Add results, technologies or a wider contribution when the client confirms them.
+- **Demonstrations** in `data/work.ts` — labelled, with no client names or numeric results.
 - **Company figures** in `data/company.ts` — shown as company-reported; supporting records have not been published.
 - **Named author or reviewer** for the guides, which currently use an organizational byline.
 - **Full postal address** and official profile URLs.
@@ -247,7 +249,7 @@ that takes focus, and `aria-hidden` on every decorative graphic. Verified: one
 ## Current interaction and publishing behavior
 
 - Contact prepares an email draft; visitors must send it from their own email app. Online enquiry delivery is deliberately deferred and no success message claims receipt.
-- Work and testimonials are visibly labelled demonstrations/samples. No sample vacancy is advertised as an actual opening.
+- Client work and demonstrations are separate, labelled sections. Testimonials are labelled samples. No sample vacancy is advertised as an actual opening.
 - Unconfigured/generic social profiles are hidden. Contact defaults use the business-confirmed inboxes and phone number.
 - Google Analytics 4 is configured for production builds only. It loads after a visitor chooses Allow analytics, and the choice can be withdrawn under Cookie settings in the footer.
 - Hover links retain readable text and use lavender underlines. Cards retain white/subtle lavender surfaces and gradient accents; light-surface text uses readable dark tints. Official technology-logo colors are permitted exceptions.

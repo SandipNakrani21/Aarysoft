@@ -180,7 +180,7 @@ test('server content survives blocked JavaScript and IDs are unique', async ({ b
   await expect(page.getByRole('navigation', { name: 'Navigation without JavaScript' })).toBeVisible();
   await expect(page.locator('section#technology')).toContainText('React');
   await expect(page.locator('section#services')).toContainText('Custom Software');
-  await expect(page.locator('section#work')).toContainText(/demonstration/i);
+  await expect(page.locator('section#work')).toContainText('Vrinda Fabrics');
   // Text inside a hidden streamed segment is insufficient: the complete
   // overview must be reachable inside main without React moving it there.
   for (const id of ['technology', 'services', 'solutions', 'industries', 'work', 'process', 'ai']) {

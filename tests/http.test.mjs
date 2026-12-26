@@ -34,9 +34,11 @@ const searchPages = [
   '/insights/modernising-legacy-without-a-rewrite',
   '/insights/cloud-cost-is-an-architecture-decision',
   '/insights/integration-failures-should-be-loud',
+  '/work', '/work/vaegi-nutra', '/work/92five-jewels', '/work/earthvya',
 ];
 const reviewPages = [
-  '/careers', '/privacy', '/terms', '/work',
+  '/careers', '/privacy', '/terms',
+  '/work/vrinda-fabrics', '/work/jackconstructions',
   '/work/travel-management-platform', '/work/manufacturing-erp',
   '/work/healthcare-management-platform', '/work/ecommerce-platform',
   '/work/logistics-management-system', '/work/workforce-rostering-platform',
@@ -163,6 +165,31 @@ test('editorial guides, services and demonstrations link to relevant pages', asy
     const html = await fetch(base + path).then(r => r.text());
     const related = html.match(/Related service[\s\S]*?href="(\/services\/[^"]+)"/)?.[1];
     assert.ok(related && searchPages.includes(related), path);
+  }
+});
+
+test('portfolio pages separate client work from demonstrations and make only supported claims', async () => {
+  const work = await fetch(base + '/work').then(r => r.text());
+  const main = work.match(/<main\b[\s\S]*<\/main>/)?.[0] ?? '';
+  const client = main.slice(main.indexOf('id="work"'), main.indexOf('id="demonstrations"'));
+  assert.equal((client.match(/data-project="/g) || []).length, 8);
+  assert.doesNotMatch(client, /demonstration project/i);
+  assert.match(main.slice(main.indexOf('id="demonstrations"')), /not client engagements/);
+  assert.doesNotMatch(work, /<iframe|<video|autoplay/i);
+  for (const url of ['https://vaeginutra.com/', 'https://92fivejewels.com/', 'https://www.earthvya.in/', 'https://shaswat.in/', 'https://abdesignjewellery.com/', 'https://jasfira.com/']) assert.ok(client.includes(`href="${url}"`), url);
+  for (const slug of ['vaegi-nutra', '92five-jewels', 'earthvya', 'vrinda-fabrics', 'jackconstructions']) {
+    const html = await fetch(`${base}/work/${slug}`).then(r => r.text());
+    for (const phrase of ['Business need', 'What Aarysoft did', 'Related service']) assert.ok(html.includes(phrase), `${slug}: ${phrase}`);
+    const entities = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
+    assert.equal(entities.find(entity => entity['@type'] === 'WebPage')?.mainEntity?.creator?.['@id'], productionOrigin + '/#organization');
+    assert.ok(!entities.some(entity => /Review|AggregateRating/.test(JSON.stringify(entity))), slug);
+    const organization = entities.find(entity => entity['@type'] === 'Organization');
+    assert.ok(!JSON.stringify(organization?.sameAs ?? []).includes(slug.split('-')[0]), 'client sites are not Aarysoft profiles');
+  }
+  for (const slug of ['vrinda-fabrics', 'jackconstructions']) {
+    const html = await fetch(`${base}/work/${slug}`).then(r => r.text());
+    assert.match(html, /An illustration, not a screenshot/);
+    assert.doesNotMatch(html, /Visit Website/);
   }
 });
 

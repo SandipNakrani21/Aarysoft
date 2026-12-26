@@ -9,12 +9,12 @@ export function WorkSection({ limit }: { limit?: number }) {
   const list = limit ? caseStudies.slice(0, limit) : caseStudies;
 
   return (
-    <Section id="work">
+    <Section id="demonstrations" tone="surface">
       <div className="container-x">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <SectionHeading
-            eyebrow="What we do"
-            lines={["Digital Products Built", "for Real-World Business."]}
+            eyebrow="Demonstrations"
+            lines={["How We Would Approach", "Other Industries."]}
             description="Demonstration platforms across manufacturing, travel, healthcare and logistics, each one walked through from the problem to the decisions behind it."
             className="max-w-3xl"
           />

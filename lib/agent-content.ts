@@ -12,7 +12,7 @@ export const agentPages = [
   ["Industries", "/industries", "Industries served"],
   ["About", "/about", "Company and approach"],
   ["Release checks for this website", "/about#release-verification", "First-party example of how Aarysoft verifies a release"],
-  ["Work", "/work", "Illustrative software platform demonstrations"],
+  ["Work", "/work", "Client websites, online stores and business systems, plus labelled demonstrations"],
   ["Insights", "/insights", "Technology articles"],
   ["Careers", "/careers", "Careers and recruitment"],
   ["Contact", "/contact", `Business enquiries available ${site.contact.enquiryHours}`],
@@ -56,7 +56,7 @@ export function homepageMarkdown() {
     "[Compare a custom build, an existing product and an integration](https://aarysoft.com/services#choosing-a-service)",
     "", `## ${home.headings.solutions}`, "Start with the records and decisions your team needs to connect. Configure an existing product where it fits; build or integrate where the workflow needs it.", ...home.solutions.map(item => `- **${item.title}:** ${item.description}`), "[Explore business solutions](https://aarysoft.com/solutions)",
     "", `## ${home.headings.industries}`, ...home.industries.map(item => `- **${item.name}:** ${item.description}`), "[Explore industry requirements](https://aarysoft.com/industries)",
-    "", `## ${home.headings.work}`, "These are illustrative platform demonstrations, not named client case studies or measured client outcomes. Open an example to see the workflow it illustrates.", ...home.projects.map(item => `- [${item.title}](${site.url}/work/${item.slug}): ${item.description}`), "[View all six demonstration platforms](https://aarysoft.com/work)",
+    "", `## ${home.headings.work}`, "Selected client projects. Descriptions cover visible features or confirmed scope, not measured business results.", ...home.projects.map(item => `- [${item.title}](${item.url}): ${item.description}`), "[View all client work and labelled demonstrations](https://aarysoft.com/work)",
     "", `## ${home.headings.process}`, ...home.process.map((item, i) => `${i + 1}. **${item.title}:** ${item.description} ${item.detail}`), "[Discuss scope and acceptance checks](https://aarysoft.com/contact)",
     "", `## ${home.headings.ai}`, home.aiIntroduction, ...home.aiCapabilities.map(item => `- ${item}`), "[Read AI and automation planning guidance](https://aarysoft.com/services/ai-and-automation)",
     "", `## ${home.headings.faq}`, ...home.faqs.map(item => `- **${item.question}** ${item.answer}`),
@@ -79,7 +79,7 @@ export function llmsFullText() {
   const company = companyInfo();
   return [
     `# ${company.name}`, "", `> ${company.description}`, "",
-    "Company figures are company-reported, and the projects shown on this website are demonstrations.", "",
+    "Company figures are company-reported, and demonstration projects on this website are labelled separately from client work.", "",
     "## Company and contact", "",
     `- Website: ${company.website}`, `- Location: ${site.contact.location}, Gujarat, India`,
     `- Business: ${company.contact.email}`, `- Careers: ${company.contact.careersEmail}`,

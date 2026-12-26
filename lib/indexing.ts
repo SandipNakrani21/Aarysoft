@@ -18,6 +18,7 @@ export const indexablePaths = [
   "/insights/modernising-legacy-without-a-rewrite",
   "/insights/cloud-cost-is-an-architecture-decision",
   "/insights/integration-failures-should-be-loud",
+  "/work", "/work/vaegi-nutra", "/work/92five-jewels", "/work/earthvya",
 ];
 const indexable = new Set(indexablePaths);
 

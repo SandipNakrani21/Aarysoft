@@ -2,6 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Check } from "lucide-react";
 import { caseStudies, getCaseStudy } from "@/data/work";
+import { getPortfolioProject, portfolio } from "@/data/portfolio";
+import { PortfolioDetail } from "@/components/sections/PortfolioDetail";
 import { contentLinks } from "@/data/content-links";
 import { getService } from "@/data/services";
 import { buildMetadata, breadcrumbSchema } from "@/lib/seo";
@@ -17,11 +19,13 @@ import { splitIntoTwoLines } from "@/lib/utils";
 type Params = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return caseStudies.map((project) => ({ slug: project.slug }));
+  return [...portfolio.filter((project) => project.detail), ...caseStudies].map((project) => ({ slug: project.slug }));
 }
 
 export async function generateMetadata({ params }: Params) {
   const { slug } = await params;
+  const client = getPortfolioProject(slug);
+  if (client?.detail) return buildMetadata({ title: client.detail.metaTitle, description: client.detail.description, path: `/work/${slug}` });
   const project = getCaseStudy(slug);
   if (!project) notFound();
 
@@ -35,6 +39,8 @@ export async function generateMetadata({ params }: Params) {
 
 export default async function CaseStudyPage({ params }: Params) {
   const { slug } = await params;
+  const client = getPortfolioProject(slug);
+  if (client?.detail) return <PortfolioDetail project={{ ...client, detail: client.detail }} />;
   const project = getCaseStudy(slug);
   if (!project) notFound();
 

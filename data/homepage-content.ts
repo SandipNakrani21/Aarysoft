@@ -289,14 +289,34 @@ export const homepageContent = {
   ],
   "projects": [
     {
-      "title": "Travel Management Platform",
-      "slug": "travel-management-platform",
-      "description": "A single platform covering enquiry, booking, itinerary and guest communication, so travel teams stop switching between disconnected tools."
+      "title": "Manufacturing and Product Catalogue Website for Vaegi Nutra",
+      "url": "https://aarysoft.com/work/vaegi-nutra",
+      "description": "A business website that organises a wide product range by name and dosage format, explains the manufacturing service and gives buyers a direct enquiry route."
     },
     {
-      "title": "Manufacturing ERP",
-      "slug": "manufacturing-erp",
-      "description": "An ERP built around a manufacturer's actual production process, linking shop floor activity to stock positions and management reporting."
+      "title": "CRM & Inventory Management for Vrinda Fabrics",
+      "url": "https://aarysoft.com/work/vrinda-fabrics",
+      "description": "A private business system covering customer relationship management and inventory management for a fabrics company."
+    },
+    {
+      "title": "Silver Jewellery Storefront for 92Five Jewels",
+      "url": "https://aarysoft.com/work/92five-jewels",
+      "description": "An online silver jewellery store where shoppers can browse by collection, budget, lifestyle or occasion."
+    },
+    {
+      "title": "Inventory & HR Management for Jackconstructions",
+      "url": "https://aarysoft.com/work/jackconstructions",
+      "description": "A private business system bringing inventory management and human resource management into one project for a construction company."
+    },
+    {
+      "title": "Wellness Storefront for Earthvya",
+      "url": "https://aarysoft.com/work/earthvya",
+      "description": "An online supplements store with best sellers, category browsing, brand information and customer policies in one place."
+    },
+    {
+      "title": "Creative Studio Website for Shaswat",
+      "url": "https://shaswat.in/",
+      "description": "A studio website presenting branding services, a portfolio, the working process and contact details."
     }
   ]
 };

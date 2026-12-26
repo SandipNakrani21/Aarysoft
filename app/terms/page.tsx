@@ -23,7 +23,7 @@ const sections = [
     heading: "Content on this site",
     body: [
       "The content here is provided for general information. It does not constitute professional advice, and decisions about your own systems should be based on advice specific to your situation.",
-      "Projects described under Work are demonstration builds created to illustrate our approach. They are not client engagements, and the capabilities listed are not claimed business results.",
+      "The Work page lists client projects and, separately, demonstration platforms. Demonstrations are labelled and are not client engagements. Descriptions cover features and scope, not measured business results. Client names, logos and website images belong to their owners.",
       "Testimonials shown are sample content with placeholder names and companies unless explicitly marked otherwise.",
     ],
   },

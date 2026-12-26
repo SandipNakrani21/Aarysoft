@@ -176,6 +176,29 @@ export function listPageSchema(name: string, path: string, items: { name: string
   };
 }
 
+/** A client project page. States only the project, its client and its publisher. */
+export function projectSchema({ name, description, path, client, url, image }: { name: string; description: string; path: string; client: string; url?: string; image?: string }) {
+  const page = canonicalUrl(path);
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${page}#webpage`,
+    name,
+    description,
+    url: page,
+    inLanguage: "en",
+    isPartOf: { "@id": websiteId },
+    publisher: { "@id": organizationId },
+    ...(image && { primaryImageOfPage: { "@type": "ImageObject", url: canonicalUrl(image) } }),
+    mainEntity: {
+      "@type": "CreativeWork",
+      name,
+      creator: { "@id": organizationId },
+      about: { "@type": "Organization", name: client, ...(url && { url }) },
+    },
+  };
+}
+
 export function serviceSchema(name: string, description: string, path: string) {
   return {
     "@context": "https://schema.org",
