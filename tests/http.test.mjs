@@ -176,6 +176,9 @@ test('portfolio pages separate client work from demonstrations and make only sup
   assert.doesNotMatch(client, /demonstration project/i);
   assert.match(main.slice(main.indexOf('id="demonstrations"')), /not client engagements/);
   assert.doesNotMatch(work, /<iframe|<video|autoplay/i);
+  assert.doesNotMatch(work, /Rajesh Mehta|Sarah Whitfield|Daniel Okafor|Maya Desai|Elliot Brooks|sample quote/i, 'invented reviews must not return');
+  for (const name of ['Pradip Savani', 'Parth Dhanani', 'Marry Taylor', 'Jack Samuales', 'Leach Ray']) assert.ok(work.includes(name), name);
+  assert.doesNotMatch(work, /"@type":"(Review|AggregateRating)"/);
   for (const url of ['https://vaeginutra.com/', 'https://92fivejewels.com/', 'https://www.earthvya.in/', 'https://shaswat.in/', 'https://abdesignjewellery.com/', 'https://jasfira.com/']) assert.ok(client.includes(`href="${url}"`), url);
   for (const slug of ['vaegi-nutra', '92five-jewels', 'earthvya', 'vrinda-fabrics', 'jackconstructions']) {
     const html = await fetch(`${base}/work/${slug}`).then(r => r.text());

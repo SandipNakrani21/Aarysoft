@@ -352,63 +352,60 @@ export const techStack: TechGroup[] = [
 
 /* ------------------------------------------------------------------ */
 /* Testimonials                                                        */
-/*                                                                     */
-/* IMPORTANT: these are representative quotes written to show the tone  */
-/* and shape of a real testimonial. They are NOT verified endorsements. */
-/* Replace each entry with an approved quote and attribution before the */
-/* site goes live, or set this array to [] to hide the section.         */
 /* ------------------------------------------------------------------ */
 
 export type Testimonial = {
   quote: string;
   name: string;
   role: string;
-  /** Sector rather than a company name, since clients are not disclosed. */
   company: string;
   /** Initials used for the avatar. */
   initials: string;
 };
 
+/* Approved client reviews only: add one after the person has confirmed the
+   wording, their name and role, and permission to publish. The owner confirmed
+   all five on 26 December 2026. An empty list hides the section. */
 export const testimonials: Testimonial[] = [
   {
     quote:
-      "Our production, stock and finance numbers finally agree. Month-end went from a week of reconciliation to a report we actually trust.",
-    name: "Rajesh Mehta",
-    role: "Operations Director",
-    company: "Manufacturing client",
-    initials: "RM",
+      "Our product range needed a clearer presentation online. Aarysoft helped bring the categories and manufacturing information together in a way that makes the business easier to understand. We also appreciated being able to discuss changes in straightforward terms.",
+    name: "Pradip Savani",
+    role: "Founder & CEO",
+    company: "Vaegi Nutra",
+    initials: "PS",
   },
   {
     quote:
-      "They asked better questions than we did. What shipped solved the problem behind the brief, not just the brief.",
-    name: "Sarah Whitfield",
-    role: "Head of Digital",
-    company: "Travel & hospitality client",
-    initials: "SW",
+      "We needed a system that covered both customer management and inventory. Aarysoft worked with us on those requirements and developed the CRM and inventory solution around them.",
+    name: "Parth Dhanani",
+    role: "Founder & CEO",
+    company: "Vrinda Fabrics",
+    initials: "PD",
   },
   {
     quote:
-      "Dispatch, drivers and the warehouse see the same shipment status now. We stopped finding out about delays from the customer.",
-    name: "Daniel Okafor",
-    role: "Logistics Manager",
-    company: "Logistics client",
-    initials: "DO",
+      "What we valued was being able to talk through our requirements without making every discussion technical. The team explained the options clearly and gave us opportunities to review the work as it developed.",
+    name: "Marry Taylor",
+    role: "Founder & CEO",
+    company: "Montrel Enterprise",
+    initials: "MT",
   },
   {
     quote:
-      "We thought our checkout was clear until we watched shoppers miss the delivery step. Aarysoft helped us simplify that flow, and our fulfilment team could keep using the tools they already knew.",
-    name: "Maya Desai",
-    role: "E-commerce Product Lead",
-    company: "Online retail client",
-    initials: "MD",
+      "Our requirements covered inventory management and HRMS. Aarysoft worked with us on both areas, bringing the two into the scope of one project.",
+    name: "Jack Samuales",
+    role: "CTO",
+    company: "Jackconstructions",
+    initials: "JS",
   },
   {
     quote:
-      "Releases used to depend on whoever knew the manual steps. Aarysoft put those steps into a pipeline and walked us through a rollback. Now the team can ship a small fix without making an evening of it.",
-    name: "Elliot Brooks",
-    role: "Engineering Lead",
-    company: "SaaS client",
-    initials: "EB",
+      "We wanted clear communication about what was being delivered and which decisions needed our input. Having those conversations throughout the work made the review process easier to manage.",
+    name: "Leach Ray",
+    role: "CTO",
+    company: "Index Enterprise",
+    initials: "LR",
   },
 ];
 

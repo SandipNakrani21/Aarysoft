@@ -9,7 +9,7 @@ Published in `data/portfolio.ts`: Vaegi Nutra, Vrinda Fabrics, 92Five Jewels, Ja
 - [ ] Contribution detail (design, development, integration, SEO, support), dates and verified results for each published project.
 - [ ] Case study pages for Shaswat, ABDesign Jewellery and Jasfira, once their scope is confirmed.
 - [ ] Approved, anonymised screenshots for Vrinda Fabrics and Jackconstructions. Their pages stay `noindex` until there is more substance.
-- [ ] Five client testimonials await each person's own wording, attribution and permission. No draft wording is stored in this public repository.
+- [x] Five client testimonials: the owner confirmed on 26 December 2026 that each person agreed to the wording and to publication. Keep the written approvals privately.
 
 ## Owner-deferred proof work — do after the owner supplies evidence
 

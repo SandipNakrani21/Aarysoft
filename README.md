@@ -91,7 +91,7 @@ component changes.
 
 ### Content still needed from the business
 
-- **Testimonials** in `data/company.ts` — labelled samples. Replace them with approved client quotes.
+- **Testimonials** in `data/company.ts` — five client reviews the owner confirmed as approved on 26 December 2026. Add only quotes the named client has approved.
 - **Client projects** in `data/portfolio.ts` — only visible features or confirmed scope. Add results, technologies or a wider contribution when the client confirms them.
 - **Demonstrations** in `data/work.ts` — labelled, with no client names or numeric results.
 - **Company figures** in `data/company.ts` — shown as company-reported; supporting records have not been published.
@@ -249,9 +249,9 @@ that takes focus, and `aria-hidden` on every decorative graphic. Verified: one
 ## Current interaction and publishing behavior
 
 - Contact prepares an email draft; visitors must send it from their own email app. Online enquiry delivery is deliberately deferred and no success message claims receipt.
-- Client work and demonstrations are separate, labelled sections. Testimonials are labelled samples. No sample vacancy is advertised as an actual opening.
+- Client work and demonstrations are separate, labelled sections. Testimonials are published only with the named client's approval. No sample vacancy is advertised as an actual opening.
 - Unconfigured/generic social profiles are hidden. Contact defaults use the business-confirmed inboxes and phone number.
-- Google Analytics 4 is configured for production builds only. It loads after a visitor chooses Allow analytics, and the choice can be withdrawn under Cookie settings in the footer.
+- Google Analytics 4 is configured for production builds only and runs only on `https://aarysoft.com`, so local previews are never counted. It loads after a visitor chooses Allow analytics, and the choice can be withdrawn under Cookie settings in the footer.
 - Hover links retain readable text and use lavender underlines. Cards retain white/subtle lavender surfaces and gradient accents; light-surface text uses readable dark tints. Official technology-logo colors are permitted exceptions.
 - Homepage projects open as expandable panels, and the technology strip scrolls by itself. Headings and figures stay readable without animation.
 - Navigation and service-choice projections are generated from authoritative data by scripts/generate-content.mjs before dev/build. Do not edit generated files.

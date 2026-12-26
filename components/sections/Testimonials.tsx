@@ -13,7 +13,7 @@ export function Testimonials() {
         <SplitHeading
           eyebrow="Testimonials"
           lines={["What Working With", "Us Sounds Like."]}
-          description="Illustrative feedback for demonstration purposes. These sample quotes are not verified client endorsements."
+          description="Reviews from clients, published with their permission."
         >
           <ButtonLink href="/work" variant="secondary">
             View our work

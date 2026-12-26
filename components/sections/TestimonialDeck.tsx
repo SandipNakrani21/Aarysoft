@@ -28,13 +28,13 @@ export function TestimonialDeck({ entries }: { entries: Testimonial[] }) {
   }, []);
 
   return (
-    <div className={styles.presentation} data-nosnippet="">
+    <div className={styles.presentation}>
       <p className={styles.hint}>Swipe to read more testimonials.</p>
       <div className={styles.scroller} role="region" aria-label="Testimonial cards" tabIndex={0}>
         <ul
           ref={deckRef}
           role="list"
-          aria-label="Sample testimonials"
+          aria-label="Client reviews"
           className={styles.deck}
           style={{ "--card-count": entries.length } as CSSProperties}
         >
@@ -57,7 +57,7 @@ export function TestimonialDeck({ entries }: { entries: Testimonial[] }) {
                   <figcaption className={styles.byline}>
                     <span aria-hidden="true" className={styles.initials}>{entry.initials}</span>
                     <span>
-                      <span className={styles.name}>{entry.name} — sample</span>
+                      <span className={styles.name}>{entry.name}</span>
                       <span className={styles.role}>{entry.role}, {entry.company}</span>
                     </span>
                   </figcaption>
